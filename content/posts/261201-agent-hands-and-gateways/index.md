@@ -44,7 +44,7 @@ AI 让很多事的动手成本变低了，但人的精力还是有限的。所�
 
 - 不想离开 Chrome，就用 [Kimi Browser Extension](https://www.kimi.com/en/products/kimi-browser-extension)（原名 WebBridge）。它直接长在 Chrome 里，还能开放给本机的其他 Agent 调用。
 - 愿意给 Agent 单独开一块空间，就试试 [ego lite](https://github.com/citrolabs/ego-lite)。它是第一天就为人机共用设计的浏览器：Agent 在自己的空间里干活，你继续用你的窗口，互不打扰；第一次打开就能把 Chrome 的登录态和插件迁过去，浏览器本体免费下载。
-- 平时用 Claude Code 或 Codex，直接用它们自带的浏览器方案就行：Claude Code 配官方扩展，Codex 桌面版内置了浏览器，跟着常用客户端走最省心。
+- 平时用 Claude Code 或 Codex，它们各自都有官方的 Chrome 浏览器插件（Claude Code 是 Claude in Chrome，Codex 桌面版里也能装官方 Chrome 插件，直接接管你已登录的浏览器标签页），跟着常用客户端走最省心。
 
 **电脑侧：**
 
@@ -53,7 +53,7 @@ AI 让很多事的动手成本变低了，但人的精力还是有限的。所�
 - [LCU](https://github.com/amontlabs/lcu)：社区把 Codex 自家的桌面操控能力拆出来给其他 Agent 用，Mac 和 Linux 都能跑。
 - [Kimi Code](https://github.com/MoonshotAI/kimi-code) 的桌面操控插件：Mac 上后台静默不抢鼠标；Windows 版虽然也有，但干活时会短暂接管鼠标键盘，体验明显打折。
 
-选型逻辑就一条：**先看目标软件好不好说话（开不开放界面结构），再看你在不在乎抢鼠标，最后才看模型。**
+具体怎么配，还是得结合自己手里要操作的软件和场景需求来定（毕竟前面说过，操控电脑是软件层和模型层两块配合）。如果不想纠结、想先找一套最省心的通用组合，对绝大多数人来说，**`ego lite` 配合 `cua` 比较通用，而且不挑你背后用的是哪家 Agent。**
 
 ### 权限收紧时的硬件兜底
 
@@ -88,11 +88,11 @@ Orca 们解决的是“人怎么指挥多台机器上的 Agent”；反过来，
 
 所以它更像一个管设备的前台：**发工牌**（哪个 Agent 能用哪台电脑），**排班**（一台桌面同一时间只借给一个 Agent，用完还回来；浏览器的不同账号可以并行），顺手**帮传文件**，再**记一本操作账**。至于具体怎么点屏幕，它全交给上面那些现成工具，自己不造轮子。
 
-目前它还在内测，源码可见（不是传统开源，许可证见附录），过段时间我会单独发帖、配演示视频正式公开。先劝退一句：**如果你只有一台电脑，人和 Agent 在同一台机器上，完全不需要装它。**
+这个项目是开源的（许可证只限制拿去商用，个人和团队内部自己用完全无所谓，具体见附录），过段时间我会单独发帖、配演示视频正式公开。本质上这个需求偏小众，但对有这批机器的人来说又挺刚需，放出来省得大家重复造轮子。先劝退一句：**如果你只有一台电脑，人和 Agent 在同一台机器上，完全不需要装它。**
 
 手机这边 aru 也顺手接了：PC 层面浏览器加桌面操控已经能覆盖九成九的日常场景；真需要操作手机时，aru 下面接了 [agent-device](https://github.com/callstack/agent-device)（连在 Mac 上的模拟器和安卓真机）。电脑、手机、浏览器这几双手都在授权范围内放开之后，人在数字世界里的常规操作，Agent 大多就能接手了。
 
-我判断这套东西值不值得维护，标准很简单：**我打开“网易 UU 远程”的次数，应该越来越少。** Agent 能自己点的，就不该再把人叫回去。
+我自己就是这套工具的高频用户，所以我评价它到底好不好用，标准很简单：**需要我亲自打开“网易 UU 远程”的次数，是不是越来越少了？** 当绝大多数验证和点鼠标的活都交给 Agent 干完，就说明这套东西真的跑起来了。
 
 <!-- 配图占位 3：多机拓扑图（云端 Linux Agent ↔ aru 前台 ↔ Mac Studio / Mac mini / Windows 虚拟机与实体机 / 手机模拟器与真机） -->
 <!-- 视频嵌入占位：agent-remote-use（aru）演示视频。此处适合嵌入即将发布的演示视频，并附单独发布帖的链接。 -->
@@ -152,7 +152,19 @@ RPA（流程自动化，就是用代码模拟人的鼠标键盘操作）以前�
 
 第二件事严格说不归 Key Proxy 管，但必须配套做：把“为人设计的接口”翻译成“为 Agent 设计的接口”。先把分工分清：**中转代理本身只管钥匙、限流和记账，不做业务翻译**；真正的翻译放在后面配的一层轻量封装里——独立的小服务，或者给 Agent 用的命令行工具（CLI），按业务语义重新组织接口。这和 aru 自己不碰屏幕、操控全交给现成工具，是一个思路：每一层只干自己那一件事。
 
-年初 CLI 兴起的时候，很多服务放出来的工具只是对旧 API 做了一层简单包装，根本没考虑 Agent 好不好用。举个例子：查“过去一个月所有广告的行为数据”，原接口一股脑返回一大段动辄十几万字的明细。面向 Agent 改完，核心就是两个动作：把每个关键字段的业务含义说清楚——这个指标到底度量什么；再做渐进式披露——第一次只给必要的核心指标，长尾明细留给 Agent 需要细查时再调工具去取，第一次没必要全塞给它。顺带也优先给脚本而不是堆提示词（prompt），把上下文长度控住。
+为什么要多花功夫做这层翻译？直接把老接口的原始数据吐给 Agent 不行吗？
+
+还真不行。我在[《Context is All You Need》](../context-is-all-you-need/)里把上下文窗口比作一张面积有限的工作台。老接口原本是给前端页面或者传统程序写的，压根没考虑过 Agent 的“油耗”——如果你直接把原始响应原样灌进去，会立刻撞上三个坑：
+
+1. **上下文瞬间被垃圾撑爆，既烧钱又变笨**：比如查“过去一个月所有广告的行为数据”，老接口往往一股脑吐出十几万字的原始明细，里头九成是底层 ID、重复结构和当前任务用不上的字段。一趟查询就把工作台堆满，不仅白烧大量 Token，模型还容易被噪声带偏、开始瞎答。
+2. **字段名像天书，模型只能靠猜**：老系统里充斥着 `stat_type_2`、`biz_flag` 这种只有老开发才懂的缩写。人不解释清楚，Agent 读到这些字段只能猜含义，猜错一个指标，后面的分析结论全跟着跑偏。
+3. **步骤碎、来回折腾**：很多老接口查一件事要连续调三五个接口再自己拼表。如果靠写一大段提示词（prompt）教 Agent 一步步去拼，既慢又容易漏步。
+
+年初 CLI 兴起的时候，很多服务放出来的工具只是对旧 API 做了一层机械搬运，上面三个坑一个没躲开。真正面向 Agent 改造接口，其实就抓住三条：
+
+- **先给摘要，再按需下钻（渐进式披露）**：第一次查询只返回最核心的汇总指标，把十几万字压成几百字高密度信息；真需要看某条广告的明细，再让 Agent 调另一个细粒度工具去查，没必要第一轮就全塞给它。
+- **每个字段都说人话**：在返回结构或工具说明里，把关键指标的业务含义写明白——这个数字到底怎么算的、单位是什么，别让模型猜。
+- **能合成一个脚本，就别靠提示词硬撑**：把多步机械查询和清洗逻辑封进脚本或工具里，Agent 调一次就拿到干净结果，既省上下文，又稳得多。
 
 ### ③ 用调用记录反哺老系统重构
 
@@ -206,7 +218,7 @@ RPA（流程自动化，就是用代码模拟人的鼠标键盘操作）以前�
 |---|---|---|
 | GPT-6 Astra / GPT-6.2 Astra | OpenAI 官方发布页（2026-09 / 2026-11） | [openai.com/index/gpt-6-astra](https://openai.com/index/gpt-6-astra/)、[introducing-gpt-6-2-astra-sol](https://openai.com/index/introducing-gpt-6-2-astra-sol/) |
 | Claude Code / Claude in Chrome | Claude Code 文档；浏览器操控需搭配的官方扩展 | [code.claude.com/docs/en/overview](https://code.claude.com/docs/en/overview)、[code.claude.com/docs/en/chrome](https://code.claude.com/docs/en/chrome) |
-| Codex | OpenAI Codex（桌面应用内置浏览器） | [openai.com/codex](https://openai.com/codex/) |
+| Codex | OpenAI Codex（支持桌面应用内置浏览器与官方 Chrome 插件） | [openai.com/codex](https://openai.com/codex/) |
 | GLM-5.3 | z.ai 官方模型文档 | [docs.z.ai/guides/llm/glm-5.3](https://docs.z.ai/guides/llm/glm-5.3) |
 | DeepSeek V4.1 Flash | DeepSeek API 定价页 | [api-docs.deepseek.com/quick_start/pricing](https://api-docs.deepseek.com/quick_start/pricing/) |
 | Apple macOS 27 SLA | macOS 虚拟化授权与限制 | [apple.com/legal/sla/docs/macOS27.pdf](https://www.apple.com/legal/sla/docs/macOS27.pdf) |
