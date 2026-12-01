@@ -139,15 +139,17 @@ RPA（流程自动化，用代码模拟人的鼠标键盘操作）以前靠人�
 
 **第一步：Cookie 同步。** 很多人会问：我在自己电脑的 Chrome 里明明登录好了，为啥还要同步门禁卡？因为真正干活的脚本或 Agent 往往跑在另一台机器上（比如前面说的云端 Linux），那台机器手里没有这张卡。
 
-我高频用的是 [CookieCloud](https://github.com/easychen/CookieCloud)：浏览器装个插件，在自己内网搭一个小服务，定时把加密后的门禁卡同步上去，云端 Agent 直接去取。虽然同步的是加密后的内容，但整条链路都要按敏感凭据对待。我自己的安全红线是：**绝不把这个服务暴露到公网上让人从外面访问。** 开源项目的安全强度参差不齐，官方也建议自己搭，别为省事把配门禁卡的机器挂到大街上。
+我高频用的是 [CookieCloud](https://github.com/easychen/CookieCloud)：浏览器装个插件，在自己内网搭一个服务端（支持多个用户一起用，云端存的都是加密后的数据），定时把加密后的门禁卡同步上去，拿出来既可以给云端 Agent 用，也可以给常规的自动化程序用。虽然同步的是加密后的内容，但整条链路都要按敏感凭据对待。我自己的安全红线是：**绝不把这个服务暴露到公网上让人从外面访问。** 开源项目的安全强度参差不齐，官方也建议自己搭，别为省事把配门禁卡的机器挂到大街上。
 
 **第二步：逆向签名。** 只靠同步门禁卡，迟早会遇到两道坎。一是门禁卡会过期，短的 24 小时，长的约一周，没及时同步自动化就断线，这时得让代码自己走完登录、领新卡；二是有些网站会在每张单子上盖一个现算的**“防伪章”**（俗称签名）——章的内容跟当前时间和单子内容挂钩，每张都不一样，抄旧单子当场就会被识破。
 
 逆向签名，就是搞清楚这个防伪章是怎么刻出来的，让脚本自己盖。难点全看服务端设了多少门槛：抖音、BOSS 直聘这类把数据当生命线的大厂业务，强度完全不是一个量级，不在本文讨论范围内；值得做这件事的，多半是内部老系统或业务不敏感的小厂服务。具体怎么做不用你操心，让 Agent 带上浏览器操控能力去分析——这类活在前 AI 时代门槛极高，现在门槛降了一大截。
 
-**第三步：客户端与个人设备。** 不止网页。装在电脑或手机上的独立软件（客户端）也一样在往后台递单子，只是单子封在程序里，得先把程序拆开看。常见场景比如电商卖家用的本地打单或 ERP 客户端、外贸和物流公司的桌面查单工具——只有桌面版，没有网页版，厂商要么压根不开放接口，要么接口费贵得离谱。
+**第三步：客户端与个人设备。** 不止网页，装在电脑或手机上的独立软件（客户端）同样可以取数，最常见的无非两条路：**发请求**和**读本地数据库**。像电商卖家用的本地打单或 ERP 客户端、外贸和物流公司的桌面查单工具——只有桌面版，没有网页版，厂商要么压根不开放接口，要么接口费贵得离谱。
 
-这类活可以交给 [rea](https://github.com/morluto/rea)（[rea.tools](https://rea.tools/)），让 Agent 去拆解程序到底怎么工作，内部软件和普通桌面客户端多数情况都能摸清楚。我自己小米手环的数据也是同理：手环 App 每天往云端递单子，逆向出来之后，我自己每天汇总、做二次分析。手机这条线门槛更高，往往要 root（拿到手机最高权限），偏个人折腾，这里不展开。
+这类拆解程序的活可以交给 [rea](https://github.com/morluto/rea)（[rea.tools](https://rea.tools/)）。说句实话，之前 rea 在社区特别火的时候，我没去凑那个热闹——网上晒出来的很多案例偏玩具性质，真放到生产环境里最有价值的落点，恰恰是**企业老旧软件和设施的改造**，把客户端里封着的请求逻辑摸清楚。
+
+另一种常见情况则是直接读本地数据库。比如我自己小米手环的数据，走的就不是模拟发请求，而是手机拿到 root（最高权限）后直接拿到本地数据库的读取权限，再每天汇总、做二次分析。发请求和读本地数据库，基本覆盖了客户端层面最常见的两种业务取数场景。手机这条线门槛更高、偏个人折腾，这里就不展开了。
 
 ### 风控才是真门槛
 
@@ -157,6 +159,8 @@ RPA（流程自动化，用代码模拟人的鼠标键盘操作）以前靠人�
 - **服务端看你的“节奏”**：这条拦的主要是请求重放。真人打开一个页面，浏览器会顺手递十几张小单子（加载图片、上报浏览记录）；你的脚本只递那一张关键单子，还每秒准点递一次，就像**进超市直奔收银台、一眼不看货架，还一分钟来一趟**，保安自然会多看你两眼。
 
 讲这些不是为了教“怎么绕”，而是把边界划清楚：**大厂核心数据线风控极严，别去碰；在自己有授权的非核心业务、内部老 OA、小厂 SaaS、个人设备上做自动化才是主场，但同样要把频率、重试和错误处理设计进 Loop**，不然一样会被限流、被临时封号。
+
+想把风控背后的逻辑真正吃透，顺手推荐一本书——[《风控要略：互联网业务反欺诈之路》](https://weread.qq.com/web/reader/3ef321f071fd5a9d3effb02)。在我看来，这是做互联网业务的一本必读书。读完之后，不管你面对的是国内的微信，还是海外的 Claude Code，对平台风控到底在防什么、怎么判，都会有非常深层的理解。
 
 最后补两句实操提醒：第一，**做逆向或拆解分析时，千万别用 Claude Code 和 Codex 去搞——这类操作很容易触发风控、直接封号**（安全策略紧的模型也动不动拒答）。在自己有合法授权的内部系统或个人设备分析里，换 [GLM-5.3](https://docs.z.ai/guides/llm/glm-5.3)、[DeepSeek V4.1 Flash](https://api-docs.deepseek.com/quick_start/pricing/) 这类模型配合，既不担封号风险，推进也顺得多；第二，**别重复造轮子**，常见需求先让 Agent 去 GitHub 搜一圈，大部分情况找个开源项目改改就能用，别把精力耗在非核心的事情上。
 
@@ -247,18 +251,16 @@ RPA（流程自动化，用代码模拟人的鼠标键盘操作）以前靠人�
 | Proxmox VE | 开源服务器虚拟化平台（Windows 虚拟机授权另算） | [proxmox.com · Proxmox VE](https://www.proxmox.com/en/products/proxmox-virtual-environment/overview) |
 | Tailscale | 组网工具，aru 私网通信的推荐底座 | [tailscale.com](https://tailscale.com) |
 
-### 模型、条款与配套深链
+### 配套工具、条款与延伸阅读
 
 | 条目 | 说明 | 地址 |
 |---|---|---|
-| GPT-6 Astra / GPT-6.2 Astra | OpenAI 官方发布页（2026-09 / 2026-11） | [openai.com/index/gpt-6-astra](https://openai.com/index/gpt-6-astra/)、[introducing-gpt-6-2-astra-sol](https://openai.com/index/introducing-gpt-6-2-astra-sol/) |
 | Claude Code / Claude in Chrome | Claude Code 文档；浏览器操控需搭配的官方扩展 | [code.claude.com/docs/en/overview](https://code.claude.com/docs/en/overview)、[code.claude.com/docs/en/chrome](https://code.claude.com/docs/en/chrome) |
 | Codex | OpenAI Codex（支持原生桌面操控 Computer Use、桌面应用内置浏览器与官方 Chrome 插件） | [openai.com/codex](https://openai.com/codex/) |
-| GLM-5.3 | z.ai 官方模型文档 | [docs.z.ai/guides/llm/glm-5.3](https://docs.z.ai/guides/llm/glm-5.3) |
-| DeepSeek V4.1 Flash | DeepSeek API 定价页 | [api-docs.deepseek.com/quick_start/pricing](https://api-docs.deepseek.com/quick_start/pricing/) |
 | Apple macOS 27 SLA | macOS 虚拟化授权与限制 | [apple.com/legal/sla/docs/macOS27.pdf](https://www.apple.com/legal/sla/docs/macOS27.pdf) |
 | FSL-1.1-MIT | aru 采用的许可证（限制商用，版本发布两年后转 MIT） | [fsl.software](https://fsl.software/) |
 | PiKVM | 硬件 KVM 路线的成熟开源参考 | [pikvm.org](https://pikvm.org/) |
+| 《风控要略：互联网业务反欺诈之路》 | 互联网业务风控必读，理解微信、Claude Code 等各类平台风控逻辑 | [微信读书](https://weread.qq.com/web/reader/3ef321f071fd5a9d3effb02) |
 
 ### 相关文章
 
