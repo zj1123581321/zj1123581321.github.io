@@ -16,11 +16,11 @@ description: "屏幕上看得见的数据，在自己有权限的范围里，通
 
 在 Agent 时代，应该有一个朴素的信念：**屏幕上看得见的数据，就有办法拿到；人能点的操作，Agent 就能做。** 把 Agent 当成一个新来的实习生来看就行——人能看、人能点的活，它大多都能接（前提当然是自己有权限的账号、内部系统或个人数据，能走官方接口或导出功能的先走官方）。真正要算的账，从来不是“能不能”，而是工程成本、实现速度和准确率。
 
-还有一句话我反复跟人讲：**好的上下文配弱模型，往往比差的上下文配强模型效果更好。** 所以这篇不聊怎么追新模型，聊的是怎么把 Agent 能看到、能动手的数据范围做大。我除了给公司搭这套东西，自己也在一点点搭建“整个人生的上下文”——个人和公司，路数是一样的。
+还有一句话我反复跟人讲：**好的上下文配弱模型，往往比差的上下文配强模型效果更好。** 在企业里落地 AI，核心就是一步步让内部信息对 Agent **可读、可写、可复盘**。所以这篇不聊怎么追新模型，聊的是怎么把 Agent 能看到、能动手的数据范围做大。我除了给公司搭这套东西，自己也在一点点搭建“整个人生的上下文”——个人和公司，路数是一样的。
 
-整篇文章的路线很清楚：先让 Agent 像人一样看屏幕、点鼠标，把流程跑通，这是**野路**（第一、二节）；跑顺之后，把用得最勤的环节写成脚本，再进一步绕过界面直接跟后台打交道，这是**修平**（第三节）；最后把这些路统一收口管起来，就是**大道**（第四节）。至于截图加图片理解这类单纯“看屏幕”的能力，如今已经非常成熟，这里就不展开了。
+整篇文章的路线很清楚：先让 Agent 像人一样看屏幕、点鼠标，把流程跑通，这是**野路**（第一、二节）；跑顺之后，把用得最勤的环节写成脚本，再进一步绕过界面直接跟后台打交道，这是**修平**（第三节）；最后把这些路统一收口管起来，就是**大道**（第四节）。当然，这几种手段不是死板的晋级阶梯，而是按准确度、成本、速度和使用频率去挑的菜单——有些只需要从界面取数的低频活，做到**截图加 OCR（文字识别）**或停在界面层就完全够用，没必要每条路都修到头。
 
-AI 让很多事的动手成本变低了，但人的精力还是有限的。所以我做事的顺序一直是：**先跑通，再修路。** 就像一块草地，先让人踩出一条野路，再沿着野路的走向铺石板路，而不是一开始就谋求一步到位把所有系统重做一遍——那是对人精力的极大浪费。
+AI 让很多事的动手成本变低了，但人的精力还是有限的。所以我做事的顺序一直是：**先跑通，再修路。** 就像一块草地，先让人踩出一条野路，再沿着野路的走向铺石板路，而不是一开始就谋求一步到位把所有系统重做一遍——那是对人精力的极大浪费。这里说的是投资顺序，不是每条小径都要铺成柏油马路。
 
 落到 Agent 上也一样：先给它配齐最通用的能力，把业务闭环跑通；跑一段时间，翻翻行为日志，哪段路被踩得最狠、最拖进度，就先修哪段。**在我的用量下，人的注意力比 Token 贵得多，这套做法省的是前者。**
 
@@ -32,7 +32,7 @@ AI 让很多事的动手成本变低了，但人的精力还是有限的。所�
 
 ### 操控电脑，拆开看是两层
 
-第一层是软件：Agent 怎么“看见”屏幕。最好用的是读界面的结构化描述，相当于直接看页面的“目录”，又快又准；但有些软件压根没提供（比如游戏、自己画界面的软件），有些出于风控（网站或软件用来防机器人的一套安全检查）故意屏蔽了，这时候就得靠截图加图片理解兜底，所以截图能力也必须有。还有一个很现实的问题：人和 Agent 共用一台电脑时，它干活会不会把你的鼠标抢走？在 Mac 上普遍能做到后台静默操作；在 Windows 上，经常还是会把你的鼠标抢过去。
+第一层是软件：Agent 怎么“看见”屏幕。最好用的是读界面的结构化描述（行业里叫“无障碍树”），相当于直接看页面的“目录”，又快又准，而且结构稳定、更容易复用缓存，省时省钱；但有些软件压根没提供（比如游戏、自己画界面的软件），有些出于风控（网站或软件用来防机器人的一套安全检查）故意屏蔽了，这时候就得靠截图加图片理解兜底，所以截图能力也必须有。还有一个很现实的问题：人和 Agent 共用一台电脑时，它干活会不会把你的鼠标抢走？在 Mac 上普遍能做到后台静默操作；在 Windows 上，经常还是会把你的鼠标抢过去。
 
 第二层是模型：有没有专门练过操作电脑。简单任务无所谓；复杂任务，比如操作 3D 软件建模，专门练过的明显更稳。9 月 OpenAI 发的 [GPT-6 Astra](https://openai.com/index/gpt-6-astra/) 出来时那么惊艳，11 月又迭代到 [GPT-6.2 Astra](https://openai.com/index/introducing-gpt-6-2-astra-sol/)，靠的就是 Mac 这边系统基建的底子，加上模型本身的专项训练。
 
@@ -43,15 +43,15 @@ AI 让很多事的动手成本变低了，但人的精力还是有限的。所�
 **浏览器侧：**
 
 - 不想离开 Chrome，就用 [Kimi Browser Extension](https://www.kimi.com/en/products/kimi-browser-extension)（原名 WebBridge）。它直接长在 Chrome 里，还能开放给本机的其他 Agent 调用。
-- 愿意给 Agent 单独开一块空间，就试试 [ego lite](https://github.com/citrolabs/ego-lite)。它是第一天就为人机共用设计的浏览器：Agent 在自己的空间里干活，你继续用你的窗口，互不打扰；第一次打开就能把 Chrome 的登录态和插件迁过去，浏览器本体免费下载。
+- 愿意给 Agent 单独开一块空间，就试试 [ego lite](https://github.com/citrolabs/ego-lite)。它是第一天就为人机共用设计的浏览器：Agent 在自己的空间里干活，你继续用你的窗口，互不打扰；第一次打开就能把 Chrome 的登录态和插件迁过去，迁完之后也能继续装 Chrome 扩展，浏览器本体免费下载。
 - 平时用 Claude Code 或 Codex，它们各自都有官方的 Chrome 浏览器插件（Claude Code 是 Claude in Chrome，Codex 桌面版里也能装官方 Chrome 插件，直接接管你已登录的浏览器标签页），跟着常用客户端走最省心。
 
 **电脑侧：**
 
 - [agent-desktop](https://github.com/vercel-labs/agent-desktop)：主打读界面结构，不抢鼠标，适合界面规矩的软件。
 - [cua](https://github.com/trycua/cua)：界面结构加截图双保险，对那些自己画界面的软件（比如游戏、一些设计工具）兜底更强。
-- [LCU](https://github.com/amontlabs/lcu)：社区把 Codex 自家的桌面操控能力拆出来给其他 Agent 用，Mac 和 Linux 都能跑。
-- [Kimi Code](https://github.com/MoonshotAI/kimi-code) 的桌面操控插件：Mac 上后台静默不抢鼠标；Windows 版虽然也有，但干活时会短暂接管鼠标键盘，体验明显打折。
+- **Codex 原生桌面操控**与 [LCU](https://github.com/amontlabs/lcu)：如果你本来就在用 Codex，直接开它自带的桌面操控就能试；想把这套能力拆出来给其他 Agent 用，社区做了 LCU，Mac 和 Linux 都能跑。
+- [Kimi Code](https://github.com/MoonshotAI/kimi-code) 的桌面操控插件：Mac 上后台静默不抢鼠标，还能给本机其他 Agent 调用；Windows 版虽然也有，但干活时会短暂接管鼠标键盘，体验明显打折。
 
 具体怎么配，还是得结合自己手里要操作的软件和场景需求来定（毕竟前面说过，操控电脑是软件层和模型层两块配合）。如果不想纠结、想先找一套最省心的通用组合，对绝大多数人来说，**`ego lite` 配合 `cua` 比较通用，而且不挑你背后用的是哪家 Agent。**
 
@@ -98,7 +98,7 @@ iOS 和 Mac 出于安全考虑，对 Agent 会越来越不友好，很多权限�
 
 说白了，它就是**给 Agent 用的“[网易 UU 远程](https://uuyc.163.com)”**。我写的这个工具叫 [agent-remote-use](https://github.com/zlxlabs/agent-remote-use)，取 Agent Remote Use 的首字母，后面简称 aru。
 
-我手头除了随身用的 MacBook Air，还专门给 Agent 配了一台 Mac Studio、一台 Mac mini，外加两台 Windows 虚拟机和一台实体机做业务验证和挂机。给人用的远程软件，解决的是“一个人连一台电脑”；aru 要解决的是“**一群 Agent 抢几台电脑**”。
+我自己的 Claude Code 全部跑在远程的 Linux 主机上，随身这台 MacBook Air 里压根不跑 Agent。手头除了这台随身笔记本，还专门配了一台 Mac Studio、一台 Mac mini，外加两台 Windows 虚拟机和一台实体机做业务验证和挂机。给人用的远程软件，解决的是“一个人连一台电脑”；aru 要解决的是“**一群 Agent 抢几台电脑**”。
 
 所以它更像一个**网吧前台**：谁来上机先登记（**发工牌**，哪个 Agent 能用哪台电脑），给你几号机、几点下机（**排班**，一台桌面同一时间只借给一个 Agent，用完还回来；浏览器的不同账号可以并行），顺手**帮传文件**，再**记一本操作账**。至于具体怎么点屏幕，它全交给上面那些现成工具。
 
@@ -172,9 +172,9 @@ RPA（流程自动化，用代码模拟人的鼠标键盘操作）以前靠人�
 
 先说我觉得最值钱的一点：**它是老系统改造的中转桥梁——起新业务，不搞崩旧业务。**
 
-老系统改起来有多麻烦，做过的人都知道：动一下，怕把正在跑的业务搞崩。我的做法是不动它，在前面搭一座桥。新的 AI 业务全部从桥上过，**老系统看到的永远只是一个守规矩的访客**。限流、挑哪几个接口开放给 Agent、权限和账单，这些脏活累活全收在桥上。下一个项目要接同一个老系统？来前台领一张新房卡就行，不用从头再搭一遍，跨项目直接复用。
+老系统改起来有多麻烦，做过的人都知道：动一下，怕把正在跑的业务搞崩。我的做法是不动它，在前面搭一座桥。新的 AI 业务全部从桥上过，**老系统看到的永远只是一个守规矩的访客**。同一套上游接口按团队分配权限和额度、挑哪几个接口开放、控制请求频率和同时在途的并发数，再加上完整的调用审计和账单，这些脏活累活全收在桥上。下一个项目要接同一个老系统？来前台领一张新房卡就行，不用从头再搭一遍，跨项目直接复用。
 
-我们真实遇到过 Agent 高频请求把内部老系统打爆、资源耗尽，也遇到过触发外部限流、账号被临时禁用的情况。内部老系统是按人类手速设计的，从没考虑过 Agent 这种高频物种。所以桥上要设两层限额，就像**景区限流**：每个旅行团（单个 Agent）有人数上限，景区（整个老系统）还有一个总量上限，哪个超了都直接回一句“太快了，等会儿再来”。当然，单人低频、低风险的场景直接调用也没问题；一旦多个团队共享、或者老系统扛不住高频调用，这座桥就非常值得搭。
+我们真实遇到过 Agent 高频请求把内部老系统打爆、资源耗尽，也遇到过触发外部限流（比如接口直接返回 429 限流报错）、账号被临时禁用的情况。内部老系统是按人类手速设计的，从没考虑过 Agent 这种高频物种。所以桥上要设两层限额，就像**景区限流**：每个旅行团（单个 Agent 或团队）有人数上限，景区（整个老系统）还有一个总并发和总量上限，哪个超了都直接回一句“太快了，等会儿再来”。当然，单人低频、低风险的场景直接调用也没问题；一旦多个团队共享、或者老系统扛不住高频调用，这座桥就非常值得搭。
 
 ### ② 配套做一层翻译：把老接口改成 Agent 爱吃的样子
 
@@ -211,12 +211,12 @@ RPA（流程自动化，用代码模拟人的鼠标键盘操作）以前靠人�
 
 [《吃一堑，长一智》](../261004-context-and-loop/)里我说，Agent 时代最重要的两个词是 Context 和 Loop。这篇做的事情，是把过去“人专属”的软件和设备——那些没有开放接口、只有界面的封闭系统——也拉进这两个词的势力范围：
 
-- **Context**：只要屏幕上看得见的数据，不管一开始是让 Agent 盯着界面去拿，还是后面绕过界面直接调接口，终归都能变成 Agent 拿得到的上下文；
-- **Loop**：浏览器与桌面操控先替人把断点接上，高频动作再一步步修成脚本、接口和网关；中转桥梁兜住老系统的底线，调用日志又反过来指明下一轮该修哪段路。
+- **Context**：只要屏幕上看得见的数据，不管一开始是让 Agent 盯着界面去拿，还是后面绕过界面直接调接口，终归都能变成 Agent 拿得到的上下文；而跑出来的一条条调用历史，本身也是最真实的业务上下文。
+- **Loop**：浏览器与桌面操控先替人把断点接上，高频动作再一步步修成脚本、接口和网关；中转桥梁兜住老系统的底线，调用日志又反过来一边帮团队打磨 Agent 工具、一边指明底层系统下一轮该先改哪里。
 
 能走官方的，先走官方。
 
-先让 Agent 把路踩出来，再看日志决定修哪段。路修平了，人就可以从路上撤下来。
+先让 Agent 把路踩出来，再看日志决定修哪段。路修平了，人才能从重复操作里撤下来，把有限的注意力腾给下一轮更有价值的探索。
 
 以上，一家之言，不一定对。希望对各位有所帮助。
 
@@ -231,15 +231,15 @@ RPA（流程自动化，用代码模拟人的鼠标键盘操作）以前靠人�
 | 工具 | 用途 | 地址 |
 |---|---|---|
 | Kimi Browser Extension（原 Kimi WebBridge） | Chrome / Edge 浏览器操控扩展，支持本地 Agent 模式对接 | [kimi.com/en/products/kimi-browser-extension](https://www.kimi.com/en/products/kimi-browser-extension) |
-| Kimi Code | CLI Coding Agent（命令行里跑的写代码 Agent），可安装官方 Computer Use 插件 | [github.com/MoonshotAI/kimi-code](https://github.com/MoonshotAI/kimi-code) |
-| ego lite | 为人与 Agent 协作设计的浏览器（macOS / Windows；浏览器本体免费但不开源；GitHub 仓库里的公开资料与技能为 MIT） | [github.com/citrolabs/ego-lite](https://github.com/citrolabs/ego-lite) |
+| Kimi Code | CLI Coding Agent（命令行里跑的写代码 Agent），可安装官方 Computer Use 插件（macOS 后台静默，且可开放给本机其他 Agent 调用） | [github.com/MoonshotAI/kimi-code](https://github.com/MoonshotAI/kimi-code) |
+| ego lite | 为人与 Agent 协作设计的浏览器（macOS / Windows；支持迁移及继续安装 Chrome 扩展；浏览器本体免费但不开源；GitHub 仓库里的公开资料与技能为 MIT） | [github.com/citrolabs/ego-lite](https://github.com/citrolabs/ego-lite) |
 | agent-desktop | 基于无障碍树的桌面操控（Vercel Labs，Apache-2.0；默认不抢鼠标，需图形会话；另有 screenshot 命令作截图兜底） | [github.com/vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop) |
 | cua / cua-driver | 无障碍树 + 截图融合的桌面操控驱动与沙箱（driver 为 MIT，另有 perception 扩展兜底） | [github.com/trycua/cua](https://github.com/trycua/cua) |
 | LCU | 将 Codex Computer Use 解耦给兼容 MCP（模型上下文协议）客户端（Apple Silicon macOS / Linux，需本地官方 ChatGPT 桌面运行时，安装前置以 LCU 文档为准） | [github.com/amontlabs/lcu](https://github.com/amontlabs/lcu) |
 | Orca | 用自有订阅跑多机 Agent 舰队，终端 / 文本编排见长 | [github.com/stablyai/orca](https://github.com/stablyai/orca) |
 | Herdr | Coding Agent 多机多端宿主，SSH / Tailscale（组网工具）连接 | [herdr.dev](https://herdr.dev/) |
-| agent-remote-use（aru） | 多 Agent 共享真机的排班网关（本文作者作品；即将正式公开；采用 FSL-1.1-MIT，允许内部与非竞争性自用，版本发布两年后转 MIT；仅私网部署，节点需已登录未锁屏桌面会话） | [github.com/zlxlabs/agent-remote-use](https://github.com/zlxlabs/agent-remote-use) |
-| agent-device | 手机、模拟器与真机的设备层适配 | [github.com/callstack/agent-device](https://github.com/callstack/agent-device) |
+| agent-remote-use（aru） | 多 Agent 共享真机的排班网关（本文作者作品；即将正式公开；架构分 gateway 调度端、node 受控端与上游 adapter，支持 Windows / macOS / Linux 桌面；采用 FSL-1.1-MIT，允许内部与非竞争性自用，版本发布两年后转 MIT；仅私网部署，节点需已登录未锁屏桌面会话） | [github.com/zlxlabs/agent-remote-use](https://github.com/zlxlabs/agent-remote-use) |
+| agent-device | 手机、模拟器与真机的设备层适配（在 aru 中挂在 Mac 节点下，支持 iOS 模拟器、Android 模拟器及 USB 数据线直连的安卓真机） | [github.com/callstack/agent-device](https://github.com/callstack/agent-device) |
 | CookieCloud | 浏览器 Cookie 端对端加密同步（建议局域网自建服务端，绝不暴露公网） | [github.com/easychen/CookieCloud](https://github.com/easychen/CookieCloud) |
 | rea | 用 Agent 逆向应用行为与本地二进制（GitHub 现象级项目，官方只认 morluto/rea 与 [rea.tools](https://rea.tools/)，谨防仿冒仓） | [github.com/morluto/rea](https://github.com/morluto/rea) |
 | 影刀 RPA | 企业 AI Agent、组织 AI 与 RPA 自动化平台 | [www.yingdao.com](https://www.yingdao.com) |
@@ -253,7 +253,7 @@ RPA（流程自动化，用代码模拟人的鼠标键盘操作）以前靠人�
 |---|---|---|
 | GPT-6 Astra / GPT-6.2 Astra | OpenAI 官方发布页（2026-09 / 2026-11） | [openai.com/index/gpt-6-astra](https://openai.com/index/gpt-6-astra/)、[introducing-gpt-6-2-astra-sol](https://openai.com/index/introducing-gpt-6-2-astra-sol/) |
 | Claude Code / Claude in Chrome | Claude Code 文档；浏览器操控需搭配的官方扩展 | [code.claude.com/docs/en/overview](https://code.claude.com/docs/en/overview)、[code.claude.com/docs/en/chrome](https://code.claude.com/docs/en/chrome) |
-| Codex | OpenAI Codex（支持桌面应用内置浏览器与官方 Chrome 插件） | [openai.com/codex](https://openai.com/codex/) |
+| Codex | OpenAI Codex（支持原生桌面操控 Computer Use、桌面应用内置浏览器与官方 Chrome 插件） | [openai.com/codex](https://openai.com/codex/) |
 | GLM-5.3 | z.ai 官方模型文档 | [docs.z.ai/guides/llm/glm-5.3](https://docs.z.ai/guides/llm/glm-5.3) |
 | DeepSeek V4.1 Flash | DeepSeek API 定价页 | [api-docs.deepseek.com/quick_start/pricing](https://api-docs.deepseek.com/quick_start/pricing/) |
 | Apple macOS 27 SLA | macOS 虚拟化授权与限制 | [apple.com/legal/sla/docs/macOS27.pdf](https://www.apple.com/legal/sla/docs/macOS27.pdf) |
