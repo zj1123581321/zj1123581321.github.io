@@ -24,7 +24,7 @@ description: "屏幕上看得见的数据，就有办法拿到；人能点的操
 
 AI 让很多事的动手成本变低了，但人的精力还是有限的。所以我做事的顺序一直是：**先跑通，再修路。** 就像一块草地，先让人踩出一条野路，再沿着野路的走向铺石板路，而不是一开始就谋求一步到位把所有系统重做一遍——那是对人精力的极大浪费。这里说的是投资顺序，不是每条小径都要铺成柏油马路。
 
-落到 Agent 上也一样：先给它配齐最通用的能力，把业务闭环跑通；跑一段时间，翻翻行为日志，哪段路被踩得最狠、最拖进度，就先修哪段。**在我的用量下，人的注意力比 Token 贵得多，这套做法省的是前者。**
+落到 Agent 上也一样：先给它配齐最通用的能力，把业务闭环跑通；跑一段时间，翻翻行为日志，哪段路被踩得最狠、最拖进度，就先修哪段。**在我的用量下，人的注意力比 Token 贵得多，这套做法先省的是前者；**而我在[《人生的塞尔达时期》](../260721-the-zelda-phase-of-life/)里也写过，**Agent 的注意力同样是稀缺资源，得省着用在关键信息的决策上。**所以后面把高频流程固化成脚本、把老接口翻译瘦身，做的其实是第二层卸载。
 
 ![先跑通，再修路：让 Agent 接管老系统的四步菜单](images/f1-evolution.png)
 
@@ -104,18 +104,18 @@ iOS 和 Mac 出于安全考虑，对 Agent 会越来越不友好，很多权限�
 
 所以它更像一个**网吧前台**：谁来上机先登记（**发工牌**，哪个 Agent 能用哪台电脑），给你几号机、几点下机（**排班**，一台桌面同一时间只借给一个 Agent，用完还回来；浏览器的不同账号可以并行），顺手**帮传文件**，再**记一本操作账**。至于具体怎么点屏幕，它全交给上面那些现成工具。
 
-这个项目是开源的（许可证只限制拿去商用，个人和团队内部自己用完全无所谓，具体见附录），过段时间我会单独发帖、配演示视频正式公开。本质上这个需求偏小众，但对有这批机器的人来说又挺刚需，放出来省得大家重复造轮子。先劝退一句：**如果你只有一台电脑，人和 Agent 在同一台机器上，完全不需要装它。**
+这个项目已经正式开源（`v0.1.0` 已在 GitHub 公开，许可证只限制拿去商用，个人和团队内部自己用完全无所谓，具体见附录），仓库里也附了一段 60 秒的流程介绍视频。本质上这个需求偏小众，但对有这批机器的人来说又挺刚需，放出来省得大家重复造轮子。先劝退一句：**如果你只有一台电脑，人和 Agent 在同一台机器上，完全不需要装它。**
 
 手机这边 aru 也顺手接了：PC 层面浏览器加桌面操控已经能覆盖九成九的日常场景；真需要操作手机时，aru 下面接了 [agent-device](https://github.com/callstack/agent-device)（连在 Mac 上的手机模拟器和安卓真机）。电脑、手机、浏览器这几双手都在授权范围内放开之后，人在数字世界里的常规操作，Agent 大多就能接手了。
 
 我自己就是这套工具的高频用户，所以我评价它到底好不好用，标准很简单：**需要我亲自打开“网易 UU 远程”的次数，是不是越来越少了？** 当绝大多数验证和点鼠标的活都交给 Agent 干完，就说明这套东西真的跑起来了。
 
 ![云端 Agent 操控多台真机：aru 像“网吧前台”](images/f3-multi-machine-aru.png)
-<!-- 视频嵌入占位：agent-remote-use（aru）演示视频。此处适合嵌入即将发布的演示视频，并附单独发布帖的链接。 -->
+> 60 秒流程介绍视频（动画示意）：可在 [GitHub 仓库中文 README](https://github.com/zlxlabs/agent-remote-use/blob/main/README.zh-CN.md) 顶部直接在线播放，或 [下载 MP4（v0.1.0）](https://github.com/zlxlabs/agent-remote-use/releases/download/v0.1.0/aru-intro-zh.mp4)。
 
 ## 三、把野路修平：写脚本，再跳过界面
 
-野路跑一段时间之后，当 Token 成本太高、速度太慢、准确率太低，开始拖慢整个 Loop，就该回头翻行为日志了——偶尔跑一次的继续走野路，跑得最勤、最拖进度的那段，才值得动手修平。这也是我一直强调要留住 Agent 行为日志的原因：不复盘用量，你根本不知道哪段路值得铺。
+野路跑一段时间之后，当 Token 成本太高、速度太慢、准确率太低，或者 Agent 反复把注意力耗在毫无不确定性的固定步骤上、开始拖慢整个 Loop，就该回头翻行为日志了——偶尔跑一次的继续走野路，跑得最勤、最拖进度的那段，才值得动手修平。这也是我一直强调要留住 Agent 行为日志的原因：不复盘用量，你根本不知道哪段路值得铺。
 
 ### 第一级修平：让 Agent 写脚本
 
@@ -164,7 +164,7 @@ RPA（流程自动化，用代码模拟人的鼠标键盘操作）以前靠人�
 
 想把风控背后的逻辑真正吃透，顺手推荐一本书——[《风控要略：互联网业务反欺诈之路》](https://weread.qq.com/web/reader/3ef321f071fd5a9d3effb02)。在我看来，这是做互联网业务的一本必读书。读完之后，不管你面对的是国内的微信，还是海外的 Claude Code，对平台风控到底在防什么、怎么判，都会有非常深层的理解。
 
-最后补两句实操提醒：第一，**做逆向或拆解分析时，千万别用 Claude Code 和 Codex 去搞——这类操作很容易触发风控、直接封号**（安全策略紧的模型也动不动拒答）。在自己有合法授权的内部系统或个人设备分析里，换 [GLM-5.3](https://docs.z.ai/guides/llm/glm-5.3)、[DeepSeek V4.1 Flash](https://api-docs.deepseek.com/quick_start/pricing/) 这类模型配合，既不担封号风险，推进也顺得多；第二，**别重复造轮子**，常见需求先让 Agent 去 GitHub 搜一圈，大部分情况找个开源项目改改就能用，别把精力耗在非核心的事情上。
+最后补两句实操提醒：第一，**做逆向或拆解分析时，千万别用 Anthropic 或 OpenAI 的官方订阅套餐去搞——这类操作不仅用户政策不允许，还很容易触发风控、直接封号**（官方模型安全策略紧，也动不动拒答）。Claude Code 和 Codex 本身只是软件外壳，在自己有合法授权的内部系统或个人设备分析里，把后端换成 [GLM-5.3](https://docs.z.ai/guides/llm/glm-5.3)、[DeepSeek V4.1 Flash](https://api-docs.deepseek.com/quick_start/pricing/) 这类模型配合，既不担封号风险，推进也顺得多；第二，**别重复造轮子**，常见需求先让 Agent 去 GitHub 搜一圈，大部分情况找个开源项目改改就能用，别把精力耗在非核心的事情上。
 
 ![风控才是真门槛：两层检测与安全边界](images/f5-paving-risk-boundary.png)
 
@@ -207,6 +207,8 @@ RPA（流程自动化，用代码模拟人的鼠标键盘操作）以前靠人�
 - **每个字段都说人话**：在返回结果或工具说明里，把关键指标怎么算的、单位是什么写明白，别让模型猜。
 - **能合成一个脚本，就别靠提示词硬撑**：把多步机械查询和清洗逻辑封进脚本或工具里，Agent 调一次就拿到干净结果，既省上下文，又稳得多。
 
+说白了，API 优化不是为了好看，而是把确定性的清洗、拼装和无关噪音全挡在工具层，让 Agent 拿到的每一行信息都服务于判断，把有限的注意力留给真正的业务决策。
+
 看个简单的改造前后对照（数字为示意）：
 
 > **改造前**：调一次“广告数据”，返回十几万字原始明细，几百条记录、每条几十个英文缩写字段。
@@ -237,7 +239,7 @@ RPA（流程自动化，用代码模拟人的鼠标键盘操作）以前靠人�
 
 ## 附录：给 Agent 的参考资料
 
-> 人类读者可以跳过，把链接丢给你的 Agent 就行。除即将正式公开的 agent-remote-use（aru）外，其余第三方工具的公开地址与状态均于 2026-12-01 经过实时核查。
+> 人类读者可以跳过，把链接丢给你的 Agent 就行。第三方工具的公开地址与状态于 2026-12-01 经过实时核查；agent-remote-use（aru）已于 2026-12-03 正式公开（v0.1.0）。
 
 ### 第三方工具清单
 
@@ -251,7 +253,7 @@ RPA（流程自动化，用代码模拟人的鼠标键盘操作）以前靠人�
 | LCU | 将 Codex Computer Use 解耦给兼容 MCP（模型上下文协议）客户端（Apple Silicon macOS / Linux，需本地官方 ChatGPT 桌面运行时，安装前置以 LCU 文档为准） | [github.com/amontlabs/lcu](https://github.com/amontlabs/lcu) |
 | Orca | 用自有订阅跑多机 Agent 舰队，终端 / 文本编排见长 | [github.com/stablyai/orca](https://github.com/stablyai/orca) |
 | Herdr | Coding Agent 多机多端宿主，SSH / Tailscale（组网工具）连接 | [herdr.dev](https://herdr.dev/) |
-| agent-remote-use（aru） | 多 Agent 共享真机的排班网关（本文作者作品；即将正式公开；架构分 gateway 调度端、node 受控端与上游 adapter，支持 Windows / macOS / Linux 桌面；采用 FSL-1.1-MIT，允许内部与非竞争性自用，版本发布两年后转 MIT；仅私网部署，节点需已登录未锁屏桌面会话） | [github.com/zlxlabs/agent-remote-use](https://github.com/zlxlabs/agent-remote-use) |
+| agent-remote-use（aru） | 多 Agent 共享真机的排班网关（本文作者作品；已开源 v0.1.0；架构分 gateway 调度端、node 受控端与上游 adapter，支持 Windows / macOS / Linux 桌面；采用 FSL-1.1-MIT，允许内部与非竞争性自用，版本发布两年后转 MIT；仅私网部署，节点需已登录未锁屏桌面会话） | [github.com/zlxlabs/agent-remote-use](https://github.com/zlxlabs/agent-remote-use) |
 | agent-device | 手机、模拟器与真机的设备层适配（在 aru 中挂在 Mac 节点下，支持 iOS 模拟器、Android 模拟器及 USB 数据线直连的安卓真机） | [github.com/callstack/agent-device](https://github.com/callstack/agent-device) |
 | CookieCloud | 浏览器 Cookie 端对端加密同步（建议局域网自建服务端，绝不暴露公网） | [github.com/easychen/CookieCloud](https://github.com/easychen/CookieCloud) |
 | rea | 用 Agent 逆向应用行为与本地二进制（GitHub 现象级项目，官方只认 morluto/rea 与 [rea.tools](https://rea.tools/)，谨防仿冒仓） | [github.com/morluto/rea](https://github.com/morluto/rea) |
@@ -277,10 +279,11 @@ RPA（流程自动化，用代码模拟人的鼠标键盘操作）以前靠人�
 - [Claude Code：防封号、模型选择与设计哲学](../claude-code-risk-model-philosophy/) —— 海外环境与账号风控体系
 - [Agent 不下班：随时随地随设备的开发体系](../260628-agent-era-dev-anywhere/) —— 24 小时在线主机与远程开发架构
 - [Agent 的遥控器：一台 MBA 的软件清单](../260630-agent-era-mba-setup/) —— 主力放云端、随身带轻薄本的设备分工
+- [人生的塞尔达时期：日均 40 亿 Token 的那一周](../260721-the-zelda-phase-of-life/) —— Agent 注意力稀缺与“把 Token 变成代码”
 - [老树开新花：中小团队的 Agent 落地框架](../260908-smb-agent-framework/) —— Key Proxy 的基础定位与团队网关全家桶
 - [吃一堑，长一智：Agent 时代的两个关键词 Context 与 Loop](../261004-context-and-loop/) —— 本文的方法论主线
 - [众人拾柴火焰高：实体企业上 Agent，用一流模型，选二流方案](../261023-agent-into-enterprise/) —— 组织视角的落地路径
 
 ---
 
-> 本文基于 62 分钟的飞书录制转录结果；事实核查基于 Codex；文章编辑与校对使用 Claude Code + Opus 5.5 与 AGY + Gemini 4 Neon 完成。
+> 本文基于 62 分钟的飞书录制转录结果；事实核查基于 Codex；文章编辑与校对使用 Claude Code + Opus 5.5 与 AGY + Gemini 4 Neon 完成；配图基于 GPT Image 2.5 生成。
