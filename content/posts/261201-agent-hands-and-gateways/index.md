@@ -5,6 +5,7 @@ draft: false
 tags: ["AI", "Agent", "Browser Use", "Computer Use", "RPA", "工程实践"]
 description: "屏幕上看得见的数据，就有办法拿到；人能点的操作，Agent 就能做。从浏览器与桌面操控、多机调度，到写脚本、Cookie 同步、客户端逆向与老系统中转桥，一套“先跑通、再修路”的实战框架。"
 wechat_url: "https://mp.weixin.qq.com/s/wSMvo9ppByq_mtie9Cym9Q"
+x_url: "https://x.com/bylixing/status/2128428897494876391"
 ---
 
 ![逢山开路，遇水架桥：没有接口的老系统，怎么让 Agent 接管？](images/cover.jpg)
