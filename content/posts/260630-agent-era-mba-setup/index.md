@@ -3,6 +3,7 @@ title: "Agent 的遥控器：一台 MBA 的软件清单"
 date: 2026-06-30
 tags: ["AI", "远程开发", "工具", "macOS"]
 description: "当开发主力都在云端跑着，手里这台笔记本到底该装什么。从多屏踩坑到远程桌面选型，一份按痛点组织的 MacBook Air 配置参考。"
+wechat_url: "https://mp.weixin.qq.com/s/O-qOkOLg_qpqGdXC4JQSfA"
 ---
 
 本文是「LLM 吞噬一切」系列的客户端篇。远端 24h 大本营怎么搭，见上一篇 [Agent 不下班：随时随地随设备的开发体系](/posts/260628-agent-era-dev-anywhere/)；硬件基座怎么选，见 [Agent 的家](/posts/...)。

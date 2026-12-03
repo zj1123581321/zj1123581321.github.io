@@ -102,7 +102,7 @@ iOS 和 Mac 出于安全考虑，对 Agent 会越来越不友好，很多权限�
 
 我自己的 Claude Code 全部跑在远程的 Linux 主机上，随身这台 MacBook Air 里压根不跑 Agent。手头除了这台随身笔记本，还专门配了一台 Mac Studio、一台 Mac mini，外加两台 Windows 虚拟机和一台实体机做业务验证和挂机。给人用的远程软件，解决的是“一个人连一台电脑”；aru 要解决的是“**一群 Agent 抢几台电脑**”——所以放到调度层看，它更像一个**网吧前台**：谁来上机先登记（**发工牌**，哪个 Agent 能用哪台电脑），给你几号机、几点下机（**排班**，一台桌面同一时间只借给一个 Agent，用完还回来；浏览器的不同账号可以并行），顺手**帮传文件**，再**记一本操作账**。至于具体怎么点屏幕，它全交给上面那些现成工具。
 
-这个项目已经在 GitHub 公开（`v0.1.0`），仓库里也附了一段 60 秒的动画流程介绍视频（可在 [中文 README](https://github.com/zlxlabs/agent-remote-use/blob/main/README.zh-CN.md) 顶部在线播放，或 [下载 MP4](https://github.com/zlxlabs/agent-remote-use/releases/download/v0.1.0/aru-intro-zh.mp4)）。本质上这个需求偏小众，但对有这批机器的人来说又挺刚需，放出来省得大家重复造轮子。先劝退一句：**如果你只有一台电脑，人和 Agent 在同一台机器上，完全不需要装它。**
+这个项目已经在 GitHub 公开（`v0.1.0`），也配了一段 60 秒的动画流程介绍视频（链接见附录）。本质上这个需求偏小众，但对有这批机器的人来说又挺刚需，放出来省得大家重复造轮子。先劝退一句：**如果你只有一台电脑，人和 Agent 在同一台机器上，完全不需要装它。**
 
 手机这边 aru 也顺手接了：PC 层面浏览器加桌面操控已经能覆盖九成九的日常场景；真需要操作手机时，aru 下面接了 [agent-device](https://github.com/callstack/agent-device)（连在 Mac 上的手机模拟器和安卓真机）。电脑、手机、浏览器这几双手都在授权范围内放开之后，人在数字世界里的常规操作，Agent 大多就能接手了。
 
@@ -160,6 +160,8 @@ RPA（流程自动化，用代码模拟人的鼠标键盘操作）以前靠人�
 讲这些不是为了教“怎么绕”，而是把边界划清楚：**大厂核心数据线风控极严，别去碰；在自己有授权的非核心业务、内部老 OA、小厂 SaaS、个人设备上做自动化才是主场，但同样要把频率、重试和错误处理设计进 Loop**，不然一样会被限流、被临时封号。
 
 想把风控背后的逻辑真正吃透，顺手推荐一本书——[《风控要略：互联网业务反欺诈之路》](https://weread.qq.com/web/reader/3ef321f071fd5a9d3effb02)。在我看来，这是做互联网业务的一本必读书。读完之后，不管你面对的是国内的微信，还是海外的 Anthropic / OpenAI 官方账号体系，对平台风控到底在防什么、怎么判，都会有非常深层的理解。
+
+![《风控要略：互联网业务反欺诈之路》](images/book-fengkongyaolue.jpg)
 
 最后补两句实操提醒：
 
@@ -257,7 +259,7 @@ RPA（流程自动化，用代码模拟人的鼠标键盘操作）以前靠人�
 | LCU | 将 Codex Computer Use 解耦给兼容 MCP（模型上下文协议）客户端（Apple Silicon macOS / Linux，需本地官方 ChatGPT 桌面运行时，安装前置以 LCU 文档为准） | [github.com/amontlabs/lcu](https://github.com/amontlabs/lcu) |
 | Orca | 用自有订阅跑多机 Agent 舰队，终端 / 文本编排见长 | [github.com/stablyai/orca](https://github.com/stablyai/orca) |
 | Herdr | Coding Agent 多机多端宿主，SSH / Tailscale（组网工具）连接 | [herdr.dev](https://herdr.dev/) |
-| agent-remote-use（aru） | 多 Agent 共享真机的排班网关（本文作者作品；已开源 v0.1.0；架构分 gateway 调度端、node 受控端与上游 adapter，支持 Windows / macOS / Linux 桌面；采用 FSL-1.1-MIT，允许内部与非竞争性自用，版本发布两年后转 MIT；仅私网部署，节点需已登录未锁屏桌面会话） | [github.com/zlxlabs/agent-remote-use](https://github.com/zlxlabs/agent-remote-use) |
+| agent-remote-use（aru） | 多 Agent 共享真机的排班网关（本文作者作品；已开源 v0.1.0；架构分 gateway 调度端、node 受控端与上游 adapter，支持 Windows / macOS / Linux 桌面；采用 FSL-1.1-MIT，允许内部与非竞争性自用，版本发布两年后转 MIT；仅私网部署，节点需已登录未锁屏桌面会话） | [github.com/zlxlabs/agent-remote-use](https://github.com/zlxlabs/agent-remote-use)、[60s 介绍视频 MP4](https://github.com/zlxlabs/agent-remote-use/releases/download/v0.1.0/aru-intro-zh.mp4) |
 | agent-device | 手机、模拟器与真机的设备层适配（在 aru 中挂在 Mac 节点下，支持 iOS 模拟器、Android 模拟器及 USB 数据线直连的安卓真机） | [github.com/callstack/agent-device](https://github.com/callstack/agent-device) |
 | CookieCloud | 浏览器 Cookie 端对端加密同步（建议局域网自建服务端，绝不暴露公网） | [github.com/easychen/CookieCloud](https://github.com/easychen/CookieCloud) |
 | rea | 用 Agent 逆向应用行为与本地二进制（GitHub 现象级项目，官方只认 morluto/rea 与 [rea.tools](https://rea.tools/)，谨防仿冒仓） | [github.com/morluto/rea](https://github.com/morluto/rea) |
