@@ -5,6 +5,7 @@ draft: false
 tags: ["AI", "Agent", "Browser Use", "Computer Use", "RPA", "工程实践"]
 description: "屏幕上看得见的数据，就有办法拿到；人能点的操作，Agent 就能做。从浏览器与桌面操控、多机调度，到写脚本、Cookie 同步、客户端逆向与老系统中转桥，一套“先跑通、再修路”的实战框架。"
 wechat_url: "https://mp.weixin.qq.com/s/wSMvo9ppByq_mtie9Cym9Q"
+x_url: "https://x.com/bylixing/status/2128428897494876391"
 ---
 
 ![逢山开路，遇水架桥：没有接口的老系统，怎么让 Agent 接管？](images/cover.jpg)
@@ -252,16 +253,16 @@ RPA（流程自动化，用代码模拟人的鼠标键盘操作）以前靠人�
 
 | 工具 | 用途 | 地址 |
 |---|---|---|
-| Kimi Browser Extension（原 Kimi WebBridge） | Chrome / Edge 浏览器操控扩展，支持本地 Agent 模式对接 | [kimi.com/en/products/kimi-browser-extension](https://www.kimi.com/en/products/kimi-browser-extension) |
-| Kimi Code | CLI Coding Agent（命令行里跑的写代码 Agent），可安装官方 Computer Use 插件（macOS 后台静默，且可开放给本机其他 Agent 调用） | [github.com/MoonshotAI/kimi-code](https://github.com/MoonshotAI/kimi-code) |
+| Kimi Browser Extension（原 Kimi WebBridge） | Chrome / Edge 浏览器操控扩展，支持本地 Agent 模式对接 | [kimi.com/en/products/kimi-browser-extension](https://www.kimi.com/en/products/kimi-browser-extension)（X: [@Kimi_Moonshot](https://x.com/Kimi_Moonshot)） |
+| Kimi Code | CLI Coding Agent（命令行里跑的写代码 Agent），可安装官方 Computer Use 插件（macOS 后台静默，且可开放给本机其他 Agent 调用） | [github.com/MoonshotAI/kimi-code](https://github.com/MoonshotAI/kimi-code)（X: [@Kimi_Moonshot](https://x.com/Kimi_Moonshot)） |
 | ego lite | 为人与 Agent 协作设计的浏览器（macOS / Windows；支持迁移及继续安装 Chrome 扩展；浏览器本体免费但不开源；GitHub 仓库里的公开资料与技能为 MIT） | [github.com/citrolabs/ego-lite](https://github.com/citrolabs/ego-lite) |
-| agent-desktop | 基于无障碍树的桌面操控（Vercel Labs，Apache-2.0；默认不抢鼠标，需图形会话；另有 screenshot 命令作截图兜底） | [github.com/vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop) |
+| agent-desktop | 基于无障碍树的桌面操控（Vercel Labs，Apache-2.0；默认不抢鼠标，需图形会话；另有 screenshot 命令作截图兜底） | [github.com/vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop)（X: [@vercel_dev](https://x.com/vercel_dev)） |
 | cua / cua-driver | 无障碍树 + 截图融合的桌面操控驱动与沙箱（driver 为 MIT，另有 perception 扩展兜底） | [github.com/trycua/cua](https://github.com/trycua/cua) |
 | LCU | 将 Codex Computer Use 解耦给兼容 MCP（模型上下文协议）客户端（Apple Silicon macOS / Linux，需本地官方 ChatGPT 桌面运行时，安装前置以 LCU 文档为准） | [github.com/amontlabs/lcu](https://github.com/amontlabs/lcu) |
-| Orca | 用自有订阅跑多机 Agent 舰队，终端 / 文本编排见长 | [github.com/stablyai/orca](https://github.com/stablyai/orca) |
-| Herdr | Coding Agent 多机多端宿主，SSH / Tailscale（组网工具）连接 | [herdr.dev](https://herdr.dev/) |
+| Orca | 用自有订阅跑多机 Agent 舰队，终端 / 文本编排见长 | [github.com/stablyai/orca](https://github.com/stablyai/orca)（X: [@orca_build](https://x.com/orca_build)） |
+| Herdr | Coding Agent 多机多端宿主，SSH / Tailscale（组网工具）连接 | [herdr.dev](https://herdr.dev/)（X: [@herdrdev](https://x.com/herdrdev)） |
 | agent-remote-use（aru） | 多 Agent 共享真机的排班网关（本文作者作品；已开源 v0.1.0；架构分 gateway 调度端、node 受控端与上游 adapter，支持 Windows / macOS / Linux 桌面；采用 FSL-1.1-MIT，允许内部与非竞争性自用，版本发布两年后转 MIT；仅私网部署，节点需已登录未锁屏桌面会话） | [github.com/zlxlabs/agent-remote-use](https://github.com/zlxlabs/agent-remote-use)、[60s 介绍视频 MP4](https://github.com/zlxlabs/agent-remote-use/releases/download/v0.1.0/aru-intro-zh.mp4) |
-| agent-device | 手机、模拟器与真机的设备层适配（在 aru 中挂在 Mac 节点下，支持 iOS 模拟器、Android 模拟器及 USB 数据线直连的安卓真机） | [github.com/callstack/agent-device](https://github.com/callstack/agent-device) |
+| agent-device | 手机、模拟器与真机的设备层适配（在 aru 中挂在 Mac 节点下，支持 iOS 模拟器、Android 模拟器及 USB 数据线直连的安卓真机） | [github.com/callstack/agent-device](https://github.com/callstack/agent-device)（X: [@callstackio](https://x.com/callstackio)） |
 | CookieCloud | 浏览器 Cookie 端对端加密同步（建议局域网自建服务端，绝不暴露公网） | [github.com/easychen/CookieCloud](https://github.com/easychen/CookieCloud) |
 | rea | 用 Agent 逆向应用行为与本地二进制（GitHub 现象级项目，官方只认 morluto/rea 与 [rea.tools](https://rea.tools/)，谨防仿冒仓） | [github.com/morluto/rea](https://github.com/morluto/rea) |
 | 影刀 RPA | 企业 AI Agent、组织 AI 与 RPA 自动化平台 | [www.yingdao.com](https://www.yingdao.com) |

@@ -103,7 +103,7 @@ node build.mjs content/posts/261023-xxx --ref post/261023-xxx
 
 - 公众号：目标有 `wechat_url` → 用它（保持可点链接）；没有 → 目标博客 URL（随后按
   mdnice 同款转脚注）。
-- X：一律 → 目标博客 URL（frontmatter `url:` 优先，否则 `/posts/<目录名>/`）。
+- X：目标有 `x_url` → 用它（不拼博客 `#锚点`）；没有 → 目标博客 URL（frontmatter `url:` 优先，否则 `/posts/<目录名>/`）。
 - 外链（除 `mp.weixin.qq.com`）在公众号版全部转为文末脚注。
 
 ## wechat_url 约定
@@ -151,7 +151,11 @@ URL、同一文本对应多个目标/URL 时报错停止。
 运行：
 
 ```bash
+# 直连本机 ~/.kimi-webbridge/config.json
 node tools/publish/x-draft.mjs content/posts/261004-context-and-loop
+
+# 通过 ARU 走远程设备（如 mba）的 WebBridge 槽位（自动借还租约，图片自动分块传入）
+node tools/publish/x-draft.mjs content/posts/261201-agent-hands-and-gateways --rebuild --aru-device mba --aru-browser webbridge:chrome#1
 ```
 
 命令会打印预检的图片段数量、总字数和带字幕的图片数，然后在 X 新建一篇长文章草稿，填写标题、

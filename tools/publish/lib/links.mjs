@@ -108,11 +108,18 @@ export function rewriteLinksForWechat(markdown, index, dirName) {
   });
 }
 
-// X 链接映射：内链一律 → 博客 URL；外链原样。
+// X 链接映射：
+//   内链有 x_url → X 链接（不拼接博客 #锚点）
+//   内链无 x_url → 博客 URL（含 #锚点）
+//   外链 → 原样
 export function rewriteLinksForX(markdown, index, dirName) {
   return rewriteLinks(markdown, (text, href) => {
     const internal = resolveInternalLink(href, index, dirName);
     if (!internal) return null;
+    const xUrl = index.byDir.get(internal.dirName)?.fm?.x_url;
+    if (typeof xUrl === 'string' && xUrl) {
+      return `[${text}](${xUrl})`;
+    }
     return `[${text}](${blogUrlOf(internal.dirName, index) + internal.hash})`;
   });
 }

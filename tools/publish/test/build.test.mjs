@@ -131,10 +131,33 @@ test('内链三态映射：有 wechat_url → 公众号链接；无 → 博客 U
     () => rewriteLinksForWechat('[断链](../nope-xyz/)', index, '260100-fake'),
     /找不到内链目标/
   );
-  // X：内链一律博客 URL，不带 title
+  // X：有 x_url → X 链接（不带锚点）；无 x_url → 博客 URL，不带 title
+  const indexWithX = {
+    byDir: new Map([
+      [
+        '260809-multi-agent-scheduling-architecture',
+        {
+          dirName: '260809-multi-agent-scheduling-architecture',
+          fm: {
+            wechat_url: 'https://mp.weixin.qq.com/s/E64iWXnuryt9HhU2cQ91xw',
+            x_url: 'https://x.com/bylixing/status/2112810419211677808',
+          },
+        },
+      ],
+      ['260328-context-is-all-you-need', { dirName: '260328-context-is-all-you-need', fm: { url: '/posts/context-is-all-you-need/' } }],
+    ]),
+    byUrlLast: new Map([['context-is-all-you-need', '260328-context-is-all-you-need']]),
+  };
   const outX = rewriteLinksForX(md, index, '260100-fake');
   assert.match(outX, /\[这篇\]\(https:\/\/zj1123581321\.com\/posts\/260809-multi-agent-scheduling-architecture\/\)/);
   assert.match(outX, /\[那篇\]\(https:\/\/zj1123581321\.com\/posts\/context-is-all-you-need\/\)/);
+  const outXPreferred = rewriteLinksForX(
+    '看 [这篇](../260809-multi-agent-scheduling-architecture/#sec) 和 [那篇](../context-is-all-you-need/#intro)。',
+    indexWithX,
+    '260100-fake'
+  );
+  assert.match(outXPreferred, /\[这篇\]\(https:\/\/x\.com\/bylixing\/status\/2112810419211677808\)/);
+  assert.match(outXPreferred, /\[那篇\]\(https:\/\/zj1123581321\.com\/posts\/context-is-all-you-need\/#intro\)/);
 });
 
 test('公众号外链转脚注：非微信 http(s) 加 title；mp.weixin 保持可点', () => {

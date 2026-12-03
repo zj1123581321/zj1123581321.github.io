@@ -1,10 +1,16 @@
+import { execFile as execFileCb } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { promisify } from 'node:util';
+
+const execFile = promisify(execFileCb);
+const CHUNK_BASE64_SIZE = 48 * 1024;
 
 export const BRIDGE_SESSION = 'md2p-x-draft';
 export const ARTICLES_URL = 'https://x.com/compose/articles';
-export const CREATE_SELECTOR = 'button[aria-label="create"]';
+export const CREATE_SELECTOR =
+  'button[aria-label="create"], [data-testid="empty_state_button_text"]';
 export const TITLE_SELECTOR = 'textarea[name="文章标题"]';
 export const COVER_INPUT_SELECTOR = 'input[type="file"][data-testid="fileInput"]';
 export const COVER_APPLY_SELECTOR = '[data-md2p-cover-apply="1"]';
@@ -88,6 +94,88 @@ export class BridgeClient {
 
   findTab(url) {
     return this.command('find_tab', { url });
+  }
+}
+
+export class AruBridgeClient {
+  constructor({ lease, resource, aruBin = 'aru', execFileImpl = execFile }) {
+    this.lease = lease;
+    this.resource = resource;
+    this.aruBin = aruBin;
+    this.execFileImpl = execFileImpl;
+    this.supportsChunkedBase64 = true;
+  }
+
+  async command(tool, params = {}) {
+    const args = [
+      'call',
+      '--lease',
+      this.lease,
+      '--resource',
+      this.resource,
+      '--tool',
+      tool,
+      '--params',
+      JSON.stringify(params),
+    ];
+    let stdout;
+    try {
+      ({ stdout } = await this.execFileImpl(this.aruBin, args, {
+        maxBuffer: 16 * 1024 * 1024,
+      }));
+    } catch (error) {
+      const detail = error.stderr?.trim() || error.stdout?.trim() || error.message;
+      throw new Error(`aru call ${tool} failed: ${detail}`, { cause: error });
+    }
+    let envelope;
+    try {
+      envelope = JSON.parse(stdout);
+    } catch (error) {
+      throw new Error(`aru call ${tool} 返回非 JSON：${stdout.slice(0, 200)}`, { cause: error });
+    }
+    if (envelope?.status !== 'SUCCEEDED' || envelope?.result?.ok !== true) {
+      const msg =
+        envelope?.result?.error?.message ??
+        envelope?.error?.message ??
+        envelope?.status ??
+        '未提供错误信息';
+      throw new Error(`aru call ${tool} failed: ${msg}`);
+    }
+    return envelope.result.data;
+  }
+
+  navigate(args) {
+    return this.command('navigate', args);
+  }
+
+  click(args) {
+    return this.command('click', args);
+  }
+
+  fill(args) {
+    return this.command('fill', args);
+  }
+
+  evaluate(args) {
+    return this.command('evaluate', args);
+  }
+
+  listTabs() {
+    return this.command('list_tabs', {});
+  }
+
+  findTab(url) {
+    return this.command('find_tab', { url });
+  }
+}
+
+async function stageChunkedBase64(bridge, base64) {
+  await bridge.evaluate({ code: 'window.__md2p_b64 = ""; true;' });
+  for (let offset = 0; offset < base64.length; offset += CHUNK_BASE64_SIZE) {
+    const chunk = base64.slice(offset, offset + CHUNK_BASE64_SIZE);
+    await bridge.evaluate({
+      code: `window.__md2p_b64 += ${JSON.stringify(chunk)}; true;`,
+    });
   }
 }
 
@@ -493,11 +581,13 @@ export function buildHtmlPasteCode(html) {
   })()`;
 }
 
-export function buildCoverFileCode({ base64, filename, mimeType }) {
+export function buildCoverFileCode({ base64, base64Expr, filename, mimeType }) {
+  const b64Source = base64Expr ?? JSON.stringify(base64);
   return `(() => {
     const input = document.querySelector(${JSON.stringify(COVER_INPUT_SELECTOR)});
     if (!input) throw new Error('封面文件输入不存在');
-    const bytes = Uint8Array.from(atob(${JSON.stringify(base64)}), (char) => char.charCodeAt(0));
+    const bytes = Uint8Array.from(atob(${b64Source}), (char) => char.charCodeAt(0));
+    ${base64Expr ? 'delete window.__md2p_b64;' : ''}
     const file = new File([bytes], ${JSON.stringify(filename)}, {type: ${JSON.stringify(mimeType)}});
     const data = new DataTransfer();
     data.items.add(file);
@@ -507,7 +597,8 @@ export function buildCoverFileCode({ base64, filename, mimeType }) {
   })()`;
 }
 
-export function buildImagePasteCode({ base64, filename, mimeType }) {
+export function buildImagePasteCode({ base64, base64Expr, filename, mimeType }) {
+  const b64Source = base64Expr ?? JSON.stringify(base64);
   return `(() => {
     const editor = document.querySelector(${JSON.stringify(EDITOR_SELECTOR)});
     if (!editor) throw new Error('正文编辑器不存在');
@@ -518,7 +609,8 @@ export function buildImagePasteCode({ base64, filename, mimeType }) {
     range.collapse(false);
     selection.removeAllRanges();
     selection.addRange(range);
-    const bytes = Uint8Array.from(atob(${JSON.stringify(base64)}), (char) => char.charCodeAt(0));
+    const bytes = Uint8Array.from(atob(${b64Source}), (char) => char.charCodeAt(0));
+    ${base64Expr ? 'delete window.__md2p_b64;' : ''}
     const file = new File([bytes], ${JSON.stringify(filename)}, {type: ${JSON.stringify(mimeType)}});
     const data = new DataTransfer();
     data.items.add(file);
@@ -639,13 +731,25 @@ export async function runXDraft({
     if (data.cover) {
       const coverPath = resolveAsset(outDir, data.cover);
       const coverBytes = fs.readFileSync(coverPath);
-      await bridge.evaluate({
-        code: buildCoverFileCode({
-          base64: coverBytes.toString('base64'),
-          filename: path.basename(coverPath),
-          mimeType: mimeTypeFor(coverPath),
-        }),
-      });
+      const coverB64 = coverBytes.toString('base64');
+      if (bridge.supportsChunkedBase64) {
+        await stageChunkedBase64(bridge, coverB64);
+        await bridge.evaluate({
+          code: buildCoverFileCode({
+            base64Expr: 'window.__md2p_b64',
+            filename: path.basename(coverPath),
+            mimeType: mimeTypeFor(coverPath),
+          }),
+        });
+      } else {
+        await bridge.evaluate({
+          code: buildCoverFileCode({
+            base64: coverB64,
+            filename: path.basename(coverPath),
+            mimeType: mimeTypeFor(coverPath),
+          }),
+        });
+      }
       await waitForCondition({
         bridge,
         code: coverDialogReadyCode(),
@@ -696,13 +800,25 @@ export async function runXDraft({
         const isGif = isGifSegment(segment);
         const imagePath = resolveAsset(outDir, segment.src);
         const bytes = fs.readFileSync(imagePath);
-        await bridge.evaluate({
-          code: buildImagePasteCode({
-            base64: bytes.toString('base64'),
-            filename: path.basename(imagePath),
-            mimeType: mimeTypeFor(imagePath),
-          }),
-        });
+        const imageB64 = bytes.toString('base64');
+        if (bridge.supportsChunkedBase64) {
+          await stageChunkedBase64(bridge, imageB64);
+          await bridge.evaluate({
+            code: buildImagePasteCode({
+              base64Expr: 'window.__md2p_b64',
+              filename: path.basename(imagePath),
+              mimeType: mimeTypeFor(imagePath),
+            }),
+          });
+        } else {
+          await bridge.evaluate({
+            code: buildImagePasteCode({
+              base64: imageB64,
+              filename: path.basename(imagePath),
+              mimeType: mimeTypeFor(imagePath),
+            }),
+          });
+        }
         await waitForCondition({
           bridge,
           code: imageUploadStateCode(),
