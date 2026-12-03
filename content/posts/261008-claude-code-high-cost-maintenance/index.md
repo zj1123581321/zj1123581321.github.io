@@ -4,6 +4,7 @@ date: 2026-10-08
 draft: false
 tags: ["Claude Code", "AI", "风控"]
 description: "封号潮之下，一篇讲完：服务方的风控目的、风控为什么是概率题、模拟海外华人的完整逻辑、之前没细说的批量化成本，以及我自己的新加坡住宅 IP 落地框架。高成本的另一面，是长期的低成本。"
+x_url: "https://x.com/bylixing/status/2108210423539609808"
 ---
 
 ![成本即护城河](images/cover.jpg)
