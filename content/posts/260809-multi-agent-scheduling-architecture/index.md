@@ -369,7 +369,7 @@ Agent 能自主跑多久不出岔子？这个指标最能看人和 Agent 的能�
 
 ### "别做 Loop，建软件工厂"
 
-[Dexter Horthy](https://www.youtube.com/watch?v=xgkjtF89-44)（多 Agent 编排工具 Orca 的创始人，YC 孵化器背景）提出了"软件工厂"的概念——他和我有一个高度一致的观察：
+[Dexter Horthy](https://www.youtube.com/watch?v=xgkjtF89-44)（HumanLayer 创始人，YC 孵化器背景）提出了"软件工厂"的概念——他和我有一个高度一致的观察：
 
 传统的开发流程是一个循环：写代码→审查→合并→部署→收到反馈→再写代码。当 Agent 接管了"写代码"这一步之后，写代码的速度飞快了，但**瓶颈迅速转移到了"审查代码"上**——写得再快，审查跟不上就是白搭。
 

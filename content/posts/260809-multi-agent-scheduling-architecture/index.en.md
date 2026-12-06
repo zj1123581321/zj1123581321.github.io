@@ -370,7 +370,7 @@ There's one more principle: **do every low-cost form of record-keeping.** Never 
 
 ### "Don't Build Loops, Build a Software Factory"
 
-[Dexter Horthy](https://www.youtube.com/watch?v=xgkjtF89-44) (founder of the multi-agent orchestration tool Orca, with a YC background) put forward the concept of a "software factory," and he and I share a very similar observation:
+[Dexter Horthy](https://www.youtube.com/watch?v=xgkjtF89-44) (founder of HumanLayer, with a YC background) put forward the concept of a "software factory," and he and I share a very similar observation:
 
 The traditional development process is a loop: write code → review → merge → deploy → get feedback → write code again. Once agents take over the "write code" step, code gets written blazingly fast, but **the bottleneck quickly shifts to "reviewing code"**. No matter how fast the writing is, it's pointless if review can't keep up.
 
