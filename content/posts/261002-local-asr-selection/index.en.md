@@ -2,13 +2,15 @@
 title: "Giving Your Agent a Pair of Ears"
 date: 2026-10-02
 draft: false
-sourceHash: "sha256:aeec16c12f364bf5f75dbecbcfe88abdb20fe59a69c264362b32710fb652ddcd"
+sourceHash: "sha256:e163da4aa6c7f03a0486febc6068d1e3aeb220f34226dd58693ffe3f92077555"
 translatedBy: "claude-cli/sonnet"
 description: "Audio and video carry a huge amount of information that the text world doesn't, but an Agent can't read it. I run more than ten hours of audio and video transcription every day, all on ordinary computers at home, and the core idea is just one thing: transcribe accurately enough, and leave the rest to LLM proofreading. Here's how to choose among the mainstream local models, why speaker diarization is so hard, and two open-source transcription services you can plug straight into your workflow."
 ---
 *Translated from the [Chinese original](/posts/261002-local-asr-selection/).*
 
 ![Giving Your Agent a Pair of Ears](images/cover.jpg)
+
+> **Update (2026-12-07)**: Two months after publishing this post, I asked my Coding Agents to push both open-source servers (`CapsWriter ASR Server` and `funasr_spk_server`) toward 100x real-time transcription. With the exact same consumer hardware and no drop in accuracy, `Qwen3-ASR 1.7B` jumped from 8–20x real time to **86–192x real time**—largely eliminating the original "speed vs. quality" trade-off, and I've switched my Mac Studio speaker-diarization server in production over to Qwen3. See the [December 2026 Update](#december-2026-update-no-longer-choosing-between-speed-and-quality) at the bottom.
 
 In [*Observing the World*](../260914-observing-the-world/), I mentioned that I transcribe more than ten hours of audio and video every day. Quite a few friends asked: what's running underneath?
 
@@ -164,6 +166,30 @@ I use these two ASR services at high frequency every day, and for more than just
 **When a tool takes on the nature of a basic building block, you only need to keep maintaining it, and downstream programs calling it through an interface can grow all kinds of application-layer things.** This is also why I increasingly enjoy writing servers.
 
 Open-sourcing these projects is also meant to help everyone skip the ASR pitfalls, so you can go straight to assembling and building more interesting things. If you also have a device that runs 24 hours a day, give it a try.
+
+## December 2026 Update: No Longer Choosing Between Speed and Quality
+
+When I wrote this post in October, I assumed `Qwen3-ASR 1.7B` at ~8x real time on an M1 Max and ~20x on an RTX 3060 was already close to the ceiling on consumer hardware, so I settled for a split setup: Paraformer / FunASR for speed, Qwen3 only when I needed quality.
+
+Then a simple thought hit me: **when working with Agents, the hidden bottleneck alongside human attention is human ambition.** So this week I gave the Coding Agents on both repos a seemingly unreasonable wish—push local transcription toward **100x real time** without sacrificing accuracy.
+
+Without upgrading a single GPU or swapping to a smaller model, engineering optimizations unlocked the idle compute that had been sitting on the table. Here are the end-to-end measured numbers on 1 hour of real audio:
+
+| Scenario (1 hour of real audio) | Hardware | Oct Baseline | Dec Measured | Speed & Gain |
+|---|---|---|---|---|
+| `Qwen3-ASR` pure transcription | Mac Studio M1 Max | ~7.5 min (~8x) | **18.7 s** | **192x real time** (~24x faster) |
+| `Qwen3-ASR` + word timestamps (CapsWriter) | RTX 3060 12G | ~3 min (~20x) | **29.8 s** (31.6 s w/ upload) | **121x real time** (~6x faster) |
+| `Qwen3-ASR` + speaker diarization (funasr_spk) | Mac Studio M1 Max | ~7.5 min (~8x) | **41.6 s** | **86.5x real time** (~11x faster) |
+| `Qwen3-ASR` + speaker diarization (funasr_spk) | RTX 3060 12G | ~3 min (~20x) | **73.9 s** (46.7 s core parallel) | **48.7x / 77x real time** |
+| `FunASR` + speaker diarization (funasr_spk) | RTX 3060 12G | 69.9 s (51.5x) | **24.9 s** | **144.5x real time** (2.8x faster) |
+| `SenseVoice Small` fast tier (CapsWriter) | Mac mini M2 Pro | — | **24.8 s** | **145x real time** |
+
+That directly reshaped my production setup:
+
+- **My Mac Studio `funasr_spk_server` in production has officially switched from FunASR to Qwen3**: a full 1-hour podcast with speaker diarization now finishes in **41.6 seconds (86.5x real time)**—even faster than optimized FunASR (42.3 s), while keeping Qwen3's top-tier accuracy.
+- **`CapsWriter ASR Server` also crossed 100x on a single RTX 3060 12G**: lossless BF16 `Qwen3-ASR 1.7B` with word-level timestamps completes 1 hour in **29.8 seconds (121x real time)**, and the lossless MLX build on Mac sped up by 6–8x as well.
+
+All of these improvements are merged and open-sourced in both repositories—pull the latest code and let your Agent inspect it directly.
 
 That's all.
 
