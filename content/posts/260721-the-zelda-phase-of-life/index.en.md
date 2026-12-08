@@ -2,7 +2,7 @@
 title: "The Zelda Chapter of My Life: The Week I Averaged 4 Billion Tokens a Day"
 date: 2026-07-21
 draft: false
-sourceHash: "sha256:0035ffe7835f32a08134d903394a1f4e70cce5ebf39ba1553a5870a8aa6f2ff7"
+sourceHash: "sha256:7ac45a3a69cb6cf5655ef9e7b60b57fa69a0e662b1bfc9237f865e4524db126d"
 translatedBy: "claude-cli/sonnet"
 description: "A write-up from the night all my Token quotas hit their limits: Zelda-style obsession, the logic of harvesting the subsidy window, where Skills end and software begins, the three stages of human-AI collaboration, and how I divide work among models."
 ---
@@ -16,7 +16,7 @@ description: "A write-up from the night all my Token quotas hit their limits: Ze
 
 It's been a while since my last update. The reason is simple: I've been hooked on squeezing every last drop out of Token subsidies.
 
-![Multiple Token plans have hit their limits](<images/多个 Token 套餐已耗尽.png>)
+![Multiple Token plans have hit their limits](images/多个-Token-套餐已耗尽.png)
 
 Claude Code has hit its 7-day limit, Fable 5 (Claude's current top-tier model) has hit its limit, Codex has hit its 7-day limit, and Kimi Code is at 94%. Among the backup channels, GLM has 63% left, Grok has 32%, and DeepSeek and Bailian still have plenty of headroom — but my main drivers have all clocked out.
 
@@ -42,7 +42,7 @@ Objectively speaking, my entire July schedule was arranged around the expiry of 
 
 Note that **this 4 billion was the 20x plan's quota being maxed out, not me being unable to keep up.**
 
-![Token consumption distribution over the past 30 days](<images/近 30 日 token 消耗分布.png>)
+![Token consumption distribution over the past 30 days](images/近-30-日-token-消耗分布.png)
 
 This is a Token usage monitoring dashboard I built myself. Over the past 30 days, total throughput (including cache) works out to an equivalent value of over $27,000 — note that this is only an equivalent estimate at API prices, not an actual bill; what I actually paid was two $200 subscriptions. By Coding Agent, Claude Code and Codex each account for half; by model, the biggest volume comes from gpt-5.6-sol (33%, the main model on the Codex route), Sonnet 5 (24%), Opus 4.8 (18.6%), and Fable 5 (5.6%).
 

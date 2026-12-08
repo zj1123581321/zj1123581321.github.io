@@ -1,0 +1,42 @@
+{{- /* 站点覆盖 oink 的 shell/blog-card.html：卡片不显示任何封面图。
+
+       本站文章封面图是 tools/og/generate.mjs 产出的 `og-card.<lang>.jpg`，
+       它本身就是「标题 + 摘要 + 署名」的分享卡，当卡片缩略图会与卡片正文重复
+       （用户看截图后裁决：首页卡片去掉封面图）。主题的 blog-card 会按
+       featured-image-resolve 显示 images / cover / featured，所以整份覆盖掉，
+       卡片只留标题、日期·字数·阅读时间、标签、摘要。
+       文章页与 og:image / twitter:image 不受影响（仍取 og-card，见
+       layouts/_partials/_funcs/get-page-images.html）。
+       主题升级时需与 themes/oink/layouts/_partials/shell/blog-card.html 对齐。 */ -}}
+{{- $page := . -}}
+{{- $manualLink := partial "content/manual-target.html" $page -}}
+{{- $isExternal := not (not (findRE "^https?://" $manualLink.href)) -}}
+{{- $summary := $page.Description | default $page.RawSummary | plainify | htmlUnescape -}}
+{{- if and (not $summary) (not $isExternal) -}}
+  {{- $summary = $page.Plain | htmlUnescape | truncate 160 -}}
+{{- end -}}
+{{- $summary = $summary | truncate 200 -}}
+{{- /* Authors are excluded: the meta sentence above the terms already names
+     them, and a badge repeating the byline is noise. */ -}}
+{{- $termGroups := partial "shell/blog-terms.html" (dict "page" $page "exclude" (slice "authors")) -}}
+<article class="td-content-card td-blog-card">
+  <div class="td-content-card__body">
+    <h3 class="h5 td-content-card__head td-blog-card__heading">
+      <a class="td-content-card__title" href="{{ $manualLink.href }}"{{ with $manualLink.linkAttr }}{{ . }}{{ end }}{{ if $isExternal }} target="_blank" rel="noopener"{{ end }}>{{ $page.Title }}</a>
+      {{- if $isExternal }}<i class="fa-solid fa-arrow-up-right-from-square fa-xs text-muted" aria-hidden="true"></i>{{ end }}
+    </h3>
+    {{ partial "shell/blog-meta.html" (dict "page" $page "section" false) }}
+    {{- with $termGroups }}
+    <ul class="td-blog-card__tags">
+      {{- range . }}{{ $icon := .icon }}
+      {{- range .terms }}
+      <li>{{ partial "taxonomy-term-badge.html" (dict "term" . "icon" $icon) }}</li>
+      {{- end }}
+      {{- end }}
+    </ul>
+    {{- end }}
+    {{- with $summary }}
+    <p class="td-content-card__description td-blog-card__summary">{{ . }}</p>
+    {{- end }}
+  </div>
+</article>

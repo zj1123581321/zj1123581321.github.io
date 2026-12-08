@@ -1,6 +1,6 @@
 # 杂谈by立行
 
-个人博客，基于 [Hugo](https://gohugo.io/) + [PaperMod](https://github.com/adityatelange/hugo-PaperMod) 主题，部署在 GitHub Pages。
+个人博客，基于 [Hugo](https://gohugo.io/) + [OINK](https://github.com/pgsty/oink) 主题，部署在 GitHub Pages。
 
 **站点地址**：https://zj1123581321.com/
 

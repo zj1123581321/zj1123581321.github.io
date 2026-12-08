@@ -1,0 +1,7 @@
+{{- /* 原 layouts/partials/extend_head.html 里的 Google AdSense 自动广告，
+       挪到 oink 的 head-end 钩子；仅生产环境加载。 */ -}}
+{{ if hugo.IsProduction }}
+<script async
+        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2920695321218858"
+        crossorigin="anonymous"></script>
+{{ end }}

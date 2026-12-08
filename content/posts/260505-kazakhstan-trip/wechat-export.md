@@ -270,7 +270,7 @@ Deep Research 用了四个渠道：**豆包、点点、千问、Gemini**。
 
 第二天是大峡谷。景色苍凉，时常没有信号。这种苍凉的场景很容易让人生出一种悲凉感，心境上不太到位，更多是逐路而行。
 
-![Kolsai Lake 远眺——有沿湖步道](https://raw.githubusercontent.com/zj1123581321/zj1123581321.github.io/main/content/posts/260505-kazakhstan-trip/Kolsai%20Lake%20%E8%BF%9C%E7%9C%BA-%E6%9C%89%E6%B2%BF%E6%B9%96%E6%AD%A5%E9%81%93.jpg)
+![Kolsai Lake 远眺——有沿湖步道](https://raw.githubusercontent.com/zj1123581321/zj1123581321.github.io/main/content/posts/260505-kazakhstan-trip/Kolsai-Lake-%E8%BF%9C%E7%9C%BA-%E6%9C%89%E6%B2%BF%E6%B9%96%E6%AD%A5%E9%81%93.jpg)
 
 ---
 

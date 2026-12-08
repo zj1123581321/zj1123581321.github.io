@@ -1,6 +1,7 @@
 ---
 title: "关于"
 layout: "single"
+type: "docs"
 url: "/about/"
 summary: "about"
 ---

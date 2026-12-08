@@ -15,7 +15,7 @@ wechat_url: "https://mp.weixin.qq.com/s/9IQzxijlbDdLiAiS8np5aQ"
 
 好久没有更新了。原因很简单：沉迷于薅 Token 羊毛中。
 
-![多个 Token 套餐已撞线](<images/多个 Token 套餐已耗尽.png>)
+![多个 Token 套餐已撞线](images/多个-Token-套餐已耗尽.png)
 
 Claude Code 7 天撞线、Fable 5（Claude 当前最顶级的模型）撞线、Codex 7 天撞线，Kimi Code 也到了 94%。备用渠道里 GLM 还剩 63%，Grok 剩 32%，DeepSeek 和百炼倒是余量充足——但主力全歇了。
 
@@ -41,7 +41,7 @@ Claude Code 7 天撞线、Fable 5（Claude 当前最顶级的模型）撞线、C
 
 注意，**这个 40 亿是 20x 套餐的额度被打满了，而不是我自己扛不住了。**
 
-![近 30 日 Token 消耗分布](<images/近 30 日 token 消耗分布.png>)
+![近 30 日 Token 消耗分布](images/近-30-日-token-消耗分布.png)
 
 这是我自己做的 Token 用量监控面板。近 30 天总处理量（含 cache）折算下来等效估值 27,000 多美金——注意这只是按 API 价格的等效估值，不是真实账单，我实际花的钱是两个 200 刀的订阅。Coding Agent 维度，Claude Code 和 Codex 各占一半；模型维度，跑量最大的是 gpt-5.6-sol（33%，Codex 链路的主力模型）、Sonnet 5（24%）、Opus 4.8（18.6%）和 Fable 5（5.6%）。
 
