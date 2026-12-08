@@ -8,7 +8,7 @@ Spec 入口：`README.md`、`hugo.toml`、`.github/workflows/deploy.yml`。ADR�
 
 ## Build, Test, and Development Commands
 
-- 权威验证：Hugo v0.147.5 执行 `hugo --gc --minify --baseURL <url> --destination <临时目录>`，并执行 `git diff --check`。
+- 权威验证：Hugo v0.171.2 执行 `hugo --gc --minify --baseURL <url> --destination <临时目录>`，并执行 `git diff --check`。
 - 本地预览：`hugo server -D`。
 - 修改文章标题或描述后：`node tools/og/generate.mjs content/posts/<slug>`。
 

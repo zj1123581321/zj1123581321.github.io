@@ -2,7 +2,7 @@
 title: "Kazakhstan: Planning with AI, a Drone Blown Away by the Wind, and the Afterglow of a Golden Age"
 date: 2026-05-05
 draft: false
-sourceHash: "sha256:917b462a87639d41b0809c9f4db0ef2ececf59f0582f40df47073f0e1560cf00"
+sourceHash: "sha256:5496284fec1f373d29072f53920ed6ccab5c6059dfb1cb056ab449452263411c"
 translatedBy: "claude-cli/sonnet"
 description: "Ten days in Kazakhstan, April 25 to May 4. I planned the trip with four Deep Research reports, lost my drone to a canyon wind, thought of Iran by the Caspian Sea, and thought of Chen Jingfei in the sunset. A scattered but honest travelogue."
 ---
@@ -272,7 +272,7 @@ The food in the suburbs was very plain. We ate together with local families. Som
 
 The second day was the canyon. The scenery was desolate, and often there was no signal. That kind of desolate scene easily gives rise to a feeling of sorrow, and my mood wasn't really in it, so I mostly just followed the road.
 
-![Distant view of Kolsai Lake, with its lakeside trail](Kolsai Lake 远眺-有沿湖步道.jpg)
+![Distant view of Kolsai Lake, with its lakeside trail](Kolsai-Lake-远眺-有沿湖步道.jpg)
 
 ---
 

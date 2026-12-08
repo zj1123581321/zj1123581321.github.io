@@ -3,57 +3,84 @@ defaultContentLanguage = 'zh'
 defaultContentLanguageInSubdir = false
 disableDefaultLanguageRedirect = true
 enableRobotsTXT = true
-theme = 'PaperMod'
+theme = 'oink'
+
+# oink 的外壳由 front matter 的 type 决定，与目录无关。content/posts/** 不允许改动，
+# 所以用站点级 cascade 给 /posts 子树加 type=blog（博客外壳）与评论开关。
+[[cascade]]
+  type = 'blog'
+  comments = true
+  [cascade.target]
+    path = '{/posts,/posts/**}'
+
+# 首页没有 front matter 可写，用按 kind 匹配的 cascade 把它也送进博客外壳：
+# 博客外壳的 .td-shell-article 自带左右边距（padding: 1.5rem clamp(1rem,4vw,3rem) 3rem）
+# 与最大宽度，默认外壳的 main 两者都没有，中文首页因此贴屏幕左边。
+# 首页去掉左侧文章树与右侧标签云：两侧栏在首页只是重复卡片列表，且撑窄卡片列。
+[[cascade]]
+  type = 'blog'
+  sidebar_enabled = false
+  toc_taxonomies = false
+  [cascade.target]
+    kind = 'home'
+
+[[cascade]]
+  type = 'blog'
+  [cascade.target]
+    kind = 'home'
 
 [languages]
   [languages.zh]
-    languageCode = 'zh-CN'
-    languageName = '简体中文'
+    label = '简体中文'
+    locale = 'zh-CN'
     weight = 1
     title = '杂谈by立行'
 
     [languages.zh.params]
       description = "记录一个数字生活流民的所见，所思。"
-      ogDefaultImage = "/images/og-default.zh.jpg"
+      images = ["/images/og-default.zh.jpg"]
 
-      [languages.zh.params.homeInfoParams]
-        Title = "杂谈by立行"
-        Content = "记录一个数字生活流民的所见，所思。"
-
-    [[languages.zh.menu.main]]
+    [[languages.zh.menus.main]]
       identifier = "archives"
       name = "归档"
       url = "/archives/"
       weight = 10
-    [[languages.zh.menu.main]]
+    # 菜单项不带图标：oink 在窄屏（<768px）会把带图标的菜单项收成纯图标，
+    # 只剩图形无法辨认；去掉图标后窄屏保留「归档 / 标签 / 关于 / 搜索」文字
+    # （用户反馈；见 docs/poc/oink/REPORT.md「样式定档」）。
+      [languages.zh.menus.main.params]
+        icon = false
+    [[languages.zh.menus.main]]
       identifier = "tags"
       name = "标签"
       url = "/tags/"
       weight = 20
-    [[languages.zh.menu.main]]
+      [languages.zh.menus.main.params]
+        icon = false
+    [[languages.zh.menus.main]]
       identifier = "about"
       name = "关于"
       url = "/about/"
       weight = 30
-    [[languages.zh.menu.main]]
+      [languages.zh.menus.main.params]
+        icon = false
+    [[languages.zh.menus.main]]
       identifier = "search"
       name = "搜索"
       url = "/search/"
       weight = 40
+      [languages.zh.menus.main.params]
+        icon = false
 
   [languages.en]
-    languageCode = 'en'
-    languageName = 'English'
+    label = 'English'
+    locale = 'en'
     weight = 2
     title = "Lixing's Blog"
 
     [languages.en.params]
       description = "Notes and thoughts from a digital nomad. Most of my writing is in Chinese — see the Chinese homepage for more."
-      ogDefaultImage = "/images/og-default.en.jpg"
-
-      [languages.en.params.homeInfoParams]
-        Title = "Lixing's Blog"
-        Content = "Notes and thoughts from a digital nomad. Most of my writing is in Chinese — see the [Chinese homepage](https://zj1123581321.com/) for more."
+      images = ["/images/og-default.en.jpg"]
 
     [[languages.en.params.socialIcons]]
       name = "github"
@@ -68,51 +95,60 @@ theme = 'PaperMod'
       name = "rss"
       url = "/en/index.xml"
 
-    [[languages.en.menu.main]]
+    [[languages.en.menus.main]]
       identifier = "archives"
       name = "Archives"
       url = "/archives/"
       weight = 10
-    [[languages.en.menu.main]]
+    # 菜单项不带图标：oink 在窄屏（<768px）会把带图标的菜单项收成纯图标，
+      # 只剩图形无法辨认；去掉图标后窄屏保留文字（见 docs/poc/oink/REPORT.md）。
+      [languages.en.menus.main.params]
+        icon = false
+    [[languages.en.menus.main]]
       identifier = "tags"
       name = "Tags"
       url = "/tags/"
       weight = 20
-    [[languages.en.menu.main]]
+      [languages.en.menus.main.params]
+        icon = false
+    [[languages.en.menus.main]]
       identifier = "about"
       name = "About"
       url = "/about/"
       weight = 30
-    [[languages.en.menu.main]]
+      [languages.en.menus.main.params]
+        icon = false
+    [[languages.en.menus.main]]
       identifier = "search"
       name = "Search"
       url = "/search/"
       weight = 40
-
-[pagination]
-  pagerSize = 10
+      [languages.en.menus.main.params]
+        icon = false
 
 [params]
-  env = "production"
   author = "立行"
-  defaultTheme = "auto"
-  ShowReadingTime = true
-  ShowShareButtons = false
-  ShowPostNavLinks = true
-  ShowBreadCrumbs = true
-  ShowCodeCopyButtons = true
-  ShowToc = true
-  comments = true
+  # oink 的本地全文索引 + 命令面板；PaperMod 的 /index.json 搜索索引不再产出。
+  offline_search = true
 
   [params.social]
     twitter = "bylixing"
 
-  [params.giscus]
-    repo = "zj1123581321/zj1123581321.github.io"
-    repoId = "R_kgDOHRqMOA"
-    category = "Announcements"
-    categoryId = "DIC_kwDOHRqMOM4C5dcC"
-    mapping = "pathname"
+  [params.copyright]
+    authors = "立行"
+    from_year = 2019
+
+  # oink 的评论走 params.comments.giscus（值沿用原 [params.giscus]）。
+  [params.comments]
+    enable = true
+    type = "giscus"
+
+    [params.comments.giscus]
+      repo = "zj1123581321/zj1123581321.github.io"
+      repoId = "R_kgDOHRqMOA"
+      category = "Announcements"
+      categoryId = "DIC_kwDOHRqMOM4C5dcC"
+      mapping = "pathname"
 
   [[params.socialIcons]]
     name = "wechat"
@@ -132,10 +168,33 @@ theme = 'PaperMod'
     name = "rss"
     url = "/index.xml"
 
-[outputs]
-  home = ["HTML", "RSS", "JSON"]
+  [params.ui]
+    # paper（暖色社论）定档为站点预设；外观菜单给读者 paper / news / ink 三选。
+    preset = "paper"
+    preset_menu = ["paper", "news", "ink"]
+    dark_mode = true
+    # 朱色强调：只染侧栏选中、悬停底色、目录胶囊、标签、文本选择与焦点环，
+    # 不动正文链接与行内代码。theme_color_dark 留空，由主题按深色画布 AA 对比度推导。
+    theme_color = "#b23a2b"
+    # 关闭顶部「This page is also available in English」语言建议条。
+    language_suggest = false
+    reading_time = true
+    # 博客根目录是 content/posts，不是默认的 content/blog。
+    blog_section = "posts"
+    # 首页（layouts/index.html）与 /posts/ 都用卡片索引。
+    blog_index = "cards"
+    blog_index_columns = 2
+    # 与旧站 pagination.pagerSize 一致，首页 /page/N/ 页数不变。
+    blog_index_size = 10
+    quick_links = ["archives", "tags"]
 
+# 主题不继承 markup 配置，oink 组件依赖的三项 Goldmark 设置必须由站点给出。
 [markup]
+  [markup.goldmark.renderer]
+    unsafe = true
+  [markup.goldmark.parser]
+    wrapStandAloneImageWithinParagraph = false
+    [markup.goldmark.parser.attribute]
+      block = true
   [markup.highlight]
-    style = "monokai"
-    lineNos = false
+    noClasses = false

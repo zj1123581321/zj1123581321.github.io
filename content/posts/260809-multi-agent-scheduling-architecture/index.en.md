@@ -292,7 +292,7 @@ Now that we've covered "how to build," let's talk about "how to measure."
 
 First the caveat: there is currently no single perfect metric that directly reflects the quality of human-agent collaboration. These metrics are **not for comparing yourself against others**; they're more of an honest dashboard for yourself, an objective, indirect reflection of whether your collaboration with agents is smooth or full of friction.
 
-![My Token usage dashboard: model distribution and collaboration overview for the past 30 days](<images/过去 30 天模型分布.png>)
+![My Token usage dashboard: model distribution and collaboration overview for the past 30 days](images/过去-30-天模型分布.png)
 
 ### 1. Daily Token Consumption (Including Cache)
 

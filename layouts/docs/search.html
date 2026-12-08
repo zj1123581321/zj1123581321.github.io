@@ -1,0 +1,12 @@
+{{ define "main" -}}
+{{- /* 搜索页：oink 的搜索是命令面板（本地 BM25 索引），这里给一个打开面板的入口。 */ -}}
+<div class="td-content">
+  <h1>{{ .Title }}</h1>
+  {{- with .Params.hint }}<p>{{ . }}</p>{{ end }}
+  <button type="button" class="td-search td-search--offline td-search--palette"
+          data-td-shell-search-open aria-controls="td-shell-search" aria-expanded="false">
+    <span class="td-search__icon" aria-hidden="true"></span>
+    <span class="td-search__input form-control">{{ .Params.placeholder | default (T "ui_search") }}</span>
+  </button>
+</div>
+{{ end -}}

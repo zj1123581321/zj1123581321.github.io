@@ -1,0 +1,21 @@
+{{ define "main" -}}
+{{- /* 归档页：按年份分组列出全部文章。oink 没有 archives 布局，用站点模板补一个。 */ -}}
+<div class="td-content">
+  {{ partial "page-title.html" . }}
+  {{ .Content }}
+  {{- $posts := where site.RegularPages "Section" "posts" }}
+  {{- range $posts.GroupByDate "2006" }}
+  <h2 id="year-{{ .Key }}">{{ .Key }}</h2>
+  <table class="td-blog-table">
+    <tbody>
+      {{- range .Pages.ByDate.Reverse }}
+      <tr>
+        <td class="td-blog-table__date"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time></td>
+        <td class="td-blog-table__title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></td>
+      </tr>
+      {{- end }}
+    </tbody>
+  </table>
+  {{- end }}
+</div>
+{{ end -}}

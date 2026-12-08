@@ -1,0 +1,13 @@
+{{- /* oink 的 OG / Twitter Card / Schema 共用这个入口。
+       文章页优先用页面 bundle 里的 og-card.<lang>.jpg（tools/og/generate.mjs 产出），
+       其余情况回退到主题解析器（站点 params.images 等）。 */ -}}
+{{- $imgs := slice -}}
+{{- if and .IsPage (eq .Section "posts") -}}
+  {{- with .Resources.GetMatch (printf "og-card.%s.jpg" .Lang) -}}
+    {{- $imgs = $imgs | append (dict "Image" . "RelPermalink" .RelPermalink "Permalink" .Permalink) -}}
+  {{- end -}}
+{{- end -}}
+{{- if $imgs -}}
+  {{- return $imgs -}}
+{{- end -}}
+{{- return partial "_funcs/get-page-images-resolve.html" . -}}

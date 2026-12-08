@@ -1,6 +1,7 @@
 ---
 title: "About"
 layout: "single"
+type: "docs"
 url: "/en/about/"
 summary: "about"
 ---

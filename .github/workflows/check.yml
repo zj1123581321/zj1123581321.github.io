@@ -9,7 +9,7 @@ jobs:
   check:
     runs-on: ubuntu-latest
     env:
-      HUGO_VERSION: 0.147.5
+      HUGO_VERSION: 0.171.2
     steps:
       - name: Checkout
         uses: actions/checkout@v4

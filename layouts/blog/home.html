@@ -1,0 +1,40 @@
+{{ define "td-style-layout" -}}
+{{- .Store.Set "tdStyleLayout/html" "blog" -}}
+{{ end -}}
+{{ define "main" -}}
+{{- /* 首页：站点标题 + 简介 + 社交图标，下面是 oink 的博客卡片索引。
+       外壳由 hugo.toml 的 kind=home cascade（type=blog）选成博客外壳，
+       因此模板放在类型目录下：布局查找里 layouts/blog/home.html 先于 layouts/index.html；
+       分页仍按旧站每页 10 篇，/page/N/ 不变。 */ -}}
+<div class="td-content">
+  <h1>{{ .Site.Title }}</h1>
+  <p>{{ .Site.Params.description }}</p>
+  {{- with .Site.Params.socialIcons }}
+  <ul class="td-home-social list-inline">
+    {{- $icons := dict "wechat" "fa-brands fa-weixin" "github" "fa-brands fa-github" "x" "fa-brands fa-x-twitter" "rss" "fa-solid fa-rss" }}
+    {{- range . }}
+    {{- $icon := index $icons .name | default "fa-solid fa-link" }}
+    {{- $external := strings.HasPrefix .url "http" }}
+    <li class="list-inline-item">
+      <a href="{{ if $external }}{{ .url }}{{ else }}{{ .url | relURL }}{{ end }}"{{ if $external }} target="_blank" rel="noopener"{{ end }} title="{{ .title | default .name }}">
+        <i class="{{ $icon }}" aria-hidden="true"></i>
+        <span class="visually-hidden">{{ .title | default .name }}</span>
+      </a>
+    </li>
+    {{- end }}
+  </ul>
+  {{- end }}
+</div>
+{{- $posts := where site.RegularPages "Section" (site.Params.ui.blog_section | default "posts") }}
+{{- $size := site.Params.ui.blog_index_size | default 10 }}
+{{- $columns := site.Params.ui.blog_index_columns | default 3 }}
+{{- $pager := .Paginate $posts.ByDate.Reverse $size }}
+<div class="td-blog-cards td-content-cards" data-td-blog-form="cards" style="--td-card-columns: {{ $columns }}">
+  {{- range $pager.Pages }}
+  {{ partial "shell/blog-card.html" . }}
+  {{- end }}
+</div>
+<div class="td-blog-posts__pagination">
+  {{ partial "pagination.html" . }}
+</div>
+{{ end -}}
