@@ -3,6 +3,8 @@ defaultContentLanguage = 'zh'
 defaultContentLanguageInSubdir = false
 disableDefaultLanguageRedirect = true
 enableRobotsTXT = true
+# 中文正文不靠空格分词；不开时整段中文只算 1 个词，字数与阅读时间严重偏低。
+hasCJKLanguage = true
 theme = 'oink'
 
 # oink 的外壳由 front matter 的 type 决定，与目录无关。content/posts/** 不允许改动，
