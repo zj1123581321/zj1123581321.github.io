@@ -2,7 +2,7 @@
 title: "The Zelda Chapter of My Life: The Week I Averaged 4 Billion Tokens a Day"
 date: 2026-07-21
 draft: false
-sourceHash: "sha256:7ac45a3a69cb6cf5655ef9e7b60b57fa69a0e662b1bfc9237f865e4524db126d"
+sourceHash: "sha256:31d5c9979f00855c873de4a13a3cc655972e719d97bf2b0e2aa2e74d2418a8ca"
 translatedBy: "claude-cli/sonnet"
 description: "A write-up from the night all my Token quotas hit their limits: Zelda-style obsession, the logic of harvesting the subsidy window, where Skills end and software begins, the three stages of human-AI collaboration, and how I divide work among models."
 ---
@@ -36,7 +36,7 @@ But lately, I feel like I've found that feeling again.
 
 **Or rather, I may have entered the Zelda chapter of my life.**
 
-My days are now packed with curiosity: I explore many different directions and solve many real problems. Once I get going, I often end up chatting with an Agent until one or two in the morning. I hold a simple belief: as long as something's data is online and large language models have seen related training data, then in principle you can try it with an Agent — my earlier [software post](/en/posts/260220-ai-时代的自用软件工具分享-正文稿/) and [hardware post](/en/posts/260329-ai-hardware-data-security/) both came out of experiments like this.
+My days are now packed with curiosity: I explore many different directions and solve many real problems. Once I get going, I often end up chatting with an Agent until one or two in the morning. I hold a simple belief: as long as something's data is online and large language models have seen related training data, then in principle you can try it with an Agent — my earlier [software post](/en/posts/260220-ai-self-built-tools/) and [hardware post](/en/posts/260329-ai-hardware-data-security/) both came out of experiments like this.
 
 Objectively speaking, my entire July schedule was arranged around the expiry of my Fable 5 quota in Claude Code and the reset time of my Codex quota. Before July 10, my average daily Token consumption was only around 700 to 800 million; on July 10 a new quota cycle began, and to avoid wasting the reset I had to burn through my Fable 5 and Codex quotas in a concentrated push, so consumption shot up — for several days in a row the daily average was above 4 billion (all channels combined).
 
@@ -48,7 +48,7 @@ This is a Token usage monitoring dashboard I built myself. Over the past 30 days
 
 It's easy to go from frugal to extravagant, and hard to go back. Pushing Token usage up is actually pretty easy, but once the Tokens drop, I feel like a useless person — my first instinct on so many things is "can I give this to an Agent?", and I can no longer remember how to do them by hand.
 
-In [The Days of Running Ahead of the Bear](/en/posts/260315-ai-时代闲言几则-正文稿/) I wrote: "This process of building is far more fun than games, and far more addictive; it's very easy to slip into a flow state." Back then it was a feeling; now it's empirical evidence.
+In [The Days of Running Ahead of the Bear](/en/posts/260315-ai-era-musings/) I wrote: "This process of building is far more fun than games, and far more addictive; it's very easy to slip into a flow state." Back then it was a feeling; now it's empirical evidence.
 
 ## 2. Reading the Subsidy Window: Harvest What You Can
 
@@ -60,7 +60,7 @@ Why so aggressive? It comes down to one judgment: **although the average Token c
 
 Think of today's subscription plans as early-bird tickets, or limited-time flash-sale prices during a big e-commerce promotion — the price is unreal precisely because the platforms are still fighting for territory, trading low prices for users and training data rather than trying to make money off you. That's also why I don't think these cheap plans can last: neither Anthropic nor OpenAI has gone public yet, and what they want right now is user scale and behavioral data, not near-term profit. On a $200 monthly plan, I can easily burn through the equivalent of $10,000 in API quota; Codex is even more extreme, where $200 can get you $20,000–30,000 in equivalent consumption — thanks go to Tibo, the person in charge of Codex's quota reset mechanism, whose reset cadence is so well tuned that subscription utilization is absurdly high.
 
-This kind of upside-down pricing obviously can't last long. At the end of my post on [Claude Code's design philosophy](/en/posts/claude-code-risk-model-philosophy/) I wrote "cherish it while it lasts" — that was a judgment; this is doubling down.
+This kind of upside-down pricing obviously can't last long. At the end of my post on [Claude Code's design philosophy](/en/posts/260328-claude-code-risk-model-philosophy/) I wrote "cherish it while it lasts" — that was a judgment; this is doubling down.
 
 So the question becomes: **how do you spend the harvested Tokens so they don't go to waste?** That's the next section.
 
@@ -74,7 +74,7 @@ A Skill's results depend both on how well it's written and on the capability of 
 
 Its upside is a low barrier to entry: it's all natural language, anyone can write one, and it's especially well suited to workflows that keep changing. Put simply, **you're borrowing the Agent's ability to handle uncertainty** — that's where a Skill is most valuable.
 
-But that's also where the limit lies. You'll find that the same Skill run on a different model can easily lose instruction-following quality (though some of that can be pinned down with scripts). The more critical issue is attention. In [Context is All You Need](/en/posts/context-is-all-you-need/) I wrote: **an Agent's attention is its most precious resource, and it should be spent sparingly on resolving uncertainty.**
+But that's also where the limit lies. You'll find that the same Skill run on a different model can easily lose instruction-following quality (though some of that can be pinned down with scripts). The more critical issue is attention. In [Context is All You Need](/en/posts/260328-context-is-all-you-need/) I wrote: **an Agent's attention is its most precious resource, and it should be spent sparingly on resolving uncertainty.**
 
 How to understand that? Think of an Agent's attention as a person's working energy — if you make it spend an hour dealing with a login CAPTCHA, it has an hour less for the real work. People are the same; nobody wants their workday swallowed by that kind of trivia.
 
@@ -90,7 +90,7 @@ Let me use my own example. For the same information-processing and filtering pip
 
 I've already accumulated a batch of these services on my LAN, for example: a YouTube downloader that handles IP-based restrictions, switches language and region settings, and downloads livestreams that are otherwise unavailable; a crawler gateway that, given a URL, fetches content from WeChat official accounts, Xiaohongshu, and Twitter without spending a single Token; an ASR speech-to-text service that batch-transcribes dozens of hours of audio and video every day; and an image OCR and image understanding service.
 
-Once these are built, they can be consumed repeatedly by many downstream scenarios and recombined into new things — whether it's summarizing audio and video across platforms or monitoring livestream feeds on different platforms for me, it's all composed on top of the engineering foundation laid earlier. Each service usually has two or three downstream consumers, and some have four or five. This is the latest progress on the "validate quickly with Skills, pursue stability through engineering" idea from my post on [the tools I grew with AI](/en/posts/260220-ai-时代的自用软件工具分享-正文稿/).
+Once these are built, they can be consumed repeatedly by many downstream scenarios and recombined into new things — whether it's summarizing audio and video across platforms or monitoring livestream feeds on different platforms for me, it's all composed on top of the engineering foundation laid earlier. Each service usually has two or three downstream consumers, and some have four or five. This is the latest progress on the "validate quickly with Skills, pursue stability through engineering" idea from my post on [the tools I grew with AI](/en/posts/260220-ai-self-built-tools/).
 
 ```mermaid
 graph LR
@@ -266,13 +266,13 @@ On domestic models, I have a dilemma I haven't fully thought through: on one han
 
 ## 6. Running Ahead of the Bear, Continued: The Age of Discovery
 
-Everything above is my own little plot of land — specific usage and specific trade-offs. Zooming out to the whole industry, the same logic applies, and this is a sequel to [The Days of Running Ahead of the Bear](/en/posts/260315-ai-时代闲言几则-正文稿/).
+Everything above is my own little plot of land — specific usage and specific trade-offs. Zooming out to the whole industry, the same logic applies, and this is a sequel to [The Days of Running Ahead of the Bear](/en/posts/260315-ai-era-musings/).
 
 ### The Trend Holds, but the Process Is Long
 
 Conclusion first: the big direction hasn't changed — **nobody can change the trend of Agents entering society's production environments.** But the process may be very long, and it's stuck mainly on two levels.
 
-**First, Coding is an accidental and scarce scenario that other fields can hardly replicate.** Why have Agents progressed fastest at writing code? Because only Coding has both of two conditions at once: "open high-value data" and "a closed behavioral loop" — code you write can run, be tested, and be verified, forming a complete feedback loop. Most of the rest of the world has neither: the data may be very valuable but it lives in the heads of industry front-line people; there are too many influencing factors, and a decision can at most raise the probability of success without guaranteeing the outcome — so it's hard to close the loop. The physical world is even harder: all kinds of startups spend heavily to collect physical-world data, but neither in quality nor quantity can it compare with Coding, so progress is bound to be much slower. Put differently, **highly paid programmers plus an open-source community culture is itself an accidental, scarce combination**, and it's hard to find a second one like it in reality. This is also the "dark knowledge" problem I discussed in [The Days of Running Ahead of the Bear](/en/posts/260315-ai-时代闲言几则-正文稿/): the less an experience has been digitized, the harder it is for AI to reach.
+**First, Coding is an accidental and scarce scenario that other fields can hardly replicate.** Why have Agents progressed fastest at writing code? Because only Coding has both of two conditions at once: "open high-value data" and "a closed behavioral loop" — code you write can run, be tested, and be verified, forming a complete feedback loop. Most of the rest of the world has neither: the data may be very valuable but it lives in the heads of industry front-line people; there are too many influencing factors, and a decision can at most raise the probability of success without guaranteeing the outcome — so it's hard to close the loop. The physical world is even harder: all kinds of startups spend heavily to collect physical-world data, but neither in quality nor quantity can it compare with Coding, so progress is bound to be much slower. Put differently, **highly paid programmers plus an open-source community culture is itself an accidental, scarce combination**, and it's hard to find a second one like it in reality. This is also the "dark knowledge" problem I discussed in [The Days of Running Ahead of the Bear](/en/posts/260315-ai-era-musings/): the less an experience has been digitized, the harder it is for AI to reach.
 
 **Second, technical hurdles are the smaller problem; the bigger one is the distribution of interests.** The first hurdle is stuck on data and scenarios; the second is stuck on people. A line from the British comedy *Yes, Minister* captures it perfectly: whatever a department was founded for, in the end it has only one purpose — to prove it needs to exist. That's what you actually face when pushing new technology into a company. So **bringing AI into an enterprise must be something the number-one leader personally steps into and signs off on.**
 

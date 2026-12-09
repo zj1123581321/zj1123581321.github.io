@@ -13,7 +13,7 @@ x_url: "https://x.com/bylixing/status/2108104272886026543"
 
 [《人间万象》](../260914-observing-the-world/)里提到，我每天的音视频转录量在十几个小时以上。不少朋友问：底下跑的是什么？
 
-2023 年我写过一篇 [Whisper 的使用指南](/posts/liao-liao-gao-jing-du-yin-shi-pin-zhuan-wen-zi-gong-zuo-liu/)（[少数派版](https://sspai.com/post/83644)），算是当时全网介绍得比较全的一篇。前阵子一位高中同学突然找我，说他在搜 Whisper 相关资料时搜到了这篇，点进去才惊喜地发现作者是我——一篇三年前的文章，以这种方式把老同学连上了，挺奇妙的。
+2023 年我写过一篇 [Whisper 的使用指南](/posts/231019-whisper-transcription/)（[少数派版](https://sspai.com/post/83644)），算是当时全网介绍得比较全的一篇。前阵子一位高中同学突然找我，说他在搜 Whisper 相关资料时搜到了这篇，点进去才惊喜地发现作者是我——一篇三年前的文章，以这种方式把老同学连上了，挺奇妙的。
 
 三年过去，ASR（自动语音识别，也就是语音转文字）领域变化很大。新模型一茬接一茬，Coding Agent 的能力也让我这种非专业工程师能自己搭整套服务了。**但现在的我，已经基本不用 Whisper 了。**
 

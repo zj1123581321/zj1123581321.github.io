@@ -2,11 +2,12 @@
 title: "Context Is All You Need: Why Is Your AI So Inconsistent?"
 date: 2026-03-28
 draft: false
-url: "/en/posts/context-is-all-you-need/"
+aliases:
+  - "/posts/context-is-all-you-need/"
 sourceHash: "sha256:b1cc11a25aa1d71c58f6d37925c9c55ce3d31c426f5e20428767403cadf51ae2"
 translatedBy: "claude-cli/sonnet"
 ---
-*Translated from the [Chinese original](/posts/context-is-all-you-need/).*
+*Translated from the [Chinese original](/posts/260328-context-is-all-you-need/).*
 
 > **Description:** The AI starts acting dumb mid-conversation, a Skill's success rate swings up and down, you copy someone else's setup and can't reproduce their results—these problems often share one root cause. Understanding the context window is the first lesson in using any AI tool well.
 

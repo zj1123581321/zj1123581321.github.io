@@ -2,7 +2,7 @@
 title: "Every Setback, a Lesson: Context and Loop in the Agent Era"
 date: 2026-10-04
 draft: false
-sourceHash: "sha256:028df6aec84e8d53e0f86da74840f80f874a0f8c18fe8d616a7764a2ec348d57"
+sourceHash: "sha256:b1ebbcefa5085cca61f092d66f3457b83200b6c8816fd38fe629b5ac63b0d25e"
 translatedBy: "claude-cli/sonnet"
 description: "If I could only remember two words from the Agent era, I would pick Context and Loop: one determines how well the Agent does this time, the other determines whether it can do better next time. Orchestrating agents should get easier over time; don't let yourself become the bottleneck of the system."
 ---
@@ -18,7 +18,7 @@ Today I want to talk about a slightly abstract question: if you could only remem
 
 The first is, without a doubt, **Context**.
 
-From the data used to train a model, to the code repositories, company knowledge, and personal habits you give it when you apply it, it is all essentially context. In my experience, whether the output is good is mostly decided before the model says a word: what material you gave it, and what rules you left. That is the logic I was trying to express in my earlier post [Context is All You Need](../context-is-all-you-need/).
+From the data used to train a model, to the code repositories, company knowledge, and personal habits you give it when you apply it, it is all essentially context. In my experience, whether the output is good is mostly decided before the model says a word: what material you gave it, and what rules you left. That is the logic I was trying to express in my earlier post [Context is All You Need](../260328-context-is-all-you-need/).
 
 The second word, I think, is **Loop**, meaning iteration, or a closed loop.
 
@@ -548,7 +548,7 @@ That's all — just one person's view, and not necessarily right. I hope it help
 
 **Earlier Posts in This Series**
 
-- [Context is All You Need](../context-is-all-you-need/) — the workbench metaphor and the basic methods of context management
+- [Context is All You Need](../260328-context-is-all-you-need/) — the workbench metaphor and the basic methods of context management
 - [A General on the March Doesn't Chase Rabbits](../260809-multi-agent-scheduling-architecture/) — the multi-Agent scheduling system of lead + execution layer
 - [An Old Tree Blooms Anew](../260908-smb-agent-framework/) — readable, writable, loop-closable
 

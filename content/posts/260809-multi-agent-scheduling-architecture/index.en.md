@@ -20,7 +20,7 @@ This post is the full treatment.
 
 Let me start with a one-line principle: **An agent's attention is extremely precious. You should spend it on tackling the most valuable uncertainties, not on trivia.**
 
-What does that mean? Think of an agent's attention as a person's working energy. If it spends an hour dealing with a login CAPTCHA, that's an hour less for the real work. In [Context is All You Need](/en/posts/context-is-all-you-need/) I used a metaphor: attention is like your workbench. The bench is only so big, and once clutter piles up there's no room left for real work. That post was about keeping a single agent's "workbench" in good order; this one is about what to do when you have a whole crowd of agents at once (Claude Code, Codex, Kimi, Grok) and want to make good use of every one of their workbenches.
+What does that mean? Think of an agent's attention as a person's working energy. If it spends an hour dealing with a login CAPTCHA, that's an hour less for the real work. In [Context is All You Need](/en/posts/260328-context-is-all-you-need/) I used a metaphor: attention is like your workbench. The bench is only so big, and once clutter piles up there's no room left for real work. That post was about keeping a single agent's "workbench" in good order; this one is about what to do when you have a whole crowd of agents at once (Claude Code, Codex, Kimi, Grok) and want to make good use of every one of their workbenches.
 
 It's a close analogy to how a CEO allocates their energy. A CEO's energy is limited and should go only to decisions, high-value judgments about direction, and finding resources, not to the details of frontline execution. **The general doesn't chase the rabbit.**
 
@@ -69,7 +69,7 @@ This is the daily reality for most people: you use only one coding agent (say, j
 
 How? For example, Claude Code has a global config file called `CLAUDE.md`. You can write in it, "You are the lead. You only handle solution design and task decomposition, and you dispatch all concrete code changes to sub-agents," and the model will decide accordingly which things to do itself and which to send out. You can even give sub-agents roles: `implementer` (the executor, who writes code) and `reviewer` (read-only, who picks out problems). Codex works on similar logic, just constrained through prompts and config files.
 
-The core technique at this layer is the one I covered in [Context is All You Need](/en/posts/context-is-all-you-need/): keep the lead's attention on planning and decisions, and let sub-agents run the trivial execution on separate "workbenches" so the lead's bench doesn't fill up with clutter.
+The core technique at this layer is the one I covered in [Context is All You Need](/en/posts/260328-context-is-all-you-need/): keep the lead's attention on planning and decisions, and let sub-agents run the trivial execution on separate "workbenches" so the lead's bench doesn't fill up with clutter.
 
 For most people, getting this layer right already brings a big efficiency gain. For the specifics of configuration, the appendix at the end has sanitized reference templates that you can hand straight to your agent to set things up.
 
@@ -92,7 +92,7 @@ I went to Layer 3 not because the Layer 2 products are bad, but because I had mo
 
 Let me start with the simplest pain point: **switching between different tools is tiring in itself.** When you have Claude Code, Codex, Kimi Code, and Grok Build all at once, the mental "gear shifting" of going back and forth eats a lot of energy.
 
-Layers 2 and 3 share a premise: **a model and its native tooling should be used together.** I talked about this in [Claude Code's design philosophy](/en/posts/claude-code-risk-model-philosophy/): to get the most out of a model, use the development tool it was designed to pair with, and ideally the model should be deeply coupled with the tool's feedback data during training. A recent interview with the Claude Code team backs this up: they deleted 80% of the system prompt, and the agent's capability didn't drop.
+Layers 2 and 3 share a premise: **a model and its native tooling should be used together.** I talked about this in [Claude Code's design philosophy](/en/posts/260328-claude-code-risk-model-philosophy/): to get the most out of a model, use the development tool it was designed to pair with, and ideally the model should be deeply coupled with the tool's feedback data during training. A recent interview with the Claude Code team backs this up: they deleted 80% of the system prompt, and the agent's capability didn't drop.
 
 Incidentally, open frameworks like [OpenCode](https://github.com/opencode-ai/opencode) already have built-in multi-agent dispatch by category, automatically assigning different models by task type, out of the box. The problem is that it locks you into a single framework, so you can't enjoy the gains each vendor's native tooling makes as it evolves.
 

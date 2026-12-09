@@ -2,7 +2,7 @@
 title: "Always-On Agents: A Remote Development Setup You Can Reach From Any Device"
 date: 2026-06-28
 draft: false
-sourceHash: "sha256:47000b2267c588922a08e6742b68117f053188b773ae981927c9d083ae685b5f"
+sourceHash: "sha256:bbc67b20e426b8b12545c688b79d1bd7f82969f71c7bdb5543aada4e9fe05169"
 translatedBy: "claude-cli/sonnet"
 description: "A remote development architecture that keeps your Coding Agent online 24/7: server selection, tmux session management, phone access via HAPI, Tailscale networking, and a reading guide for both beginners and Agents."
 ---
@@ -287,7 +287,7 @@ Of course there are many terminal tools on Mac — iTerm2, Ghostty, and Warp all
 
 Phones do have SSH clients that can connect back to the server, but honestly — the screen is so small and the keyboard so hard to press that reading Claude Code's output and typing commands on it is a very poor experience.
 
-There's also a more important reason: **risk-control safety**. In the [risk-control post](../claude-code-risk-model-philosophy/) I analyzed in detail that the sensor information a phone app can obtain (GPS location, cell tower information, system time zone, and so on) goes far beyond what you can disguise at the network level. For services with risk-control policies, installing a native client on your phone is effectively handing over your physical location voluntarily. So on my phone I only use the PWA web versions of Claude and ChatGPT (a PWA "installs" a web page onto your phone's home screen; once opened it looks like a native app, but it's still a browser running underneath and doesn't access the phone's sensor information), and **all interaction with Coding Agents goes through HAPI** — the phone is just a display terminal and exposes none of the phone's sensor information.
+There's also a more important reason: **risk-control safety**. In the [risk-control post](../260328-claude-code-risk-model-philosophy/) I analyzed in detail that the sensor information a phone app can obtain (GPS location, cell tower information, system time zone, and so on) goes far beyond what you can disguise at the network level. For services with risk-control policies, installing a native client on your phone is effectively handing over your physical location voluntarily. So on my phone I only use the PWA web versions of Claude and ChatGPT (a PWA "installs" a web page onto your phone's home screen; once opened it looks like a native app, but it's still a browser running underneath and doesn't access the phone's sensor information), and **all interaction with Coding Agents goes through HAPI** — the phone is just a display terminal and exposes none of the phone's sensor information.
 
 I'd especially recommend [HAPI](https://github.com/tiann/hapi).
 

@@ -2,7 +2,7 @@
 title: "Cut Through Mountains, Bridge Every River: Letting Agents Take Over Legacy Systems Without APIs"
 date: 2026-12-01
 draft: false
-sourceHash: "sha256:3b0bb5770a2192a09369dda66a647ab117e2f8a2f0704554e28c3dea6b2024d6"
+sourceHash: "sha256:d4909c75a7f7585fcbccf585351422a31972c9b85eb2b99d0b60e4c8e749bcc9"
 translatedBy: "agy/gemini-4-neon"
 tags: ["AI", "Agent", "Browser Use", "Computer Use", "RPA", "Engineering"]
 description: "If data is visible on screen, there is a way to get it; if a human can click it, an Agent can do it. A field-tested 'run first, pave later' playbook covering browser/desktop control, multi-device scheduling, scripting, cookie sync, client reverse engineering, and legacy API gateways."
@@ -74,7 +74,7 @@ Once single-machine automation clicks, the next requirement emerges almost autom
 
 As your usage ramps up, a single laptop stops being enough—either you rely on long-running remote sessions in tools like Claude Code or Cursor, or you dedicate a machine to your Agents. As I wrote in [Always-On Agents](../260628-agent-era-dev-anywhere/) and [What to Install on a Laptop That's Just a Remote Control](../260630-agent-era-mba-setup/), my ideal setup gives Agents a high-performance host (or cloud Linux server) running round the clock while I carry only a thin, light laptop.
 
-The other very practical driver is account risk control. As I noted in [Claude Code: Avoiding Bans, Choosing Models, and Design Philosophy](../claude-code-risk-model-philosophy/), running Agents in a clean overseas environment—whether a physical machine or a VM—is far more stable than running directly from a domestic laptop.
+The other very practical driver is account risk control. As I noted in [Claude Code: Avoiding Bans, Choosing Models, and Design Philosophy](../260328-claude-code-risk-model-philosophy/), running Agents in a clean overseas environment—whether a physical machine or a VM—is far more stable than running directly from a domestic laptop.
 
 Put those two together and your Agents end up living in the cloud, on a home workstation, or on an overseas server—**not on the laptop in your backpack**. Yet their actual work still depends on real device environments: Windows, macOS, and Linux desktop apps, or physical iOS and Android phones. Even without the cloud, cross-platform verification is everywhere: your Agent runs on a Mac but needs to verify a page or app on Windows, or vice versa. It is the exact same problem.
 
@@ -200,7 +200,7 @@ The second piece does not strictly belong inside Key Proxy, but must accompany i
 
 Why bother? Can't you just dump raw legacy JSON straight into the Agent?
 
-Not really. In [Context Is All You Need](../context-is-all-you-need/), I compared the context window to a workbench with finite surface area. Feeding raw legacy payloads directly onto that workbench immediately hits three traps:
+Not really. In [Context Is All You Need](../260328-context-is-all-you-need/), I compared the context window to a workbench with finite surface area. Feeding raw legacy payloads directly onto that workbench immediately hits three traps:
 
 1. **The workbench floods with junk—burning money and degrading reasoning**: querying "ad performance over the past month" often returns 100,000+ characters of raw rows, 90% of which are internal IDs, repeated structures, and irrelevant columns. One call fills the workbench, burns tokens, and distracts the model into hallucinating.
 2. **Cryptic field names force the model to guess**: legacy databases are full of abbreviations like `stat_type_2` or `biz_flag` that only veteran engineers understand. If `stat_type_2` actually means "net GMV after refunds" and nobody explains it, the model treats it as gross GMV, inflating ROI and skewing every downstream conclusion.
@@ -284,8 +284,8 @@ Just one practitioner's perspective—may not fit every case, but I hope it help
 
 ### Related Posts
 
-- [Context Is All You Need: Why Is Your AI So Inconsistent?](../context-is-all-you-need/) — foundations of context engineering
-- [Claude Code: Avoiding Bans, Choosing Models, and Design Philosophy](../claude-code-risk-model-philosophy/) — overseas environments & account risk control
+- [Context Is All You Need: Why Is Your AI So Inconsistent?](../260328-context-is-all-you-need/) — foundations of context engineering
+- [Claude Code: Avoiding Bans, Choosing Models, and Design Philosophy](../260328-claude-code-risk-model-philosophy/) — overseas environments & account risk control
 - [Always-On Agents: A Remote Development Setup You Can Reach From Any Device](../260628-agent-era-dev-anywhere/) — 24/7 host & remote development architecture
 - [What to Install on a Laptop That's Just a Remote Control: My MacBook Air M5 Setup](../260630-agent-era-mba-setup/) — cloud workstation + thin-and-light laptop split
 - [The Zelda Chapter of My Life: The Week I Averaged 4 Billion Tokens a Day](../260721-the-zelda-phase-of-life/) — scarce Agent attention & turning tokens into code

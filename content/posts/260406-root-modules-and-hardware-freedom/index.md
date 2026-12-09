@@ -28,7 +28,7 @@ A smartphone floating in mid-air with its back panel opened like a door, reveali
 
 ### 问题
 
-在之前[《我用 AI 长出来的那些工具》](/posts/260220-ai-时代的自用软件工具分享-正文稿/)里，我分享过自己的 [Memo](https://github.com/usememos/memos) 笔记体系——通过飞书/企微/Telegram 机器人，随时随地把想法发给机器人，自动存入 Memo 并触发 AI 后处理。
+在之前[《我用 AI 长出来的那些工具》](/posts/260220-ai-self-built-tools/)里，我分享过自己的 [Memo](https://github.com/usememos/memos) 笔记体系——通过飞书/企微/Telegram 机器人，随时随地把想法发给机器人，自动存入 Memo 并触发 AI 后处理。
 
 这套体系运转得很好，但有一个环节一直不够顺畅：**记录闪念的速度**。
 
@@ -96,7 +96,7 @@ VideoSpeed 解决的就是这个问题：**给 13 个以上的 APP 设置默认�
 
 ### 2.3 ClipboardWhitelist —— 恢复剪切板后台访问
 
-**解决什么问题：** Android 10 开始，系统禁止 APP 在后台读取剪切板。这个设计初衷是保护隐私，但对依赖剪切板的自动化工具来说是灾难性的。比如我是 [Tasker](https://tasker.joaoapps.com/) 的重度用户，大量自动化流程靠「监听剪切板变化」来触发——复制一个链接自动调用[之前分享过的工具](https://zj1123581321.com/posts/260220-ai-时代的自用软件工具分享-正文稿/)做音视频总结、一键剪藏到 Obsidian。Android 10 之后，这些全部失效了。
+**解决什么问题：** Android 10 开始，系统禁止 APP 在后台读取剪切板。这个设计初衷是保护隐私，但对依赖剪切板的自动化工具来说是灾难性的。比如我是 [Tasker](https://tasker.joaoapps.com/) 的重度用户，大量自动化流程靠「监听剪切板变化」来触发——复制一个链接自动调用[之前分享过的工具](https://zj1123581321.com/posts/260220-ai-self-built-tools/)做音视频总结、一键剪藏到 Obsidian。Android 10 之后，这些全部失效了。
 
 ClipboardWhitelist 的做法很简单：**你指定哪些 APP 可以在后台访问剪切板，其他的继续被系统限制。** 既不完全放开隐私，又让你的自动化工具能正常工作。
 

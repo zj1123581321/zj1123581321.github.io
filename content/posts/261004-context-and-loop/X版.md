@@ -8,7 +8,7 @@
 
 第一个毫无疑问是 **Context**，上下文。
 
-从模型训练用的数据，到模型应用时你给它的代码仓库、企业知识、个人习惯，本质上都是上下文。按我自己的经验，输出好不好，大半在开口之前就定了：你给了它什么材料，留了什么规矩。这也是我之前那篇 [Context is All You Need](https://zj1123581321.com/posts/context-is-all-you-need/) 想表达的逻辑。
+从模型训练用的数据，到模型应用时你给它的代码仓库、企业知识、个人习惯，本质上都是上下文。按我自己的经验，输出好不好，大半在开口之前就定了：你给了它什么材料，留了什么规矩。这也是我之前那篇 [Context is All You Need](https://zj1123581321.com/posts/260328-context-is-all-you-need/) 想表达的逻辑。
 
 第二个词，我认为是 **Loop**，循环，或者说闭环。
 
@@ -534,7 +534,7 @@ Loop 最怕的就是被人卡住。**从 Computer Use（让 AI 操作图形界�
 
 **本系列前文**
 
-- [Context is All You Need](https://zj1123581321.com/posts/context-is-all-you-need/) —— 工作台比喻与上下文管理的基本方法
+- [Context is All You Need](https://zj1123581321.com/posts/260328-context-is-all-you-need/) —— 工作台比喻与上下文管理的基本方法
 - [将军赶路不追小兔](https://zj1123581321.com/posts/260809-multi-agent-scheduling-architecture/) —— 主脑 + 执行层的多 Agent 调度体系
 - [老树开新花](https://zj1123581321.com/posts/260908-smb-agent-framework/) —— 可读、可写、可闭环
 
