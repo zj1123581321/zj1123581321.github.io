@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SITE_DIR = process.env.HUGO_SITE_DIR || '/tmp/blog-figcap-site';
+const SITE_DIR = process.env.HUGO_SITE_DIR;
 const ALT = '单机选型清单：给 Agent 配齐浏览器与电脑两双手';
 
 const OVERRIDE_HEADER = `{{- /*
@@ -19,6 +19,7 @@ const CAPTION_ASSIGNMENT = '  {{- $caption = strings.TrimSpace (index $policy.co
 const ALT_FALLBACK = '  {{- if not (isset $policy.consumed "caption") }}{{ $caption = $alt }}{{ end -}}\n';
 
 test('Hugo 真实产物将块级图片 alt 渲染为同名 figcaption', () => {
+  assert.ok(SITE_DIR, '未设置 HUGO_SITE_DIR；请将其设为 Hugo 构建产物目录');
   const pagePath = path.join(
     SITE_DIR,
     'posts',

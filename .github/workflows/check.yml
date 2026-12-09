@@ -24,9 +24,6 @@ jobs:
       - name: Run i18n unit tests
         run: node --test tools/i18n/test/*.test.mjs
 
-      - name: Run repo unit tests
-        run: node --test test/publish.test.mjs
-
       - name: Run i18n check
         run: node tools/i18n/check.mjs
 
@@ -47,7 +44,7 @@ jobs:
       - name: Build with Hugo
         run: hugo --gc --minify --baseURL https://zj1123581321.com/ --destination "$RUNNER_TEMP/site"
 
-      - name: Run site rendering tests
+      - name: Run repo unit tests
         env:
           HUGO_SITE_DIR: ${{ runner.temp }}/site
-        run: node --test test/render-image.test.mjs
+        run: node --test test/*.test.mjs
