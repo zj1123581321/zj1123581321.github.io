@@ -256,7 +256,7 @@ test('build 261004：data.json 契约 + 图片 URL 与手工版一致 + 内链�
   assert.ok(segs.length > 5);
   // X：内链一律博客 URL（即使目标已回填 wechat_url）
   const xHtml = segs.filter((s) => s.kind === 'html').map((s) => s.html).join('');
-  assert.match(xHtml, /href="https:\/\/zj1123581321\.com\/posts\/context-is-all-you-need\/"/);
+  assert.match(xHtml, /href="https:\/\/zj1123581321\.com\/posts\/260328-context-is-all-you-need\/"/);
   assert.ok(!xHtml.includes('mp.weixin.qq.com'), 'X html 段不应出现公众号链接');
   assert.equal(segs[0].kind, 'image', '首段应为封面 image 段');
   assert.equal(segs[0].src, 'assets/cover.jpg');
@@ -524,7 +524,7 @@ test('build 261002：作者手写的图片 alt 进 caption，表格转图不带 
   });
   const imageSegs = data.x.segments.filter((s) => s.kind === 'image');
   const tableSegs = imageSegs.filter((s) => /x-table-/.test(s.src));
-  assert.equal(tableSegs.length, 1, '261002 有 1 张表格');
+  assert.equal(tableSegs.length, 2, '261002 有 2 张表格');
   for (const s of tableSegs) {
     assert.ok(!Object.hasOwn(s, 'caption'), `表格转图段不应带 caption：${s.src}`);
   }
@@ -564,7 +564,7 @@ test('blog URL：frontmatter url 优先，否则 /posts/<目录名>/', () => {
   const index = buildPostsIndex(REPO_ROOT);
   assert.equal(
     blogUrlOf('260328-context-is-all-you-need', index),
-    'https://zj1123581321.com/posts/context-is-all-you-need/'
+    'https://zj1123581321.com/posts/260328-context-is-all-you-need/'
   );
   assert.equal(
     blogUrlOf('261004-context-and-loop', index),
