@@ -2,7 +2,7 @@
 title: "My Hardware, My Rules: Customizing Your Phone on Demand in the AI Era"
 date: 2026-04-06
 draft: false
-sourceHash: "sha256:78669654020779fcec2f96047da4c9b3475eb9a5eee1a6bfc44f33f60ce94dc1"
+sourceHash: "sha256:0552bd9d5ba8715654088a2ea9543da9803a80df2962e633ff3c1c65586de567"
 translatedBy: "claude-cli/sonnet"
 description: "A hands-on look at 5 Root modules: not a tutorial on installing plugins, but a demonstration of what an individual can do in the AI era once they have low-level access."
 ---
@@ -30,7 +30,7 @@ This post gets a bit geeky. If concepts like Root and Xposed are completely fore
 
 ### The Problem
 
-In an earlier post, [*The Tools I Grew with AI*](/en/posts/260220-ai-时代的自用软件工具分享-正文稿/), I shared my [Memo](https://github.com/usememos/memos) note-taking system — through Feishu/WeCom/Telegram bots, I can send ideas to a bot anytime, anywhere, which are automatically saved into Memo and trigger AI post-processing.
+In an earlier post, [*The Tools I Grew with AI*](/en/posts/260220-ai-self-built-tools/), I shared my [Memo](https://github.com/usememos/memos) note-taking system — through Feishu/WeCom/Telegram bots, I can send ideas to a bot anytime, anywhere, which are automatically saved into Memo and trigger AI post-processing.
 
 This setup works very well, but one step has never been smooth enough: **how fast I can capture a fleeting thought.**
 
@@ -98,7 +98,7 @@ VideoSpeed solves exactly this: **it sets a default playback speed for 13+ APPs,
 
 ### 2.3 ClipboardWhitelist — Restoring Background Clipboard Access
 
-**What problem it solves:** Starting with Android 10, the system forbids APPs from reading the clipboard in the background. The intent was to protect privacy, but for automation tools that depend on the clipboard it's catastrophic. For example, I'm a heavy [Tasker](https://tasker.joaoapps.com/) user, and a lot of my automations are triggered by "watching for clipboard changes" — copy a link and it automatically calls [the tool I shared earlier](/en/posts/260220-ai-时代的自用软件工具分享-正文稿/) to summarize audio/video, or clips it to Obsidian in one tap. After Android 10, all of these broke.
+**What problem it solves:** Starting with Android 10, the system forbids APPs from reading the clipboard in the background. The intent was to protect privacy, but for automation tools that depend on the clipboard it's catastrophic. For example, I'm a heavy [Tasker](https://tasker.joaoapps.com/) user, and a lot of my automations are triggered by "watching for clipboard changes" — copy a link and it automatically calls [the tool I shared earlier](/en/posts/260220-ai-self-built-tools/) to summarize audio/video, or clips it to Obsidian in one tap. After Android 10, all of these broke.
 
 ClipboardWhitelist's approach is simple: **you specify which APPs may access the clipboard in the background, while all others remain restricted by the system.** It doesn't give up privacy entirely, yet lets your automation tools work normally.
 

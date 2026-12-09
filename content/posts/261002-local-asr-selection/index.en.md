@@ -2,7 +2,7 @@
 title: "Giving Your Agent a Pair of Ears"
 date: 2026-10-02
 draft: false
-sourceHash: "sha256:e163da4aa6c7f03a0486febc6068d1e3aeb220f34226dd58693ffe3f92077555"
+sourceHash: "sha256:313cbf7890b0f460cc018f423bbd338a3a5ca6d0a91313f575d9c6f4efb58cd4"
 translatedBy: "claude-cli/sonnet"
 description: "Audio and video carry a huge amount of information that the text world doesn't, but an Agent can't read it. I run more than ten hours of audio and video transcription every day, all on ordinary computers at home, and the core idea is just one thing: transcribe accurately enough, and leave the rest to LLM proofreading. Here's how to choose among the mainstream local models, why speaker diarization is so hard, and two open-source transcription services you can plug straight into your workflow."
 ---
@@ -14,7 +14,7 @@ description: "Audio and video carry a huge amount of information that the text w
 
 In [*Observing the World*](../260914-observing-the-world/), I mentioned that I transcribe more than ten hours of audio and video every day. Quite a few friends asked: what's running underneath?
 
-In 2023 I wrote a [usage guide for Whisper](/en/posts/liao-liao-gao-jing-du-yin-shi-pin-zhuan-wen-zi-gong-zuo-liu/) ([the Sspai version](https://sspai.com/post/83644)), which was one of the more complete introductions available online at the time. Not long ago, a high school classmate suddenly got in touch. He had been searching for Whisper material, came across that article, and was pleasantly surprised to discover that the author was me. An article from three years ago reconnecting me with an old classmate in this way felt kind of magical.
+In 2023 I wrote a [usage guide for Whisper](/en/posts/231019-whisper-transcription/) ([the Sspai version](https://sspai.com/post/83644)), which was one of the more complete introductions available online at the time. Not long ago, a high school classmate suddenly got in touch. He had been searching for Whisper material, came across that article, and was pleasantly surprised to discover that the author was me. An article from three years ago reconnecting me with an old classmate in this way felt kind of magical.
 
 Three years on, the ASR (automatic speech recognition, i.e. speech-to-text) field has changed a lot. New models keep arriving one after another, and the capabilities of Coding Agents now let someone like me, a non-professional engineer, build an entire service on my own. **But these days, I basically don't use Whisper anymore.**
 

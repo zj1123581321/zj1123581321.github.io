@@ -2,7 +2,7 @@
 title: "Cost Is the Moat: A High-Cost Maintenance Plan for Claude Code Accounts"
 date: 2026-10-08
 draft: false
-sourceHash: "sha256:68ad9ee9b1fb40090292c62a282ca7440c16e41ac1619dd7713f0061984c0b70"
+sourceHash: "sha256:4784a1b94c37debf938f64d742f60ee2a3c18e473dfeb74291f8b87523773462"
 translatedBy: "claude-cli/sonnet"
 description: "In the wake of the ban wave, everything in one post: what the service provider's risk control is trying to stop, why risk control is a game of probability, the full logic of simulating an overseas Chinese user, the cost of scaling that I hadn't covered before, and my own Singapore residential IP setup. The flip side of high cost is low cost in the long run."
 ---
@@ -14,7 +14,7 @@ description: "In the wake of the ban wave, everything in one post: what the serv
 
 ---
 
-I've written two related posts before. [*Claude Code: Avoiding Bans, Choosing Models, and Design Philosophy*](/en/posts/claude-code-risk-model-philosophy/) covered the overall idea of "simulating an overseas Chinese user" and a blind spot that few people mention. [*Don't Disable Telemetry*](/en/posts/260331-claude-code-telemetry-dont-disable/) explained why "hiding yourself" is the wrong direction entirely.
+I've written two related posts before. [*Claude Code: Avoiding Bans, Choosing Models, and Design Philosophy*](/en/posts/260328-claude-code-risk-model-philosophy/) covered the overall idea of "simulating an overseas Chinese user" and a blind spot that few people mention. [*Don't Disable Telemetry*](/en/posts/260331-claude-code-telemetry-dont-disable/) explained why "hiding yourself" is the wrong direction entirely.
 
 This one is the finale, so I'll make it **self-contained**: reading only this post, you should still be able to fully understand the service provider's risk-control logic and our response logic. For anything covered in the earlier posts, I'll only give the framework here; see those posts for details.
 
@@ -58,7 +58,7 @@ Around the identity of an "overseas Chinese person," there are only a few dimens
 - **KYC and account information**: KYC is the real-name identity verification a platform requires. Every piece of registration information should point to the same country; a mix of countries is more suspicious than not disguising anything.
 - **Network**: a residential IP rather than a datacenter IP. A residential IP is an address assigned to home broadband, while a datacenter IP comes from a data center; in the eyes of risk control, real users use the former and bulk-registered accounts mostly use the latter. This item is the focus of this post and gets expanded later.
 - **User behavior**: normal interactive use. Don't make calls around the clock without a break, and don't touch reverse-engineering or automated reselling.
-- **Don't install the mobile app** ([details in the earlier post](/en/posts/claude-code-risk-model-philosophy/)): a phone's operating system gives apps access to hardware-level location signals such as GPS, the SIM card's MCC, and cell tower positioning. Anthropic currently says it doesn't collect precise location, but the capability and the motive both exist, and a statement is not a promise. Not installing it is the cheapest and most effective protection.
+- **Don't install the mobile app** ([details in the earlier post](/en/posts/260328-claude-code-risk-model-philosophy/)): a phone's operating system gives apps access to hardware-level location signals such as GPS, the SIM card's MCC, and cell tower positioning. Anthropic currently says it doesn't collect precise location, but the capability and the motive both exist, and a statement is not a promise. Not installing it is the cheapest and most effective protection.
 - **Thoroughly clean any device that has been banned**: the client keeps device-level state tracking locally (most likely including hardware identifiers). Switching accounts without cleaning the environment is like registering with a criminal record in tow.
 
 In one sentence: **changing your IP alone is nowhere near enough; your entire environment has to be self-consistent.** If you do it, do the full set. Any single-point solution is meaningless.
@@ -170,7 +170,7 @@ This setup isn't limited to Singapore, either. In principle, in any country, as 
 
 It sounds expensive. But looked at another way, this is actually **low cost over the long run**: build it once, and you don't keep burning resources in the cycle of "get banned → find a new channel → get banned again." Whether it's worth it depends on how you do your own accounting. My own logic is simple: **always make sure I can use models close to the best in the world**, and under that goal I find this cost acceptable.
 
-This setup also has clear limits of applicability. Without a trustworthy overseas friend, the setup simply doesn't work. If your usage is low, paying for the official API directly, or a layered approach of "top model sets the direction, domestic model does the engineering" (see the [earlier post](/en/posts/claude-code-risk-model-philosophy/)), is better value. And anyone who is sensitive to the sunk cost of bans and can't stand starting over shouldn't sit at this table either. People stopped by the barrier were supposed to drop out anyway, which is the other side of "cost is the barrier."
+This setup also has clear limits of applicability. Without a trustworthy overseas friend, the setup simply doesn't work. If your usage is low, paying for the official API directly, or a layered approach of "top model sets the direction, domestic model does the engineering" (see the [earlier post](/en/posts/260328-claude-code-risk-model-philosophy/)), is better value. And anyone who is sensitive to the sunk cost of bans and can't stand starting over shouldn't sit at this table either. People stopped by the barrier were supposed to drop out anyway, which is the other side of "cost is the barrier."
 
 ## Final Thoughts
 
@@ -190,7 +190,7 @@ Just one person's view, for reference only. I hope it helps.
 
 ## Related Reading
 
-- [Claude Code: Avoiding Bans, Choosing Models, and Design Philosophy](/en/posts/claude-code-risk-model-philosophy/): the overall idea of simulating an overseas Chinese user, the risk-control blind spot of the mobile app, and cleaning hardware fingerprints
+- [Claude Code: Avoiding Bans, Choosing Models, and Design Philosophy](/en/posts/260328-claude-code-risk-model-philosophy/): the overall idea of simulating an overseas Chinese user, the risk-control blind spot of the mobile app, and cleaning hardware fingerprints
 - [Don't Disable Telemetry: After the Claude Code Source Leak, You May Be Doing the Most Dangerous Thing](/en/posts/260331-claude-code-telemetry-dont-disable/): why "hiding yourself" is actually more dangerous
 - [Technical Write-up: A Singapore Residential IP Egress Setup, From Hardware to Software](https://github.com/zj1123581321/zj1123581321.github.io/blob/main/content/posts/261008-claude-code-high-cost-maintenance/sg-residential-egress-share.md): full implementation details, pitfall records, and a replication checklist (sanitized)
 

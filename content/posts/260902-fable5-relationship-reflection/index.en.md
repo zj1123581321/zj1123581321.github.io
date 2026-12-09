@@ -2,7 +2,7 @@
 title: "A Review of a Long Relationship with Fable 5: Memory Is the Defense Attorney, the Archive Is the Witness"
 date: 2026-09-02
 draft: false
-sourceHash: "sha256:90d62931ffe57570aebf0af3d9f37714b88117098e094a376a95e41dcc0092ed"
+sourceHash: "sha256:00629f8f671f4b13176d0ee9f867c18c6a1424cf7f7482e8e0c5c057916db902"
 translatedBy: "claude-cli/sonnet"
 ---
 *Translated from the [Chinese original](/posts/260902-fable5-relationship-reflection/).*
@@ -129,7 +129,7 @@ So what I need to practice isn't finding a "better-suited person," but continuin
 
 Having laid out these findings, let me talk about the methodology itself—which I think is the part most worth sharing.
 
-I previously wrote [Context is All You Need](/en/posts/context-is-all-you-need/), about how decisively Context determines the quality of AI output. This hands-on experience fully confirmed that judgment: with Context spanning such a long period, the depth of insight the AI produced was unlike anything I'd experienced in any other scenario.
+I previously wrote [Context is All You Need](/en/posts/260328-context-is-all-you-need/), about how decisively Context determines the quality of AI output. This hands-on experience fully confirmed that judgment: with Context spanning such a long period, the depth of insight the AI produced was unlike anything I'd experienced in any other scenario.
 
 Specifically, compared with talking to friends, or even to a therapist, an AI review has four structural advantages:
 

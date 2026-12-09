@@ -2,7 +2,8 @@
 title: "Context is All You Need：为什么你的 AI 时灵时不灵？"
 date: 2026-03-28
 draft: false
-url: "/posts/context-is-all-you-need/"
+aliases:
+  - "/posts/context-is-all-you-need/"
 wechat_url: "https://mp.weixin.qq.com/s/az3gUGA24mXs1ptYdayFjQ"
 ---
 
