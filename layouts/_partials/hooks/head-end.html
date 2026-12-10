@@ -1,7 +1,8 @@
-{{- /* 原 layouts/partials/extend_head.html 里的 Google AdSense 自动广告，
-       挪到 oink 的 head-end 钩子；仅生产环境加载。 */ -}}
+{{- /* 生产环境第三方脚本：Google AdSense 自动广告 + A7s 统计（oink head-end 钩子）。 */ -}}
 {{ if hugo.IsProduction }}
 <script async
         src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2920695321218858"
         crossorigin="anonymous"></script>
+<script>window.a7s=window.a7s||function(){(window.a7s.q=window.a7s.q||[]).push(arguments)};</script>
+<script defer data-site="s_mbjo9rkt" data-scroll-depth data-outbound-links data-file-downloads data-form-submissions data-hash-routing src="https://a7s.ai/js/a7s.js"></script>
 {{ end }}
