@@ -126,7 +126,7 @@ Database of Free / Open Access Online Computer Science Books, Textbooks, and Lec
 
 ![ebookfoundation](/migrated-images/markdown_20190529_7FlajD5kE4EH.png)
 
-小技巧\*\*：用 “\*\*[awesome](https://github.com/topics/awesome)”加你想要搜索的关键词往往有意想不到的收获。🥚
+**小技巧**：用 “[awesome](https://github.com/topics/awesome)”加你想要搜索的关键词往往有意想不到的收获。🥚
 
 ### 2.5 通用搜索引擎搜索
 
