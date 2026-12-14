@@ -6,7 +6,7 @@ tags: ["AI", "Agent", "效率", "工程实践", "架构", "反思"]
 description: "一年跑完 5600 多亿 Token（等效 17.3 万美金 API）之后的一线复盘：从摸到顶级模型这个前置门槛，到输入与上下文、本地硬件与验货、平台限流与流量、人的注意力，以及野心与不可加速的时间护城河——你现在撞上哪堵墙，就说明你在 Agent 协作的哪一阶段。"
 ---
 
-> 延续这个系列的传统——**作为人类，你只需要读懂思路、逻辑和边界**；所有工具清单、技术参数和给 Agent 抄作业的参考资料，都隔离在文末附录里，把链接直接丢给你的 Agent 就行。
+> 延续这个系列的传统——**作为人类，你只需要读懂思路、逻辑和边界**；正文只讲人话和一手出处，给 Agent 抄作业的硬核参数、治理备忘和延伸阅读都隔离在文末附录里，把链接直接丢给你的 Agent 就行。
 
 ## 引子：5600 多亿 Token 撞出来的地图
 
@@ -33,7 +33,7 @@ description: "一年跑完 5600 多亿 Token（等效 17.3 万美金 API）之�
 
 在聊任何工程技巧之前，有一个前置瓶颈不能绕过去：**模型本身。**
 
-计算机领域那篇著名的《苦涩的教训》（*The Bitter Lesson*）这些年一次次被印证。我最近越来越强烈的感受也是那句话：**创造智能，然后智能解决一切。** 很多早年绞尽脑汁打的工程补丁，在更强一代模型跨过智力门槛之后，瞬间就失去了意义。
+计算机领域那篇著名的[《苦涩的教训》（*The Bitter Lesson*）](http://www.incompleteideas.net/IncIdeas/BitterLesson.html)这些年一次次被印证。我最近越来越强烈的感受也是那句话：**创造智能，然后智能解决一切。** 很多早年绞尽脑汁打的工程补丁，在更强一代模型跨过智力门槛之后，瞬间就失去了意义。
 
 在国内的网络和支付条件下，很多人其实根本接触不到全球最顶级的模型，一直拿着弱一两档的模型反复调提示词、堆复杂工作流，最后得出「AI 也就那样」的结论。我之前花精力折腾海外环境、写 [《Claude Code：防封号、模型选择与设计哲学》](../260328-claude-code-risk-model-philosophy/) 和 [《成本即护城河》](../261008-claude-code-high-cost-maintenance/)，本质上就图一件事：**始终保证自己能摸到最顶级的模型，保持对前沿真实能力边界的体感。** 因为方向不对，努力白费。
 
@@ -53,11 +53,11 @@ description: "一年跑完 5600 多亿 Token（等效 17.3 万美金 API）之�
 
 原因很现实：键盘打字太慢了。我当年为了提速专门学过双拼，可哪怕练到双拼甚至五笔，跟说话比还是差着一大截。靠打字，写两百字就累了，自然越写越简略，上下文喂不饱，AI 就只能靠猜。很多人说「我在开放式办公区不方便说话」——我自己就在开放式办公环境里，照样全程用语音，**低声细语就够了**。现代麦克风和识别模型对轻声说话的识别率极高。不管用什么办法，上下文的输入带宽一定要先解决。
 
-2025 年大厂的语音输入还不好用时，我折腾过一阵开源方案，改装过 CapsWriter-Offline，后来也试过 LazyTyper、闪电说这类工具（本地语音转文字的选型见 [《给 Agent 装上耳朵》](../261002-local-asr-selection/)）。但到今天，**语音输入法的战争其实结束了**——豆包输入法、微信输入法的准确率已经高到完全可用。除了极少数强隐私场景需要本地部署（现在本地搭一个也不难），今年社区里隔三差五冒出来的新开源语音输入法，大多属于自娱自乐。
+2025 年大厂的语音输入还不好用时，我折腾过一阵开源方案，改装过 [CapsWriter-Offline](https://github.com/HaujetZhao/CapsWriter-Offline)，后来也试过 [LazyTyper](https://lazytyper.com)、[闪电说](https://shandianshuo.cn)这类工具（本地语音转文字的选型见 [《给 Agent 装上耳朵》](../261002-local-asr-selection/)）。但到今天，**语音输入法的战争其实结束了**——豆包输入法、微信输入法的准确率已经高到完全可用。除了极少数强隐私场景需要本地部署（现在本地搭一个也不难），今年社区里隔三差五冒出来的新开源语音输入法，大多属于自娱自乐。
 
-这里说一个反共识的体感：市面上很火的 Typeless 这类主打「AI 自动润色」的语音输入法，我一直没用，也觉得**跟 Agent 对话根本没必要**。你给客户写正式邮件，润色一下顺眼；但跟 Agent 聊任务时，你要给它的是最完整、最真实的原始意图。口语里有点倒装、几个同音错字，顶级模型结合上下文自己就能修正，不需要中间多一道润色，把你原本的语气和细节悄悄改走样。
+这里说一个反共识的体感：市面上很火的 [Typeless](https://www.typeless.com) 这类主打「AI 自动润色」的语音输入法，我一直没用，也觉得**跟 Agent 对话根本没必要**。你给客户写正式邮件，润色一下顺眼；但跟 Agent 聊任务时，你要给它的是最完整、最真实的原始意图。口语里有点倒装、几个同音错字，顶级模型结合上下文自己就能修正，不需要中间多一道润色，把你原本的语气和细节悄悄改走样。
 
-从打字切到「言出法随」，是第一道分水岭。再往后看，Neuralink 今年放出的短片里，受试者 Billy 已经能靠意念直接操控机械臂，马斯克转发配文「仅靠思考就能控制」（中文圈常戏称「动心起念」）。那个确实比说话还快，不过离普通人还太远，现阶段先把麦克风用起来再说。
+从打字切到「言出法随」，是第一道分水岭。再往后看，Neuralink 今年放出的[短片](https://www.youtube.com/shorts/BdZxX4A_fpI)里，受试者 Billy 已经能靠意念直接操控机械臂，马斯克转发配文「仅靠思考就能控制」（中文圈常戏称「动心起念」）。那个确实比说话还快，不过离普通人还太远，现阶段先把麦克风用起来再说。
 
 ### 2. 别把自己的时间耗在「截图粘贴」上
 
@@ -77,7 +77,7 @@ description: "一年跑完 5600 多亿 Token（等效 17.3 万美金 API）之�
 
 > **电脑这个东西，说到底以后是给 Agent 用的，不是给人类用的。人类真正需要的，只是一块好屏幕和一个麦克风。**
 
-2026 年 10 月，Sam Altman 在 John Collison 的播客里说过一句话，大意是「从全球资源配置看，把稀缺的内存装在每个人的个人电脑里、平时 95% 的时间都在闲置，其实是种浪费」。虽然全网群嘲他，但单论硬件利用率，他还真没说错。人类一天只工作八小时、同时只能盯一个窗口，大部分算力都在空转；只有 Agent 7×24 小时并发跑起来，才能把一台机器真正吃干抹净。
+2026 年 10 月，Sam Altman 在 John Collison 的[播客访谈](https://music.youtube.com/podcast/iMsUcCYNKqY)（[相关片段](https://www.youtube.com/shorts/OIKwtb17ZgE)）里说过一句话，大意是「从全球资源配置看，把稀缺的内存装在每个人的个人电脑里、平时 95% 的时间都在闲置，其实是种浪费」。虽然全网群嘲他，但单论硬件利用率，他还真没说错。人类一天只工作八小时、同时只能盯一个窗口，大部分算力都在空转；只有 Agent 7×24 小时并发跑起来，才能把一台机器真正吃干抹净。
 
 具体到机器上，三样东西会按顺序告警：
 
@@ -154,7 +154,7 @@ description: "一年跑完 5600 多亿 Token（等效 17.3 万美金 API）之�
 
 比限流更致命的是**风控误杀**。
 
-Agent 时代，代码提交、接口请求、页面访问的密度远超正常人类，各大平台的反欺诈系统极易把你当成异常账号处理。不止海外 AI 订阅账号有封号风险（这块我在 [《Claude Code：防封号、模型选择与设计哲学》](../260328-claude-code-risk-model-philosophy/) 和 [《成本即护城河》](../261008-claude-code-high-cost-maintenance/) 里拆解得很透了），连代码平台最近也频频误伤。比如 18 万 Star 的多机编排项目 **Orca** 前阵子仓库突然 404；**宝玉老师的 Open Artifacts** 整个开源组织，12 月 12 日也被 GitHub 突然标记隐藏，申诉三天都没人理；我自己账号更是实实在在被封过。
+Agent 时代，代码提交、接口请求、页面访问的密度远超正常人类，各大平台的反欺诈系统极易把你当成异常账号处理。不止海外 AI 订阅账号有封号风险（这块我在 [《Claude Code：防封号、模型选择与设计哲学》](../260328-claude-code-risk-model-philosophy/) 和 [《成本即护城河》](../261008-claude-code-high-cost-maintenance/) 里拆解得很透了），连代码平台最近也频频误伤。比如 18 万 Star 的多机编排项目 [**Orca**](https://github.com/stablyai/orca) 前阵子仓库[突然 404](https://www.reddit.com/r/OrcaADE/comments/1y00brj/is_their_github_down_httpsgithubcomstablyaiorca/)；**宝玉老师的 Open Artifacts** 整个开源组织，12 月 12 日也被 GitHub [突然标记隐藏](https://x.com/dotey/status/2131571723480809589)，申诉三天都没人理；我自己账号更是实实在在被封过。
 
 不管你做代码还是做业务自动化，只要重度跑 Agent，至少守住两条保命底线：
 
@@ -167,7 +167,7 @@ Agent 时代，代码提交、接口请求、页面访问的密度远超正常�
 
 在国内的网络环境下，访问海外服务大多是按量付费的。平时一个人刷网页、聊聊天，一个月几十 GB 都用不完；可进了 Agent 时代，Agent 自身的上下文通信、各种产物上传下载，再叠上每次开新环境反复拉取依赖包，**一天跑掉几十 GB、一个月吃掉几个 TB 稀松平常**（我实测飙升期到过 50 GB/天，峰值冲到 140 GB/天）。不仅账单肉疼，每次干活前白等十几分钟下载，更是白白拖慢了整个闭环。
 
-治流量，同样先从**测量**开始。我在网关上接了开源的流量观测工具 `neko-master`，把所有请求的历史域名、流量大小全量记下来复盘——不看账本你根本想不到，排在第一的往往不是跟 AI 聊天本身，而是某个测试脚本每次运行都在从头重新下载同一批安装包。
+治流量，同样先从**测量**开始。我在网关上接了开源的流量观测工具 [`neko-master`](https://github.com/foru17/neko-master)，把所有请求的历史域名、流量大小全量记下来复盘——不看账本你根本想不到，排在第一的往往不是跟 AI 聊天本身，而是某个测试脚本每次运行都在从头重新下载同一批安装包。
 
 至于怎么治理，并不需要人类自己去啃路由器规则、写缓存配置。人只要有这个意识：**把历史流量日志和这篇文章的附录一起交给你的 Agent，让它对着账本去配分流和缓存就行。** 底层思路就两条：
 
@@ -178,7 +178,7 @@ Agent 时代，代码提交、接口请求、页面访问的密度远超正常�
 
 写完第二、三两堵墙，回头看自己折腾的这一大堆本地主机、内网缓存、API 治理和自建备份，我心里很清楚：**本地自建大概率只是过渡形态。**
 
-大的趋势一定是完全云端化、开箱即用：未来你不用操心 CPU、内存、SSD 寿命、API 限流和流量分流，只需要付账单。像 **Claude Projects**、**Cursor Projects** 已经在做云端长程的多 Agent 协作，**Claude Tag** 则直接把 Agent 做成了 Slack 群里的常驻同事——以后绝大多数人不用打开命令行，在日常聊天群里 `@` 一下那个 Agent 同事，让它自己查上下文、改东西、跑验证、汇报结果就行。
+大的趋势一定是完全云端化、开箱即用：未来你不用操心 CPU、内存、SSD 寿命、API 限流和流量分流，只需要付账单。像 [**Claude Projects**](https://support.claude.com/en/articles/9517075-what-are-projects)、[**Cursor Projects**](https://cursor.com/blog/projects) 已经在做云端长程的多 Agent 协作，[**Claude Tag**](https://www.anthropic.com/news/introducing-claude-tag) 则直接把 Agent 做成了 Slack 群里的常驻同事——以后绝大多数人不用打开命令行，在日常聊天群里 `@` 一下那个 Agent 同事，让它自己查上下文、改东西、跑验证、汇报结果就行。
 
 国内用户今天之所以还要费劲在本地搭基建，说到底是受限于隐私合规、网络环境和封号风险，不敢把核心资产全押在海外云端。但终局已经很清晰：**未来人类在工程协作里要做的，只剩三件事——付账单、想清楚自己要什么、补齐上下文**，剩下的闭环全交给 Agent 自己跑。
 
@@ -196,7 +196,7 @@ Agent 时代，代码提交、接口请求、页面访问的密度远超正常�
 
 但更有意思的事发生在后面：**哪怕你已经把自己解放到「只做决策」，瓶颈依然会往上转移。**
 
-前阵子我转发过一个刷屏的一线案例，主角是一家叫 **Spawn** 的 AI-Native 游戏平台公司（创始人 Jacob Sansbury 复盘）：总共只有 **10 个人**，每个月烧在 Token 上的钱高达 **310 万美金**，30 天交付 7.7 万次实质改动（过去一年累计 12.3 万次），线上回滚率只有 **0.9%**。
+前阵子我转发过一个刷屏的一线案例，主角是一家叫 **Spawn** 的 AI-Native 游戏平台公司（[创始人 Jacob Sansbury 复盘原文](https://x.com/jsnnsa/status/2115623382721126826)）：总共只有 **10 个人**，每个月烧在 Token 上的钱高达 **310 万美金**，30 天交付 7.7 万次实质改动（过去一年累计 12.3 万次），线上回滚率只有 **0.9%**。
 
 他们其实从 2024 年创立起就在押注这套模式，但头两年大半时间都没跑通——早期的模型太笨，动不动就把代码搞得一团糟。直到 2026 年 6 月 Anthropic 发布 **Fable**，一切才突然跑通（几天后出口管制临时断供，他们的交付曲线直接归零；恢复后才一路起飞，后来升到 **Fable 5.1**，之前的大半问题直接消失）。这本身就是《苦涩的教训》最直观的注脚。
 
@@ -222,9 +222,9 @@ Agent 时代，代码提交、接口请求、页面访问的密度远超正常�
 
 以前很多人不敢想大事情，是因为落地成本太高——要招团队、要融钱、要熬周期。但现在，**Think Big（敢往大了想）第一次对普通个体变得切实可行。**
 
-我自己今年一个很直观的感受是，很多过去觉得「个人维护成本太高、想都不敢想」的事——比如我今年开源的 **`aru`**，一套让多个 Agent 共享真机设备的排班网关——现在一个人带着 Agent 就能从零长出来并长期迭代。更夸张的例子可以看**老冯（冯若航）**：他干脆把每月 200 美元的 Max 订阅扩编到了 **10 个**，以「一人公司」的规模，独自维护着整套开源企业级 PostgreSQL 发行版 **Pigsty**、几百个扩展和一大堆软件包——这工作量放在几年前，得一两百号人才啃得下来，他还顺手接手了 MinIO 社区版最活跃的分支 Silo。放眼更广的圈子，悉尼创业者 Paul Conyngham 配合 AI 分析基因数据、联合高校团队定制个体化 mRNA 疫苗，帮患癌小狗 Rosie 延续了生命，还顺势创立了 YC 孵化的公司 Gamgee；也有人独立完成了过去需要整个团队才能干的影视级创作。
+我自己今年一个很直观的感受是，很多过去觉得「个人维护成本太高、想都不敢想」的事——比如我今年开源的 [**`aru`**](https://github.com/zlxlabs/agent-remote-use)，一套让多个 Agent 共享真机设备的排班网关——现在一个人带着 Agent 就能从零长出来并长期迭代。更夸张的例子可以看**老冯（冯若航）**的[复盘](https://vonng.com/ai/ai-machinegun-for-everyone/)：他干脆把每月 200 美元的 Max 订阅扩编到了 **10 个**，以「一人公司」的规模，独自维护着整套开源企业级 PostgreSQL 发行版 **Pigsty**、几百个扩展和一大堆软件包——这工作量放在几年前，得一两百号人才啃得下来，他还顺手接手了 MinIO 社区版最活跃的分支 Silo。放眼更广的圈子，悉尼创业者 Paul Conyngham 配合 AI 分析基因数据、联合高校团队定制个体化 mRNA 疫苗，帮患癌小狗 Rosie 延续了生命（见 [Fortune 报道](https://fortune.com/2026/03/15/australian-tech-entrepreneur-ai-cancer-vaccine-dog-rosie-unsw-mrna/)），还顺势创立了 YC 孵化的公司 [Gamgee](https://www.gamgee.io/)；也有人独立完成了过去需要整个团队才能干的影视级创作。
 
-我一年跑了 5,600 多亿 Token，听起来挺夸张，但跟圈内真正跑在最前面的超级玩家比根本不算什么。比如前 Cursor 工程师、现 xAI 工程负责人「土豆姐」（Lauren Tan，`pstack` 作者），她一个人一个月就能跑到 **1.5 万亿 Token**，我全年的量大概也就是她**一两周**的消耗。拉开这种量级差距的，说到底就四件事：充沛的算力环境、扎实的上下文工程、能自主迭代的闭环，以及**足够大的野心**。
+我一年跑了 5,600 多亿 Token，听起来挺夸张，但跟圈内真正跑在最前面的超级玩家比根本不算什么。比如前 Cursor 工程师、现 xAI 工程负责人「土豆姐」（Lauren Tan，代表作 [《Loops You Can Trust》](https://poteto.fyi/en/articles/loops-you-can-trust/)，开源技能体系 [`pstack`](https://github.com/PickleBoxer/pstack) 作者），她一个人一个月就能跑到 **1.5 万亿 Token**，我全年的量大概也就是她**一两周**的消耗。拉开这种量级差距的，说到底就四件事：充沛的算力环境、扎实的上下文工程、能自主迭代的闭环，以及**足够大的野心**。
 
 现在谁要是再跟我说「AI Coding 或者做工程的能力不够」，我的态度很明确：**如果是朋友，我会试着帮他纠正这个观念；如果是陌生人，我就不争论了——得感恩有这种人的存在，市场上才没那么卷。**
 
@@ -269,27 +269,9 @@ Agent 时代会在更多行业把这件事重演一遍。前期确实还有一�
 
 ## 附录：给 Agent 的参考资料
 
-> 人类读者可以跳过，把这篇文章的链接直接丢给你的 Agent，让它按需参考以下工具、配置思路与一手资料。
+> 人类读者可以跳过，把这篇文章的链接直接丢给你的 Agent，让它按需参考以下治理备忘与延伸资料（文中提及的访谈、案例和工具已在正文直接附带超链接）。
 
-### 一、文中提及的一手出处与工具清单
-
-| 场景 / 人物 | 条目 | 说明与一手地址 |
-|---|---|---|
-| Token 消耗记账 | TokenRank | 作者 2026 年公开 Token 消耗记录（含缓存读取口径）：[scys.com/tokenrank/u/206834](https://scys.com/tokenrank/u/206834) |
-| 网络流量观测 | neko-master | 采集网关全部流量请求历史，供 Agent 对照日志迭代分流与缓存策略：[github.com/foru17/neko-master](https://github.com/foru17/neko-master) |
-| 语音输入工具 | CapsWriter-Offline / LazyTyper / 闪电说 / Typeless | [CapsWriter-Offline](https://github.com/HaujetZhao/CapsWriter-Offline)、[LazyTyper](https://lazytyper.com)、[闪电说](https://shandianshuo.cn)、[Typeless](https://www.typeless.com) |
-| 消费级内存利用率言论 | Sam Altman × *Cheeky Pint* Ep.39（2026-10-29） | 播客原链：[YouTube Music](https://music.youtube.com/podcast/iMsUcCYNKqY)、片段：[YouTube Shorts](https://www.youtube.com/shorts/OIKwtb17ZgE)、报道：[Tom's Hardware](https://www.tomshardware.com/tech-industry/data-centers/openai-ceo-says-its-quite-terrible-for-your-pc-to-have-ram-sam-altman-says-data-centers-offer-better-utilization) |
-| 脑机接口短片 | Neuralink（2026） | 受试者 Billy 意念控制机械臂短片：[YouTube Shorts](https://www.youtube.com/shorts/BdZxX4A_fpI) |
-| 平台风控误杀案例 | Orca / 宝玉 Open Artifacts | Orca 仓库与 404 讨论：[github.com/stablyai/orca](https://github.com/stablyai/orca)、[Reddit 讨论](https://www.reddit.com/r/OrcaADE/comments/1y00brj/is_their_github_down_httpsgithubcomstablyaiorca/)；宝玉 Open Artifacts 被 GitHub 标记原帖（2026-12-12）：[x.com/dotey/status/2131571723480809589](https://x.com/dotey/status/2131571723480809589) |
-| 云端协作与 IM 闭环 | Claude Projects / Cursor Projects / Claude Tag | [Claude Projects](https://support.claude.com/en/articles/9517075-what-are-projects)、[Cursor Projects](https://cursor.com/blog/projects)、[Claude Tag](https://www.anthropic.com/news/introducing-claude-tag) |
-| AI-Native 组织与虚拟 CEO | Spawn（Jacob Sansbury `@jsnnsa`） | 10 人团队月烧 310 万美金 Token、30 天 7.7 万次改动（全年 12.3 万次、回滚率 0.9%）、Fable 上线后跑通、AI 裁判 8 天处理 11,000+ 决策而 CEO 仅拍板 27 次：[x.com/jsnnsa/status/2115623382721126826](https://x.com/jsnnsa/status/2115623382721126826) |
-| 一人公司超级杠杆 | 老冯（冯若航 / Vonng） | 《AGI 机关枪发下来了》（2026-08-20）：10 个 Max 订阅独自维护开源 PostgreSQL 发行版 Pigsty 与 MinIO 分支 Silo：[vonng.com/ai/ai-machinegun-for-everyone](https://vonng.com/ai/ai-machinegun-for-everyone/) |
-| 开源真机排班网关 | `agent-remote-use`（`aru`） | 作者开源的多 Agent 共享真机排班网关：[github.com/zlxlabs/agent-remote-use](https://github.com/zlxlabs/agent-remote-use) |
-| 苦涩的教训 | *The Bitter Lesson*（Rich Sutton, 2019） | 经典短文原文：[incompleteideas.net/IncIdeas/BitterLesson.html](http://www.incompleteideas.net/IncIdeas/BitterLesson.html) |
-| 超级玩家与验证体系 | 土豆姐（Lauren Tan `@poteto`）& `pstack` | 月耗约 1.5 万亿 Token、代表作 [Loops You Can Trust](https://poteto.fyi/en/articles/loops-you-can-trust/)、技能体系社区仓库 [PickleBoxer/pstack](https://github.com/PickleBoxer/pstack) |
-| AI 定制疫苗案例 | Paul Conyngham & Rosie（Gamgee） | 官网：[gamgee.io](https://www.gamgee.io/)、报道：[Fortune](https://fortune.com/2026/03/15/australian-tech-entrepreneur-ai-cancer-vaccine-dog-rosie-unsw-mrna/)、[The Scientist](https://www.the-scientist.com/chatgpt-and-alphafold-help-design-personalized-vaccine-for-dog-with-cancer-74227) |
-
-### 二、给 Agent 抄作业的硬核治理备忘
+### 一、给 Agent 抄作业的硬核治理备忘
 
 1. **长期留存行为日志（防自动清理）**
    - Claude Code 默认会在 30 天后清理历史会话日志。在 `~/.claude/settings.json` 中显式设置 `"cleanupPeriodDays": 3650`（或更大值），并将冷日志定期增量压缩归档到 HDD 等冷存储（注意不要把活跃 SQLite 数据库放到慢速机械盘）。
@@ -307,18 +289,21 @@ Agent 时代会在更多行业把这件事重演一遍。前期确实还有一�
    - **防风控资产备份**：用自建 Gitea/GitLab 配每日定时任务自动发现新仓并镜像同步，另加每日巡检告警。
 
 3. **网络流量与包缓存治理要点**
-   - **先观测再分流**：通过 `neko-master` 导出 24 小时域名流量排行，让 Agent 对照日志识别流量大头（通常集中在 `npm`、`PyPI`、`Maven`、`Docker Hub`、`GitHub` 与 CI 产物上传下载），再按自身网络条件生成分流规则。
+   - **先观测再分流**：通过 [`neko-master`](https://github.com/foru17/neko-master) 导出 24 小时域名流量排行，让 Agent 对照日志识别流量大头（通常集中在 `npm`、`PyPI`、`Maven`、`Docker Hub`、`GitHub` 与 CI 产物上传下载），再按自身网络条件生成分流规则。
    - **缓存核心原则（只缓存哈希可验证的原材料，不缓存成品）**：
      - 优先缓存带内容哈希校验的包仓库与镜像原材料（如 `uv`、`npm/pnpm` store、`go modcache`、`maven .m2`、Docker pull-through registry mirror、宿主机 Git mirror）；
      - 避免跨任务共享 `.venv`、`node_modules` 等成品目录，防止污染与锁冲突；
      - 排查测试沙箱是否清空了 `HOME` / `XDG_CACHE_HOME` 导致缓存穿透与重复冷下载。
 
-4. **CI 提速与磁盘治理延伸阅读**
-   - Matt Gapp：*CI becomes exponentially slower as you increase PR velocity. Here's how to speed it up.*（[x.com/mattgapp/status/2122457922601198074](https://x.com/mattgapp/status/2122457922601198074)）
-   - Vincent Koc：*Making OpenClaw CI faster and 95% cheaper*（[vincent.build/openclaw-ci-cost-reduction](https://vincent.build/openclaw-ci-cost-reduction/)）
-   - StarSling：*CI Playbooks: prompts and skills for fast CI*（[starsling.dev/ci-playbooks](https://starsling.dev/ci-playbooks)）
-   - 下一代面向 Agent 的代码协作平台参考：[GitHub Blog](https://github.blog/engineering/architecture-optimization/building-git-infrastructure-for-agent-scale-development/)、[Cloudflare Blog](https://blog.cloudflare.com/next-git-platform-on-cloudflare/)、[Cursor Origin / Grok Build Origin](https://cursor.com/docs/origin)（已重定向至 `docs.grok.com`）、[jj-vcs](https://github.com/jj-vcs/jj)
-   - 磁盘治理：为 worktree 建立自动回收机制（定期巡检终态分支并归档后清理），为测试框架配置临时目录仅在失败时保留，并定期监测 SSD 的 SMART 写入量与健康度。
+4. **磁盘与 Worktree 治理要点**
+   - 为 worktree 建立自动回收机制（定期巡检终态分支并归档后清理），为测试框架配置临时目录仅在失败时保留，并定期监测 SSD 的 SMART 写入量与健康度。
+
+### 二、延伸阅读（CI 提速与下一代 Git 平台）
+
+- Matt Gapp：*CI becomes exponentially slower as you increase PR velocity. Here's how to speed it up.*（[x.com/mattgapp/status/2122457922601198074](https://x.com/mattgapp/status/2122457922601198074)）
+- Vincent Koc：*Making OpenClaw CI faster and 95% cheaper*（[vincent.build/openclaw-ci-cost-reduction](https://vincent.build/openclaw-ci-cost-reduction/)）
+- StarSling：*CI Playbooks: prompts and skills for fast CI*（[starsling.dev/ci-playbooks](https://starsling.dev/ci-playbooks)）
+- 下一代面向 Agent 的代码协作平台参考：[GitHub Blog](https://github.blog/engineering/architecture-optimization/building-git-infrastructure-for-agent-scale-development/)、[Cloudflare Blog](https://blog.cloudflare.com/next-git-platform-on-cloudflare/)、[Cursor Origin / Grok Build Origin](https://cursor.com/docs/origin)（已重定向至 `docs.grok.com`）、[jj-vcs](https://github.com/jj-vcs/jj)
 
 ### 三、相关历史文章
 
