@@ -243,7 +243,7 @@ Agent 时代，代码提交、接口请求、页面访问的密度远超正常�
 
 以前很多人不敢想大事情，是因为落地成本太高——要招团队、要融钱、要熬周期。但现在，**Think Big（敢往大了想）第一次对普通个体变得切实可行。**
 
-我自己今年一个很直观的感受是，很多过去觉得「个人维护成本太高、想都不敢想」的事——比如我今年开源的 [aru](https://github.com/zlxlabs/agent-remote-use)，一套让多个 Agent 共享真机设备的排班网关——现在一个人带着 Agent 就能从零长出来并长期迭代。更夸张的例子可以看 **老冯**（冯若航）的[复盘](https://vonng.com/ai/ai-machinegun-for-everyone/)：他干脆把每月 200 美元的 Max 订阅扩编到了 **10 个**，以「一人公司」的规模，独自维护着整套开源企业级 PostgreSQL 发行版 **Pigsty**、几百个扩展和一大堆软件包——这工作量放在几年前，得一两百号人才啃得下来，他还顺手接手了 MinIO 社区版最活跃的分支 Silo。放眼更广的圈子，悉尼创业者 Paul Conyngham 配合 AI 分析基因数据、联合高校团队定制个体化 mRNA 疫苗，帮患癌小狗 Rosie 延续了生命（见 [Fortune 报道](https://fortune.com/2026/03/15/australian-tech-entrepreneur-ai-cancer-vaccine-dog-rosie-unsw-mrna/)），还顺势创立了 YC 孵化的公司 [Gamgee](https://www.gamgee.io/)；也有人独立完成了过去需要整个团队才能干的影视级创作。
+我自己今年一个很直观的感受是，很多过去觉得「个人维护成本太高、想都不敢想」的事——比如我今年开源的 [aru](https://github.com/zlxlabs/agent-remote-use)——相当于给 Agent 用的 UU 远程——现在一个人带着 Agent 就能从零长出来并长期迭代。更夸张的例子可以看 **老冯**（冯若航）的[复盘](https://vonng.com/ai/ai-machinegun-for-everyone/)：他干脆把每月 200 美元的 Max 订阅扩编到了 **10 个**，以「一人公司」的规模，独自维护着整套开源企业级 PostgreSQL 发行版 **Pigsty**、几百个扩展和一大堆软件包——这工作量放在几年前，得一两百号人才啃得下来，他还顺手接手了 MinIO 社区版最活跃的分支 Silo。放眼更广的圈子，悉尼创业者 Paul Conyngham 配合 AI 分析基因数据、联合高校团队定制个体化 mRNA 疫苗，帮患癌小狗 Rosie 延续了生命（见 [Fortune 报道](https://fortune.com/2026/03/15/australian-tech-entrepreneur-ai-cancer-vaccine-dog-rosie-unsw-mrna/)），还顺势创立了 YC 孵化的公司 [Gamgee](https://www.gamgee.io/)；也有人独立完成了过去需要整个团队才能干的影视级创作。
 
 我一年跑了 5,600 多亿 Token，听起来挺夸张，但跟圈内真正跑在最前面的超级玩家比根本不算什么。比如前 Cursor 工程师、现 xAI 工程负责人「土豆姐」（Lauren Tan，代表作 [《Loops You Can Trust》](https://poteto.fyi/en/articles/loops-you-can-trust/)，开源技能体系 [pstack](https://github.com/PickleBoxer/pstack) 作者），她一个人一个月就能跑到 **1.5 万亿 Token**，我全年的量大概也就是她**一两周**的消耗。拉开这种量级差距的，说到底就四件事：充沛的算力环境、扎实的上下文工程、能自主迭代的闭环，以及**足够大的野心**。
 
