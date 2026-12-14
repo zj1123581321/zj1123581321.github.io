@@ -9,6 +9,7 @@ import {
   BridgeClient,
   PACE_MAX_MS,
   PACE_MIN_MS,
+  TITLE_SELECTOR,
   assertSafeClickTarget,
   assertSegmentOrder,
   paceDelayMs,
@@ -71,6 +72,8 @@ function startFakeBridge({
         };
       } else if (code.includes('return JSON.stringify({dialogOpen})')) {
         data = { type: 'string', value: JSON.stringify({ dialogOpen: coverDialogOpen }) };
+      } else if (code.includes('data-md2p-inline-caption')) {
+        data = { type: 'string', value: JSON.stringify({ found: false }) };
       } else if (code.includes('data-md2p-caption-save')) {
         marked.captionSave = true;
         data = { type: 'string', value: JSON.stringify({ found: true, text: '保存', ariaLabel: '保存' }) };
@@ -79,6 +82,17 @@ function startFakeBridge({
         data = { type: 'string', value: JSON.stringify({ found: true, text: '提供字幕（可选）', ariaLabel: '' }) };
       } else if (code.includes('applied: Boolean')) {
         data = { type: 'string', value: JSON.stringify({ dialogOpen: captionDialogOpen, applied: true }) };
+      } else if (code.includes("mode: 'dialog'")) {
+        data = { type: 'string', value: JSON.stringify({ mode: 'dialog' }) };
+      } else if (code.includes('mediaSectionCount') && !code.includes('textReady')) {
+        if (currentMediaKind === 'video') gifReadyChecks += 1;
+        data = {
+          type: 'string',
+          value: JSON.stringify({
+            mediaSectionCount: mediaCount,
+            ready: currentMediaKind === 'video' ? gifReadyChecks >= gifReadyAfterChecks : true,
+          }),
+        };
       } else if (code.includes('pbs.twimg.com/media/')) {
         data = { type: 'string', value: JSON.stringify({ ready: true, naturalWidth: 1200 }) };
       } else if (code.includes('编辑字幕')) {
@@ -326,7 +340,7 @@ test('伪 bridge 记录真实 HTTP body：导航、新建、标题、封面、�
     const coverImageWait = requests.find(
       (request) =>
         request.action === 'evaluate' &&
-        request.args.code.includes('pbs.twimg.com/media/')
+        request.args.code.includes('naturalWidth: image ? image.naturalWidth : 0')
     );
     assert.ok(
       requests.indexOf(dialogClosedWait) > requests.indexOf(applyClicks[0]) &&
@@ -604,8 +618,8 @@ test('图片字幕：带 caption 的图片段点占位→填值→保存；无 c
         request.args.selector === '[role="dialog"] .public-DraftEditor-content'
     );
     assert.equal(dialogFill.args.value, caption);
-    // 标题填入仍走原选择器，与字幕填入区分开
-    const titleFill = requests.find((request) => request.action === 'fill' && request.args.selector === 'textarea[name="文章标题"]');
+    // 标题填入走 TITLE_SELECTOR，与字幕填入区分开
+    const titleFill = requests.find((request) => request.action === 'fill' && request.args.selector === TITLE_SELECTOR);
     assert.equal(titleFill.args.value, '字幕测试');
   } finally {
     await new Promise((resolve) => server.close(resolve));

@@ -11,12 +11,15 @@ export const BRIDGE_SESSION = 'md2p-x-draft';
 export const ARTICLES_URL = 'https://x.com/compose/articles';
 export const CREATE_SELECTOR =
   'button[aria-label="create"], [data-testid="empty_state_button_text"], [data-md2p-create-article="1"]';
-export const TITLE_SELECTOR = 'textarea[name="文章标题"]';
-export const COVER_INPUT_SELECTOR = 'input[type="file"][data-testid="fileInput"]';
+export const TITLE_SELECTOR =
+  'textarea[name="文章标题"], textarea[placeholder="添加标题"], textarea[placeholder="Add a title"]';
+export const COVER_INPUT_SELECTOR =
+  'input[type="file"][data-testid="fileInput"], input[type="file"]:not([multiple])';
 export const COVER_APPLY_SELECTOR = '[data-md2p-cover-apply="1"]';
-export const EDITOR_SELECTOR = '.public-DraftEditor-content';
+export const EDITOR_SELECTOR = '.public-DraftEditor-content, .x-article-editor';
 export const CAPTION_OPEN_SELECTOR = '[data-md2p-caption-open="1"]';
 export const CAPTION_SAVE_SELECTOR = '[data-md2p-caption-save="1"]';
+export const CAPTION_INLINE_SELECTOR = '[data-md2p-inline-caption="1"]';
 export const CAPTION_EDITOR_SELECTOR = '[role="dialog"] .public-DraftEditor-content';
 export const IMAGE_UPLOAD_TIMEOUT_MS = 60_000;
 export const IMAGE_UPLOAD_POLL_MS = 250;
@@ -262,7 +265,14 @@ export async function waitForCondition({
 }
 
 function editorReadyCode() {
-  return `Boolean(document.querySelector(${JSON.stringify(EDITOR_SELECTOR)}))`;
+  return `(() => {
+    const el = document.querySelector(${JSON.stringify(EDITOR_SELECTOR)});
+    if (!Boolean(document.querySelector(${JSON.stringify(EDITOR_SELECTOR)}))) return false;
+    if (el.classList.contains('x-article-editor')) {
+      return el.getBoundingClientRect().height > 0;
+    }
+    return true;
+  })()`;
 }
 
 function createReadyCode() {
@@ -278,12 +288,21 @@ function createReadyCode() {
   })()`;
 }
 
-function coverDialogReadyCode() {
-  return `Boolean(
-    [...document.querySelectorAll('dialog, [role="dialog"]')].some((el) =>
+function coverDialogOrDirectReadyCode() {
+  return `(() => {
+    const dialogOpen = [...document.querySelectorAll('dialog, [role="dialog"]')].some((el) =>
       (el.getAttribute('aria-label') || el.getAttribute('name') || el.innerText || '').includes('编辑媒体')
-    )
-  )`;
+    );
+    if (dialogOpen) return JSON.stringify({mode: 'dialog'});
+    const editor = document.querySelector(${JSON.stringify(EDITOR_SELECTOR)});
+    const image = [...document.querySelectorAll('img')].find((el) =>
+      (el.getAttribute('src') || '').startsWith('https://pbs.twimg.com/media/') &&
+      (!editor || !editor.contains(el)) &&
+      el.complete && el.naturalWidth > 0
+    );
+    if (image) return JSON.stringify({mode: 'direct', naturalWidth: image.naturalWidth});
+    return JSON.stringify({mode: 'pending'});
+  })()`;
 }
 
 function coverApplyReadyCode() {
@@ -355,7 +374,7 @@ function imageUploadStateCode() {
   return `(() => {
     const editor = document.querySelector(${JSON.stringify(EDITOR_SELECTOR)});
     const sections = editor
-      ? [...editor.querySelectorAll('section[data-block="true"]')]
+      ? [...editor.querySelectorAll('section[data-block="true"], div[data-lexical-decorator="true"]')]
       : [];
     const mediaSections = sections.filter((section) => section.querySelector('img, video'));
     const latest = mediaSections.at(-1);
@@ -363,7 +382,7 @@ function imageUploadStateCode() {
     const video = latest?.querySelector('video');
     const imageReady =
       Boolean(image) &&
-      image.src.startsWith('blob:') &&
+      (image.src.startsWith('blob:') || image.src.startsWith('https://pbs.twimg.com/media/')) &&
       image.complete &&
       image.naturalWidth > 0 &&
       Boolean(latest.querySelector('[aria-label="编辑媒体"]'));
@@ -462,8 +481,31 @@ function captionAppliedCode(caption) {
   })()`;
 }
 
-// 一个图片块的字幕：点开字幕入口 → 等对话框 → 填值 → 保存 → 等字幕落到图片块下方。
+function markInlineCaptionCode() {
+  return `(() => {
+    document.querySelectorAll('[data-md2p-inline-caption]').forEach((el) => {
+      el.removeAttribute('data-md2p-inline-caption');
+    });
+    const editor = document.querySelector('.x-article-editor');
+    if (!editor) return JSON.stringify({found: false});
+    const figs = [...editor.querySelectorAll('figure')];
+    const latest = figs.at(-1);
+    const ta = latest
+      ? latest.querySelector('textarea[placeholder*="字幕"], textarea[aria-label*="字幕"], textarea[placeholder*="caption" i], textarea')
+      : null;
+    if (!ta) return JSON.stringify({found: false});
+    ta.setAttribute('data-md2p-inline-caption', '1');
+    return JSON.stringify({found: true});
+  })()`;
+}
+
+// 一个图片块的字幕：新版 x-article-editor 直接填内联 textarea；旧版走对话框流程。
 async function fillImageCaption(bridge, caption) {
+  const inlineTarget = evaluateValue(await bridge.evaluate({ code: markInlineCaptionCode() }));
+  if (inlineTarget?.found) {
+    await bridge.fill({ selector: CAPTION_INLINE_SELECTOR, value: caption });
+    return { inline: true };
+  }
   await bridge.evaluate({ code: markCaptionOpenCode() });
   await safeClick(bridge, CAPTION_OPEN_SELECTOR);
   await waitForCondition({
@@ -473,6 +515,7 @@ async function fillImageCaption(bridge, caption) {
     predicate: Boolean,
   });
   await bridge.fill({ selector: CAPTION_EDITOR_SELECTOR, value: caption });
+  return { inline: false };
 }
 
 async function saveImageCaption(bridge, caption) {
@@ -497,7 +540,7 @@ function htmlSettledCode(fingerprint) {
     const editor = document.querySelector(${JSON.stringify(EDITOR_SELECTOR)});
     const text = (editor?.innerText || '').replace(/\\s/g, '');
     const sections = editor
-      ? [...editor.querySelectorAll('section[data-block="true"]')]
+      ? [...editor.querySelectorAll('section[data-block="true"], div[data-lexical-decorator="true"]')]
       : [];
     const mediaSectionCount = sections.filter((section) => section.querySelector('img, video')).length;
     return JSON.stringify({
@@ -510,8 +553,11 @@ function htmlSettledCode(fingerprint) {
 function selfCheckCode() {
   return `(() => {
     const editor = document.querySelector(${JSON.stringify(EDITOR_SELECTOR)});
-    const blocks = editor
-      ? [...editor.querySelectorAll('[data-block="true"]')]
+    let blocks = [];
+    if (editor) {
+      const draftBlocks = [...editor.querySelectorAll('[data-block="true"]')];
+      if (draftBlocks.length > 0) {
+        blocks = draftBlocks
           .map((block) => {
             if (block.tagName === 'SECTION' && block.querySelector('img, video')) {
               return {kind: 'IMG'};
@@ -521,8 +567,21 @@ function selfCheckCode() {
             }
             return {kind: 'TEXT'};
           })
-          .filter(Boolean)
-      : [];
+          .filter(Boolean);
+      } else {
+        blocks = [...editor.children]
+          .map((block) => {
+            if (block.querySelector('figure, img, video')) {
+              return {kind: 'IMG'};
+            }
+            if (!block.textContent.trim()) {
+              return null;
+            }
+            return {kind: 'TEXT'};
+          })
+          .filter(Boolean);
+      }
+    }
     return JSON.stringify({blocks});
   })()`;
 }
@@ -760,41 +819,46 @@ export async function runXDraft({
           }),
         });
       }
-      await waitForCondition({
+      const coverMode = await waitForCondition({
         bridge,
-        code: coverDialogReadyCode(),
-        description: '封面编辑媒体对话框',
-        predicate: Boolean,
+        code: coverDialogOrDirectReadyCode(),
+        description: '封面编辑媒体对话框或直接上传',
+        predicate: (state) => state === true || state?.mode === 'dialog' || state?.mode === 'direct',
       });
-      await waitForCondition({
-        bridge,
-        code: coverApplyReadyCode(),
-        description: '封面裁剪预览就绪',
-        predicate: (state) => state?.ready === true,
-      });
-      const applyTarget = evaluateValue(await bridge.evaluate({ code: markCoverApplyCode() }));
-      if (!applyTarget?.found) {
-        throw new Error('安全闸找不到封面应用按钮');
+      if (coverMode !== true && coverMode?.mode === 'direct') {
+        // 新版 x-article-editor 封面已一步到位上传，无需点「应用」对话框
+      } else {
+        await waitForCondition({
+          bridge,
+          code: coverApplyReadyCode(),
+          description: '封面裁剪预览就绪',
+          predicate: (state) => state?.ready === true,
+        });
+        const applyTarget = evaluateValue(await bridge.evaluate({ code: markCoverApplyCode() }));
+        if (!applyTarget?.found) {
+          throw new Error('安全闸找不到封面应用按钮');
+        }
+        assertSafeClickTarget(applyTarget);
+        await safeClick(bridge, COVER_APPLY_SELECTOR);
+        await waitForCondition({
+          bridge,
+          code: coverDialogOpenCode(),
+          description: '封面应用后对话框关闭',
+          predicate: (state) => state?.dialogOpen === false,
+        });
+        await waitForCondition({
+          bridge,
+          code: coverImageReadyCode(),
+          description: '封面图上传',
+          predicate: (state) => state?.ready === true,
+        });
       }
-      assertSafeClickTarget(applyTarget);
-      await safeClick(bridge, COVER_APPLY_SELECTOR);
-      await waitForCondition({
-        bridge,
-        code: coverDialogOpenCode(),
-        description: '封面应用后对话框关闭',
-        predicate: (state) => state?.dialogOpen === false,
-      });
-      await waitForCondition({
-        bridge,
-        code: coverImageReadyCode(),
-        description: '封面图上传',
-        predicate: (state) => state?.ready === true,
-      });
       await pause();
     }
 
     for (const segment of bodySegments) {
       let caption = null;
+      let captionInline = false;
       if (segment.kind === 'html') {
         await bridge.evaluate({ code: buildHtmlPasteCode(segment.html) });
         const fingerprint = htmlFingerprint(segment.html);
@@ -842,7 +906,8 @@ export async function runXDraft({
           caption = null;
         } else if (caption) {
           await pause();
-          await fillImageCaption(bridge, caption);
+          const capRes = await fillImageCaption(bridge, caption);
+          captionInline = Boolean(capRes?.inline);
         }
       } else {
         throw new Error(`未知 X 段类型：${segment.kind}`);
@@ -857,7 +922,7 @@ export async function runXDraft({
       if (segment.kind === 'image') {
         await pause();
       }
-      if (caption) {
+      if (caption && !captionInline) {
         await saveImageCaption(bridge, caption);
       }
     }
