@@ -727,6 +727,7 @@ export async function runXDraft({
       predicate: Boolean,
     });
     await pause();
+    await bridge.evaluate({ code: createReadyCode() });
     await safeClick(bridge, CREATE_SELECTOR);
     await waitForCondition({
       bridge,
