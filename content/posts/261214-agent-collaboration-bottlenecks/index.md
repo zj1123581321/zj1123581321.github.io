@@ -37,7 +37,7 @@ description: "一年跑完 5600 多亿 Token（等效 17.3 万美金）后的复
 
 在聊任何工程技巧之前，有一个前置瓶颈不能绕过去：**模型本身。**
 
-计算机领域那篇著名的[《苦涩的教训》（*The Bitter Lesson*）](http://www.incompleteideas.net/IncIdeas/BitterLesson.html)这些年一次次被印证。我最近越来越强烈的感受也是那句话：**创造智能，然后智能解决一切。** 很多早年绞尽脑汁打的工程补丁，在更强一代模型跨过智力门槛之后，瞬间就失去了意义。
+计算机领域那篇著名的[《苦涩的教训》（The Bitter Lesson）](http://www.incompleteideas.net/IncIdeas/BitterLesson.html)这些年一次次被印证。我最近越来越强烈的感受也是那句话：**创造智能，然后智能解决一切。** 很多早年绞尽脑汁打的工程补丁，在更强一代模型跨过智力门槛之后，瞬间就失去了意义。
 
 在国内的网络和支付条件下，很多人其实根本接触不到全球最顶级的模型，一直拿着弱一两档的模型反复调提示词、堆复杂工作流，最后得出「AI 也就那样」的结论。我之前花精力折腾海外环境、写 [《Claude Code：防封号、模型选择与设计哲学》](../260328-claude-code-risk-model-philosophy/) 和 [《成本即护城河》](../261008-claude-code-high-cost-maintenance/)，本质上就图一件事：**始终保证自己能摸到最顶级的模型，保持对前沿真实能力边界的体感。** 因为方向不对，努力白费。
 
@@ -164,7 +164,7 @@ description: "一年跑完 5600 多亿 Token（等效 17.3 万美金）后的复
 
 比限流更致命的是**风控误杀**。
 
-Agent 时代，代码提交、接口请求、页面访问的密度远超正常人类，各大平台的反欺诈系统极易把你当成异常账号处理。不止海外 AI 订阅账号有封号风险（这块我在 [《Claude Code：防封号、模型选择与设计哲学》](../260328-claude-code-risk-model-philosophy/) 和 [《成本即护城河》](../261008-claude-code-high-cost-maintenance/) 里拆解得很透了），连代码平台最近也频频误伤。比如 18 万 Star 的多机编排项目 [**Orca**](https://github.com/stablyai/orca) 前阵子仓库[突然 404](https://www.reddit.com/r/OrcaADE/comments/1y00brj/is_their_github_down_httpsgithubcomstablyaiorca/)；**宝玉老师的 Open Artifacts** 整个开源组织，12 月 12 日也被 GitHub [突然标记隐藏](https://x.com/dotey/status/2131571723480809589)，申诉三天都没人理；我自己账号更是实实在在被封过。
+Agent 时代，代码提交、接口请求、页面访问的密度远超正常人类，各大平台的反欺诈系统极易把你当成异常账号处理。不止海外 AI 订阅账号有封号风险（这块我在 [《Claude Code：防封号、模型选择与设计哲学》](../260328-claude-code-risk-model-philosophy/) 和 [《成本即护城河》](../261008-claude-code-high-cost-maintenance/) 里拆解得很透了），连代码平台最近也频频误伤。比如 18 万 Star 的多机编排项目 [Orca](https://github.com/stablyai/orca) 前阵子仓库[突然 404](https://www.reddit.com/r/OrcaADE/comments/1y00brj/is_their_github_down_httpsgithubcomstablyaiorca/)；**宝玉老师的 Open Artifacts** 整个开源组织，12 月 12 日也被 GitHub [突然标记隐藏](https://x.com/dotey/status/2131571723480809589)，申诉三天都没人理；我自己账号更是实实在在被封过。
 
 不管你做代码还是做业务自动化，只要重度跑 Agent，至少守住两条保命底线：
 
@@ -177,7 +177,7 @@ Agent 时代，代码提交、接口请求、页面访问的密度远超正常�
 
 在国内的网络环境下，访问海外服务大多是按量付费的。平时一个人刷网页、聊聊天，一个月几十 GB 都用不完；可进了 Agent 时代，**一天跑掉几十 GB（我实测飙升期到过 50 GB/天，峰值冲到 140 GB/天）、一个月吃掉几个 TB 稀松平常**。不仅账单肉疼，每次干活前白等十几分钟下载，更是白白拖慢了整个闭环。
 
-治流量，同样先从**测量**开始。我在网关上接了开源的流量观测工具 [`neko-master`](https://github.com/foru17/neko-master)，把所有请求的历史域名、流量大小全量记下来复盘。拉出账本一看，这笔流量其实清清楚楚分成两块：
+治流量，同样先从**测量**开始。我在网关上接了开源的流量观测工具 [neko-master](https://github.com/foru17/neko-master)，把所有请求的历史域名、流量大小全量记下来复盘。拉出账本一看，这笔流量其实清清楚楚分成两块：
 
 ![neko-master 网关 24 小时实测：总计流量 67.65 GB、总连接数超过 264 万（网关名称已脱敏）](images/neko-master-traffic.png)
 
@@ -193,7 +193,7 @@ Agent 时代，代码提交、接口请求、页面访问的密度远超正常�
 
 写完第二、三两堵墙，回头看自己折腾的这一大堆本地主机、内网缓存、API 治理和自建备份，我心里很清楚：**本地自建大概率只是过渡形态。**
 
-大的趋势一定是完全云端化、开箱即用：未来你不用操心 CPU、内存、SSD 寿命、API 限流和流量分流，只需要付账单。像 [**Claude Projects**](https://support.claude.com/en/articles/9517075-what-are-projects)、[**Cursor Projects**](https://cursor.com/blog/projects) 已经在做云端长程的多 Agent 协作，[**Claude Tag**](https://www.anthropic.com/news/introducing-claude-tag) 则直接把 Agent 做成了 Slack 群里的常驻同事——以后绝大多数人不用打开命令行，在日常聊天群里 `@` 一下那个 Agent 同事，让它自己查上下文、改东西、跑验证、汇报结果就行。
+大的趋势一定是完全云端化、开箱即用：未来你不用操心 CPU、内存、SSD 寿命、API 限流和流量分流，只需要付账单。像 [Claude Projects](https://support.claude.com/en/articles/9517075-what-are-projects)、[Cursor Projects](https://cursor.com/blog/projects) 已经在做云端长程的多 Agent 协作，[Claude Tag](https://www.anthropic.com/news/introducing-claude-tag) 则直接把 Agent 做成了 Slack 群里的常驻同事——以后绝大多数人不用打开命令行，在日常聊天群里 `@` 一下那个 Agent 同事，让它自己查上下文、改东西、跑验证、汇报结果就行。
 
 国内用户今天之所以还要费劲在本地搭基建，说到底是受限于隐私合规、网络环境和封号风险，不敢把核心资产全押在海外云端。但终局已经很清晰：**未来人类在工程协作里要做的，只剩三件事——付账单、想清楚自己要什么、补齐上下文**，剩下的闭环全交给 Agent 自己跑。
 
@@ -241,9 +241,9 @@ Agent 时代，代码提交、接口请求、页面访问的密度远超正常�
 
 以前很多人不敢想大事情，是因为落地成本太高——要招团队、要融钱、要熬周期。但现在，**Think Big（敢往大了想）第一次对普通个体变得切实可行。**
 
-我自己今年一个很直观的感受是，很多过去觉得「个人维护成本太高、想都不敢想」的事——比如我今年开源的 [**`aru`**](https://github.com/zlxlabs/agent-remote-use)，一套让多个 Agent 共享真机设备的排班网关——现在一个人带着 Agent 就能从零长出来并长期迭代。更夸张的例子可以看**老冯（冯若航）**的[复盘](https://vonng.com/ai/ai-machinegun-for-everyone/)：他干脆把每月 200 美元的 Max 订阅扩编到了 **10 个**，以「一人公司」的规模，独自维护着整套开源企业级 PostgreSQL 发行版 **Pigsty**、几百个扩展和一大堆软件包——这工作量放在几年前，得一两百号人才啃得下来，他还顺手接手了 MinIO 社区版最活跃的分支 Silo。放眼更广的圈子，悉尼创业者 Paul Conyngham 配合 AI 分析基因数据、联合高校团队定制个体化 mRNA 疫苗，帮患癌小狗 Rosie 延续了生命（见 [Fortune 报道](https://fortune.com/2026/03/15/australian-tech-entrepreneur-ai-cancer-vaccine-dog-rosie-unsw-mrna/)），还顺势创立了 YC 孵化的公司 [Gamgee](https://www.gamgee.io/)；也有人独立完成了过去需要整个团队才能干的影视级创作。
+我自己今年一个很直观的感受是，很多过去觉得「个人维护成本太高、想都不敢想」的事——比如我今年开源的 [aru](https://github.com/zlxlabs/agent-remote-use)，一套让多个 Agent 共享真机设备的排班网关——现在一个人带着 Agent 就能从零长出来并长期迭代。更夸张的例子可以看 **老冯**（冯若航）的[复盘](https://vonng.com/ai/ai-machinegun-for-everyone/)：他干脆把每月 200 美元的 Max 订阅扩编到了 **10 个**，以「一人公司」的规模，独自维护着整套开源企业级 PostgreSQL 发行版 **Pigsty**、几百个扩展和一大堆软件包——这工作量放在几年前，得一两百号人才啃得下来，他还顺手接手了 MinIO 社区版最活跃的分支 Silo。放眼更广的圈子，悉尼创业者 Paul Conyngham 配合 AI 分析基因数据、联合高校团队定制个体化 mRNA 疫苗，帮患癌小狗 Rosie 延续了生命（见 [Fortune 报道](https://fortune.com/2026/03/15/australian-tech-entrepreneur-ai-cancer-vaccine-dog-rosie-unsw-mrna/)），还顺势创立了 YC 孵化的公司 [Gamgee](https://www.gamgee.io/)；也有人独立完成了过去需要整个团队才能干的影视级创作。
 
-我一年跑了 5,600 多亿 Token，听起来挺夸张，但跟圈内真正跑在最前面的超级玩家比根本不算什么。比如前 Cursor 工程师、现 xAI 工程负责人「土豆姐」（Lauren Tan，代表作 [《Loops You Can Trust》](https://poteto.fyi/en/articles/loops-you-can-trust/)，开源技能体系 [`pstack`](https://github.com/PickleBoxer/pstack) 作者），她一个人一个月就能跑到 **1.5 万亿 Token**，我全年的量大概也就是她**一两周**的消耗。拉开这种量级差距的，说到底就四件事：充沛的算力环境、扎实的上下文工程、能自主迭代的闭环，以及**足够大的野心**。
+我一年跑了 5,600 多亿 Token，听起来挺夸张，但跟圈内真正跑在最前面的超级玩家比根本不算什么。比如前 Cursor 工程师、现 xAI 工程负责人「土豆姐」（Lauren Tan，代表作 [《Loops You Can Trust》](https://poteto.fyi/en/articles/loops-you-can-trust/)，开源技能体系 [pstack](https://github.com/PickleBoxer/pstack) 作者），她一个人一个月就能跑到 **1.5 万亿 Token**，我全年的量大概也就是她**一两周**的消耗。拉开这种量级差距的，说到底就四件事：充沛的算力环境、扎实的上下文工程、能自主迭代的闭环，以及**足够大的野心**。
 
 现在谁要是再跟我说「AI Coding 或者做工程的能力不够」，我的态度很明确：**如果是朋友，我会试着帮他纠正这个观念；如果是陌生人，我就不争论了——得感恩有这种人的存在，市场上才没那么卷。**
 
@@ -312,7 +312,7 @@ Agent 时代会在更多行业把这件事重演一遍。前期确实还有一�
    - **防风控资产备份**：用自建 Gitea/GitLab 配每日定时任务自动发现新仓并镜像同步，另加每日巡检告警。
 
 3. **网络流量与包缓存治理要点**
-   - **先观测再分流**：通过 [`neko-master`](https://github.com/foru17/neko-master) 导出 24 小时域名流量排行，让 Agent 对照日志识别流量大头（通常集中在 `npm`、`PyPI`、`Maven`、`Docker Hub`、`GitHub` 与 CI 产物上传下载），再按自身网络条件生成分流规则。
+   - **先观测再分流**：通过 [neko-master](https://github.com/foru17/neko-master) 导出 24 小时域名流量排行，让 Agent 对照日志识别流量大头（通常集中在 `npm`、`PyPI`、`Maven`、`Docker Hub`、`GitHub` 与 CI 产物上传下载），再按自身网络条件生成分流规则。
    - **缓存核心原则（只缓存哈希可验证的原材料，不缓存成品）**：
      - 优先缓存带内容哈希校验的包仓库与镜像原材料（如 `uv`、`npm/pnpm` store、`go modcache`、`maven .m2`、Docker pull-through registry mirror、宿主机 Git mirror）；
      - 避免跨任务共享 `.venv`、`node_modules` 等成品目录，防止污染与锁冲突；
