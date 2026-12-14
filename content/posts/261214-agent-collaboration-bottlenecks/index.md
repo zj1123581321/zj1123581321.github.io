@@ -4,6 +4,8 @@ date: 2026-12-14
 draft: false
 tags: ["AI", "Agent", "效率", "工程实践", "架构", "反思"]
 description: "一年跑完 5600 多亿 Token（等效 17.3 万美金）后的复盘：单线用 Agent 早就很顺，可从「用一个」到「管一群」处处都是墙——模型、上下文、本地验货、平台限流与流量、注意力，直到时间护城河。你卡在哪一堵，就说明你在哪一阶段。"
+wechat_url: "https://mp.weixin.qq.com/s/LU-dLVbyuwaZt6VZCjWU6A"
+x_url: "https://x.com/bylixing/status/2132477480225341900"
 ---
 
 ![瓶颈即里程碑：5600 多亿 Token 撞出来的六堵墙](images/cover.jpg)
