@@ -10,7 +10,7 @@ const CHUNK_BASE64_SIZE = 48 * 1024;
 export const BRIDGE_SESSION = 'md2p-x-draft';
 export const ARTICLES_URL = 'https://x.com/compose/articles';
 export const CREATE_SELECTOR =
-  'button[aria-label="create"], [data-testid="empty_state_button_text"]';
+  'button[aria-label="create"], [data-testid="empty_state_button_text"], [data-md2p-create-article="1"]';
 export const TITLE_SELECTOR = 'textarea[name="文章标题"]';
 export const COVER_INPUT_SELECTOR = 'input[type="file"][data-testid="fileInput"]';
 export const COVER_APPLY_SELECTOR = '[data-md2p-cover-apply="1"]';
@@ -266,7 +266,16 @@ function editorReadyCode() {
 }
 
 function createReadyCode() {
-  return `Boolean(document.querySelector(${JSON.stringify(CREATE_SELECTOR)}))`;
+  return `(() => {
+    if (Boolean(document.querySelector(${JSON.stringify(CREATE_SELECTOR)}))) return true;
+    const btn = [...document.querySelectorAll('button, a, [role="button"]')].find((el) => {
+      const t = (el.textContent || '').trim();
+      return t === '撰写' || t === 'Write';
+    });
+    if (!btn) return false;
+    btn.setAttribute('data-md2p-create-article', '1');
+    return true;
+  })()`;
 }
 
 function coverDialogReadyCode() {
