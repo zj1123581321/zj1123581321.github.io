@@ -61,7 +61,7 @@ description: "一年跑完 5600 多亿 Token（等效 17.3 万美金）后的复
 
 这里说一个反共识的体感：市面上很火的 [Typeless](https://www.typeless.com) 这类主打「AI 自动润色」的语音输入法，我一直没用，也觉得**跟 Agent 对话根本没必要**。你给客户写正式邮件，润色一下顺眼；但跟 Agent 聊任务时，你要给它的是最完整、最真实的原始意图。口语里有点倒装、几个同音错字，顶级模型结合上下文自己就能修正，不需要中间多一道润色，把你原本的语气和细节悄悄改走样。
 
-从打字切到「言出法随」，是第一道分水岭。再往后看，Neuralink 今年放出的[短片](https://www.youtube.com/shorts/BdZxX4A_fpI)里，受试者 Billy 已经能靠意念直接操控机械臂，马斯克转发配文「仅靠思考就能控制」（中文圈常戏称「动心起念」）。那个确实比说话还快，不过离普通人还太远，现阶段先把麦克风用起来再说。
+从打字切到「言出法随」，是第一道分水岭。再往后看，Neuralink（@neuralink）今年放出的[短片](https://www.youtube.com/shorts/BdZxX4A_fpI)里，受试者 Billy 已经能靠意念直接操控机械臂，马斯克（@elonmusk）转发配文「仅靠思考就能控制」（中文圈常戏称「动心起念」）。那个确实比说话还快，不过离普通人还太远，现阶段先把麦克风用起来再说。
 
 ### 2. 别把自己的时间耗在「截图粘贴」上
 
@@ -83,7 +83,7 @@ description: "一年跑完 5600 多亿 Token（等效 17.3 万美金）后的复
 
 > **电脑这个东西，说到底以后是给 Agent 用的，不是给人类用的。人类真正需要的，只是一块好屏幕和一个麦克风。**
 
-2026 年 10 月，Sam Altman 在 John Collison 的[播客访谈](https://music.youtube.com/podcast/iMsUcCYNKqY)（[相关片段](https://www.youtube.com/shorts/OIKwtb17ZgE)）里说过一句话，大意是「从全球资源配置看，把稀缺的内存装在每个人的个人电脑里、平时 95% 的时间都在闲置，其实是种浪费」。虽然全网群嘲他，但单论硬件利用率，他还真没说错。人类一天只工作八小时、同时只能盯一个窗口，大部分算力都在空转；只有 Agent 7×24 小时并发跑起来，才能把一台机器真正吃干抹净。
+2026 年 10 月，Sam Altman（@sama）在 John Collison 的[播客访谈](https://music.youtube.com/podcast/iMsUcCYNKqY)（[相关片段](https://www.youtube.com/shorts/OIKwtb17ZgE)）里说过一句话，大意是「从全球资源配置看，把稀缺的内存装在每个人的个人电脑里、平时 95% 的时间都在闲置，其实是种浪费」。虽然全网群嘲他，但单论硬件利用率，他还真没说错。人类一天只工作八小时、同时只能盯一个窗口，大部分算力都在空转；只有 Agent 7×24 小时并发跑起来，才能把一台机器真正吃干抹净。
 
 具体到机器上，三样东西会按顺序告警：
 
@@ -164,7 +164,7 @@ description: "一年跑完 5600 多亿 Token（等效 17.3 万美金）后的复
 
 比限流更致命的是**风控误杀**。
 
-Agent 时代，代码提交、接口请求、页面访问的密度远超正常人类，各大平台的反欺诈系统极易把你当成异常账号处理。不止海外 AI 订阅账号有封号风险（这块我在 [《Claude Code：防封号、模型选择与设计哲学》](../260328-claude-code-risk-model-philosophy/) 和 [《成本即护城河》](../261008-claude-code-high-cost-maintenance/) 里拆解得很透了），连代码平台最近也频频误伤。比如 18 万 Star 的多机编排项目 [Orca](https://github.com/stablyai/orca) 前阵子仓库[突然 404](https://www.reddit.com/r/OrcaADE/comments/1y00brj/is_their_github_down_httpsgithubcomstablyaiorca/)；**宝玉老师的 Open Artifacts** 整个开源组织，12 月 12 日也被 GitHub [突然标记隐藏](https://x.com/dotey/status/2131571723480809589)，申诉三天都没人理；我自己账号更是实实在在被封过。
+Agent 时代，代码提交、接口请求、页面访问的密度远超正常人类，各大平台的反欺诈系统极易把你当成异常账号处理。不止海外 AI 订阅账号有封号风险（这块我在 [《Claude Code：防封号、模型选择与设计哲学》](../260328-claude-code-risk-model-philosophy/) 和 [《成本即护城河》](../261008-claude-code-high-cost-maintenance/) 里拆解得很透了），连代码平台最近也频频误伤。比如 18 万 Star 的多机编排项目 [Orca](https://github.com/stablyai/orca)（@orca_build）前阵子仓库[突然 404](https://www.reddit.com/r/OrcaADE/comments/1y00brj/is_their_github_down_httpsgithubcomstablyaiorca/)；**宝玉老师（@dotey）的 Open Artifacts** 整个开源组织，12 月 12 日也被 GitHub [突然标记隐藏](https://x.com/dotey/status/2131571723480809589)，申诉三天都没人理；我自己账号更是实实在在被封过。
 
 不管你做代码还是做业务自动化，只要重度跑 Agent，至少守住两条保命底线：
 
@@ -213,7 +213,7 @@ Agent 时代，代码提交、接口请求、页面访问的密度远超正常�
 
 但更有意思的事发生在后面：**哪怕你已经把自己解放到「只做决策」，瓶颈依然会往上转移。**
 
-前阵子我转发过一个刷屏的一线案例，主角是一家叫 **Spawn** 的 AI-Native 游戏平台公司（[创始人 Jacob Sansbury 复盘原文](https://x.com/jsnnsa/status/2115623382721126826)）：总共只有 **10 个人**，每个月烧在 Token 上的钱高达 **310 万美金**，30 天交付 7.7 万次实质改动（过去一年累计 12.3 万次），线上回滚率只有 **0.9%**。
+前阵子我转发过一个刷屏的一线案例，主角是一家叫 **Spawn** 的 AI-Native 游戏平台公司（[创始人 Jacob Sansbury @jsnnsa 复盘原文](https://x.com/jsnnsa/status/2115623382721126826)）：总共只有 **10 个人**，每个月烧在 Token 上的钱高达 **310 万美金**，30 天交付 7.7 万次实质改动（过去一年累计 12.3 万次），线上回滚率只有 **0.9%**。
 
 他们其实从 2024 年创立起就在押注这套模式，但头两年大半时间都没跑通——早期的模型太笨，动不动就把代码搞得一团糟。直到 2026 年 6 月 Anthropic 发布 **Fable**，一切才突然跑通（几天后出口管制临时断供，他们的交付曲线直接归零；恢复后才一路起飞，后来升到 **Fable 5.1**，之前的大半问题直接消失）。这本身就是《苦涩的教训》最直观的注脚。
 
@@ -243,9 +243,9 @@ Agent 时代，代码提交、接口请求、页面访问的密度远超正常�
 
 以前很多人不敢想大事情，是因为落地成本太高——要招团队、要融钱、要熬周期。但现在，**Think Big（敢往大了想）第一次对普通个体变得切实可行。**
 
-我自己今年一个很直观的感受是，很多过去觉得「个人维护成本太高、想都不敢想」的事——比如我今年开源的 [aru](https://github.com/zlxlabs/agent-remote-use)——相当于给 Agent 用的 UU 远程——现在一个人带着 Agent 就能从零长出来并长期迭代。更夸张的例子可以看 **老冯**（冯若航）的[复盘](https://vonng.com/ai/ai-machinegun-for-everyone/)：他干脆把每月 200 美元的 Max 订阅扩编到了 **10 个**，以「一人公司」的规模，独自维护着整套开源企业级 PostgreSQL 发行版 **Pigsty**、几百个扩展和一大堆软件包——这工作量放在几年前，得一两百号人才啃得下来，他还顺手接手了 MinIO 社区版最活跃的分支 Silo。放眼更广的圈子，悉尼创业者 Paul Conyngham 配合 AI 分析基因数据、联合高校团队定制个体化 mRNA 疫苗，帮患癌小狗 Rosie 延续了生命（见 [Fortune 报道](https://fortune.com/2026/03/15/australian-tech-entrepreneur-ai-cancer-vaccine-dog-rosie-unsw-mrna/)），还顺势创立了 YC 孵化的公司 [Gamgee](https://www.gamgee.io/)；也有人独立完成了过去需要整个团队才能干的影视级创作。
+我自己今年一个很直观的感受是，很多过去觉得「个人维护成本太高、想都不敢想」的事——比如我今年开源的 [aru](https://github.com/zlxlabs/agent-remote-use)——相当于给 Agent 用的 UU 远程——现在一个人带着 Agent 就能从零长出来并长期迭代。更夸张的例子可以看 **老冯**（冯若航 @RonVonng）的[复盘](https://vonng.com/ai/ai-machinegun-for-everyone/)：他干脆把每月 200 美元的 Max 订阅扩编到了 **10 个**，以「一人公司」的规模，独自维护着整套开源企业级 PostgreSQL 发行版 **Pigsty**、几百个扩展和一大堆软件包——这工作量放在几年前，得一两百号人才啃得下来，他还顺手接手了 MinIO 社区版最活跃的分支 Silo。放眼更广的圈子，悉尼创业者 Paul Conyngham 配合 AI 分析基因数据、联合高校团队定制个体化 mRNA 疫苗，帮患癌小狗 Rosie 延续了生命（见 [Fortune 报道](https://fortune.com/2026/03/15/australian-tech-entrepreneur-ai-cancer-vaccine-dog-rosie-unsw-mrna/)），还顺势创立了 YC 孵化的公司 [Gamgee](https://www.gamgee.io/)；也有人独立完成了过去需要整个团队才能干的影视级创作。
 
-我一年跑了 5,600 多亿 Token，听起来挺夸张，但跟圈内真正跑在最前面的超级玩家比根本不算什么。比如前 Cursor 工程师、现 xAI 工程负责人「土豆姐」（Lauren Tan，代表作 [《Loops You Can Trust》](https://poteto.fyi/en/articles/loops-you-can-trust/)，开源技能体系 [pstack](https://github.com/PickleBoxer/pstack) 作者），她一个人一个月就能跑到 **1.5 万亿 Token**，我全年的量大概也就是她**一两周**的消耗。拉开这种量级差距的，说到底就四件事：充沛的算力环境、扎实的上下文工程、能自主迭代的闭环，以及**足够大的野心**。
+我一年跑了 5,600 多亿 Token，听起来挺夸张，但跟圈内真正跑在最前面的超级玩家比根本不算什么。比如前 Cursor 工程师、现 xAI 工程负责人「土豆姐」（Lauren Tan @poteto，代表作 [《Loops You Can Trust》](https://poteto.fyi/en/articles/loops-you-can-trust/)，开源技能体系 [pstack](https://github.com/PickleBoxer/pstack) 作者），她一个人一个月就能跑到 **1.5 万亿 Token**，我全年的量大概也就是她**一两周**的消耗。拉开这种量级差距的，说到底就四件事：充沛的算力环境、扎实的上下文工程、能自主迭代的闭环，以及**足够大的野心**。
 
 现在谁要是再跟我说「AI Coding 或者做工程的能力不够」，我的态度很明确：**如果是朋友，我会试着帮他纠正这个观念；如果是陌生人，我就不争论了——得感恩有这种人的存在，市场上才没那么卷。**
 
@@ -274,6 +274,8 @@ Agent 时代会在更多行业把这件事重演一遍。前期确实还有一�
 把第零堵墙和这五堵墙收在一起看，工程层面全都能落回三个词里——**Model（模型）、Context（上下文）、Loop（闭环）**，再往上就是技术之外的事了：
 
 ![Agent 协作进化阶梯：从第零堵墙到第五堵墙（工程可解区与工程解不了区的分界）](images/f1-evolution-ladder.jpg)
+
+下面把每一堵墙的典型症状和破局关键收成一张速查表：
 
 | 阶段 | 你会撞上的墙 | 典型症状 | 破局关键 | 归属 |
 |---|---|---|---|---|
