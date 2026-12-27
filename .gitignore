@@ -5,3 +5,4 @@ resources/
 tools/publish/out/
 tools/publish/node_modules/
 tools/og/node_modules/
+tmp/
