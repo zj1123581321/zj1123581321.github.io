@@ -295,7 +295,7 @@ Sam Altman 在博客 [《The Gentle Singularity》](https://blog.samaltman.com/t
 按惯例，年终总得推荐点东西，留一点个人色彩，也算是给 2026 留个切面：
 
 - **推荐一份送朋友的礼物**：如果你已经在用 Agent，今年送礼，我非常推荐给身边还有好奇心的朋友配一套真正的顶级模型订阅（比如相对不怎么折腾封号的 Gemini 或 Codex），带他越过普通问答，真正体验一次拥有个人助理的代差与震撼。
-- **推荐一本书和一部纪录片**：樊麾的 [《神之一手：AI 纪元前夜》](https://weread.qq.com/book-detail?v=843322c0813abc23bg019d6f)，配 2017 年的纪录片《AlphaGo》。今年我不止一次想起十年前的李世石时刻——AI 就像一架飞机，在你面前短暂交错了一下，转眼间就已天南地北、再难望其项背。十年前我们在屏幕外当围棋界的观众，十年后，各行各业的我们都在变成亲历者。
+- **推荐一本书、一部纪录片和几期延伸访谈**：樊麾的 [《神之一手：AI 纪元前夜》](https://weread.qq.com/book-detail?v=843322c0813abc23bg019d6f)，配 2017 年的纪录片 [《AlphaGo》](https://www.bilibili.com/video/BV1Ct411u71n)（延伸阅读可以看 [樊麾 2017 年的深度专访](https://sports.sina.com.cn/go/2017-02-01/doc-ifxzyxmu8483675.shtml)，以及他和东东枪、北冥乘海生的两期播客对谈转录：[《亲历 AlphaGo 奇点后，我成了「人奸」》](https://sum.zlxlabs.com/view/view_CsRB5K0pdEn-eYHgtJHEJ71HTzd8LpHlU4VhvI0YQws) 与 [《左右互搏的 AlphaZero 大法，是怎样炼成的？》](https://sum.zlxlabs.com/view/view_JpBzdR4V-QkKGVZXqHbIt1FIsL8Ov3rE0PLniSLZBug)）。今年我不止一次想起十年前的李世石时刻——AI 就像一架飞机，在你面前短暂交错了一下，转眼间就已天南地北、再难望其项背。十年前我们在屏幕外当围棋界的观众，十年后，各行各业的我们都在变成亲历者。
 - **推荐一类产品**：24 小时随身上下文采集工具。呼应我今年写过的 [《Context is All You Need》](../260328-context-is-all-you-need/)——前阵子很火的「让 AI 给你写封信」能把人看哭，本质就是上下文给够了。往极致走，就是持续积累自己的个人上下文，让助理尽量读到你在物理世界里的生活切片。硬件上可以关注 OPPO AI 心力球、极米记得 AI 记忆手环 L1，软件上也可以用 Apple Watch 配类似 [「涛声」](https://github.com/0xcoach/taosheng) 这类常驻录音工具。（选购时注意区分场景：面向会议记录的录音豆，和面向 24 小时无感采集的随身设备，设计目标完全不同；另外涉及他人隐私和敏感商务场合，记得提前告知或关掉。）
 - **推荐一首歌**：陈婧霏《北海Homecoming》。今年在 Livehouse 和旅途上单曲循环最多的一首，最戳我的就是那一句：
 
