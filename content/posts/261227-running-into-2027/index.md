@@ -391,3 +391,7 @@ AI 可以给到极高纯度的「知」，但「行」与「担责」，依然�
 ![家里仰躺露肚皮的呼呼](images/cat-chill.jpg)
 
 2027 年，与其焦虑，不如享受。
+
+---
+
+> 本文基于 82 分钟的飞书录音豆转写记录；事实核查基于 Codex；文章编辑、对抗性审稿与校对由 AGY + Gemini Neon 与 Claude Code + Opus 5.6 完成；文中配图除珠江日落、呼呼实拍及 GitHub 2026 贡献热力图外，其余插图与信息图由 GPT Image 2 与 Nano Banana 生成。
