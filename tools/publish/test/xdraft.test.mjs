@@ -674,3 +674,46 @@ test('标签页：会话已有标签页则 find_tab 后不带 newTab 导航；�
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test('引用块结尾紧接图片段时自动补空段落退出 blockquote，末尾无图片则不补', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'xdraft-quote-'));
+  const outDir = path.join(dir, 'tools/publish/out/example');
+  fs.mkdirSync(path.join(outDir, 'assets'), { recursive: true });
+  fs.writeFileSync(path.join(outDir, 'assets/body.png'), Buffer.from([1, 2, 3]));
+  const data = {
+    title: '引用块贴图测试',
+    cover: null,
+    x: {
+      segments: [
+        { kind: 'html', html: '<blockquote><p>引用一</p></blockquote>' },
+        { kind: 'image', src: 'assets/body.png', alt: '图一' },
+        { kind: 'html', html: '<blockquote><p>引用二</p></blockquote>' },
+      ],
+    },
+  };
+
+  const { server, requests } = startFakeBridge({
+    blocks: [{ kind: 'TEXT' }, { kind: 'IMG' }, { kind: 'TEXT' }],
+  });
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  try {
+    const { port } = server.address();
+    const bridge = new BridgeClient({ addr: `127.0.0.1:${port}` });
+    await runXDraft({ data, outDir, bridge, log: () => {}, pause: async () => {} });
+    const htmlPastes = requests
+      .filter((r) => r.action === 'evaluate' && r.args.code.includes("data.setData('text/html'"))
+      .map((r) => r.args.code);
+    assert.equal(htmlPastes.length, 2);
+    assert.ok(
+      htmlPastes[0].includes('<blockquote><p>引用一</p></blockquote>\\n<p><br></p>'),
+      '图片前的引用块末尾应补 <p><br></p>'
+    );
+    assert.ok(
+      !htmlPastes[1].includes('<p><br></p>'),
+      '后面无图片的引用块不应多余补 <p><br></p>'
+    );
+  } finally {
+    await new Promise((resolve) => server.close(resolve));
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});

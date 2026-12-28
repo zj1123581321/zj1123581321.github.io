@@ -856,11 +856,19 @@ export async function runXDraft({
       await pause();
     }
 
-    for (const segment of bodySegments) {
+    for (let i = 0; i < bodySegments.length; i += 1) {
+      const segment = bodySegments[i];
+      const nextSegment = bodySegments[i + 1];
       let caption = null;
       let captionInline = false;
       if (segment.kind === 'html') {
-        await bridge.evaluate({ code: buildHtmlPasteCode(segment.html) });
+        // X 新版 Lexical 编辑器里，HTML 以 </blockquote> 结尾时内部选区会停留在引用块内，
+        // 紧接着贴图会被忽略；补一个空段落让 Lexical 在同一次粘贴里切回普通段落。
+        const htmlToPaste =
+          nextSegment?.kind === 'image' && /<\/blockquote>\s*$/i.test(segment.html)
+            ? `${segment.html}\n<p><br></p>`
+            : segment.html;
+        await bridge.evaluate({ code: buildHtmlPasteCode(htmlToPaste) });
         const fingerprint = htmlFingerprint(segment.html);
         await waitForCondition({
           bridge,
