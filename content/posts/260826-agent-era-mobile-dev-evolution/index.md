@@ -2,6 +2,7 @@
 title: Agent 不下班：手机遥控器的进化
 date: 2026-08-26
 draft: false
+wechat_url: "https://mp.weixin.qq.com/s/8OQomxYSEK1IxejgmFsh0g"
 tags:
   - AI
   - 远程开发

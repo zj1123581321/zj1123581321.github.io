@@ -4,6 +4,7 @@ date: 2026-04-06
 draft: false
 tags: ["AI", "Android", "Root", "Claude Code", "Xposed"]
 description: "5 个 Root 模块的实战分享：不是教你怎么装插件，而是展示拥有底层权限之后，AI 时代的个体能做到什么。"
+wechat_url: "https://mp.weixin.qq.com/s/11tamnKZ3376YzMo3f3ucg"
 ---
 
 <!-- 封面图 prompt for Nano Banana Pro:

@@ -4,6 +4,7 @@ date: 2026-05-05
 draft: false
 tags: ["旅行", "哈萨克斯坦", "AI", "游记", "踩坑"]
 description: "4月25日到5月4日，哈萨克斯坦十日。用四个 Deep Research 规划行程，被峡谷风吹走无人机，在里海边想起伊朗，在夕阳里想起陈婧霏。一篇散乱但诚实的游记。"
+wechat_url: "https://mp.weixin.qq.com/s/ABOp0KFuHaoBjjDF5RA5RA"
 ---
 
 ![在哈萨克斯坦：用 AI 规划，被风吹走无人机，与黄金时代的余晖](阿克套的海底沉积地貌.jpg)

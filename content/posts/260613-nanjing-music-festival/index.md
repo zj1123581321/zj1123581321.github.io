@@ -4,6 +4,7 @@ date: 2026-06-13
 draft: false
 tags: ["旅行", "南京", "音乐节", "游记", "陈婧霏"]
 description: "第二次来南京，本来是朋友约的音乐节，结果走成了一个人的 solo trip。栖霞山看陈婧霏和新裤子，玄武湖边夜爬城墙，在闹中取静里想了一堆关于关系、AI 和时代的事。一篇先用语音录下来、再慢慢理出来的游记。"
+wechat_url: "https://mp.weixin.qq.com/s/YFLjSUyjHLAH0tonGKC1wA"
 ---
 
 ![空荡的南京城墙，幽邃到远方](images/空荡的南京城墙-幽邃到远方.jpg)
