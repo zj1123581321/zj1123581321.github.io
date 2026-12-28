@@ -2,6 +2,7 @@
 title: "那些 Fable 5 让我从过去的感情里学到的事"
 date: 2026-09-02
 draft: false
+wechat_url: "https://mp.weixin.qq.com/s/LYp8DIWZPOrQrNpAMPLtag"
 ---
 
 > **Description：** 我把一段比较久的感情的聊天记录丢给了 Fable 5，让它帮我复盘。结果远超预期——AI 用档案反驳了我的记忆，指出了我在亲密关系里一直看不见的模式。这篇文章聊方法论、聊自我发现、也聊 AI 时代的婚姻和亲密关系。
