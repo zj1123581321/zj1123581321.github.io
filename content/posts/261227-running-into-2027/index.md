@@ -4,6 +4,7 @@ date: 2026-12-28
 draft: false
 tags: ["AI", "Agent", "年终总结", "思考", "个人成长"]
 description: "我们已经迈过奇点：先解决智能，然后智能解决一切。当智力不再稀缺，在加速与撕裂之间，记下我 2026 年的观察、选择，与留给 2027 的话。"
+wechat_url: "https://mp.weixin.qq.com/s/-6-F9Atayllij99yevhaGg"
 ---
 
 2026 年快结束了。
