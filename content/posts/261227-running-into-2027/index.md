@@ -235,6 +235,8 @@ Anthropic CEO Dario Amodei 甚至在 [《Machines of Loving Grace》](https://da
 
 ### 常规智力趋近电价，与「九品中正制」
 
+任何时代，价值的来源都是稀缺性。我们反复说要「寻找下一个时代的生态位」，说白了就是：在一个连常规智力都不再稀缺的时代，拿什么重新定义自己的位置？
+
 Sam Altman 在博客 [《The Gentle Singularity》](https://blog.samaltman.com/the-gentle-singularity) 里做过一个极冷静的推演：随着算力基建自动化，**智能的成本最终会趋近于电力的成本**。
 
 把这句和前文聊到的算力代差放在一起看，真相其实更锋利：**「昨天的智能」趋近电价，人人随手可得；「今天最前沿的智能」却依然极其昂贵，牢牢绑定在顶级算力和资源上。**
