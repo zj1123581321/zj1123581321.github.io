@@ -155,7 +155,7 @@ theme = 'oink'
   [[params.socialIcons]]
     name = "wechat"
     title = "公众号: 杂谈by立行"
-    url = "/about/#-联系我呀"
+    url = "/about/#-联系我"
 
   [[params.socialIcons]]
     name = "github"
