@@ -101,9 +101,10 @@ body {
 }
 
 .app-layout {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
+  display: block;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
   padding: 20px 24px;
   flex: 1;
 }
@@ -156,64 +157,6 @@ body {
   min-height: 200px;
   font-size: 15px;
   line-height: 1.6;
-}
-
-.x-progress-badge {
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--text-muted);
-  background-color: #edf2f7;
-  padding: 4px 10px;
-  border-radius: 12px;
-}
-
-.segments-list {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.segment-card {
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  background-color: #ffffff;
-  overflow: hidden;
-  transition: border-color 0.2s;
-}
-
-.segment-card.copied {
-  border-color: #a5d6a7;
-  background-color: #fcfdfc;
-}
-
-.segment-header {
-  padding: 10px 14px;
-  background-color: #f7f9fa;
-  border-bottom: 1px solid var(--border-color);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.segment-index {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text-muted);
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.segment-body {
-  padding: 14px;
-  font-size: 14px;
-}
-
-.segment-body img {
-  max-width: 100%;
-  height: auto;
-  border-radius: var(--radius-sm);
-  display: block;
 }
 
 .btn {
