@@ -4,6 +4,7 @@ date: 2027-01-02
 draft: false
 tags: ["Claude Code", "AI", "风控", "CloudMirror"]
 description: "从商业牌桌到端云三层信号，一篇看懂 AI 风控底层规则。配套开源 CloudMirror：支持网页 10 秒出梗图小票，或丢给 Agent 跑本机只读体检。"
+wechat_url: "https://mp.weixin.qq.com/s/5oFxCB1fLlhKZ2JWwSZE7A"
 ---
 
 > 这几天，Claude 桌面端被扒出了 185 个监控字段。中文社区一边骂它是木马，一边忙着翻译字段大表，甚至有人开始教大家改 `hosts` 拉黑域名防封。
