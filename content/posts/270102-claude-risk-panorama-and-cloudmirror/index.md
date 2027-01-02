@@ -380,3 +380,7 @@ iOS 藏在卸载不掉的系统钥匙串里，电脑端藏在浏览器指纹与�
 - [第三篇｜成本即护城河：Claude Code 的高成本养护方案](/posts/261008-claude-code-high-cost-maintenance/)
 - 公网 10 秒风控快测与梗图小票：**[CloudMirror（云镜）](https://cloudmirror.dev/)**
 - 开源只读观察 Skill & 规则库：**[zlxlabs/cloud-mirror](https://github.com/zlxlabs/cloud-mirror)**
+
+---
+
+> 本文基于个人风控实战笔记、公开安全研究报告与官方公告梳理；文章编辑、对抗性审稿、事实核查，以及配套开源项目 CloudMirror（云镜）的网页与 Skill 开发验收，均由多 Agent 协同完成（主力 Google Antigravity 与 Codex，配合 Claude Code 交叉审校）；文中配图除封面插画与 CloudMirror 小票漫画为 AI 生成外，机制与规则信息图均由 HTML + Playwright 代码渲染，CloudMirror 界面与四象限小票图均为真实渲染截图。
