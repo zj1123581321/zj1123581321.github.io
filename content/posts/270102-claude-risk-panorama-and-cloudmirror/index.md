@@ -1,7 +1,7 @@
 ---
 title: "全网都在传 Claude 的 185 个监控字段，到底哪一条会让你封号？"
 date: 2027-01-02
-draft: false
+draft: true
 tags: ["Claude Code", "AI", "风控", "CloudMirror"]
 description: "全网都在骂 Claude 装木马、疯转 185 个监控字段，却没人讲清背后的风控规则。趁 2026 年底黑盒掀盖，一篇从源头讲透 AI 风控的商业牌桌、端云框架与六组检查逻辑，并开源只读自查工具与交互图解 CloudMirror（云镜）。"
 ---
