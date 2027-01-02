@@ -1,7 +1,7 @@
 ---
 title: "全网疯传 Claude 185 个监控字段，我做了个工具测测你离封号多远"
 date: 2027-01-02
-draft: true
+draft: false
 tags: ["Claude Code", "AI", "风控", "CloudMirror"]
 description: "从商业牌桌到端云三层信号，一篇看懂 AI 风控底层规则。配套开源 CloudMirror：支持网页 10 秒出梗图小票，或丢给 Agent 跑本机只读体检。"
 ---
