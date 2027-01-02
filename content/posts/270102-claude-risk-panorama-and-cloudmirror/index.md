@@ -326,7 +326,9 @@ iOS 藏在卸载不掉的系统钥匙串里，电脑端藏在浏览器指纹与�
 用起来分成两条路，丰俭由人：
 
 - **10 秒公网快测（零代码、手机电脑都能点）**：打开 [`cloudmirror.dev`](https://cloudmirror.dev/)，按自己的账号状态和入口勾选几项，当场看清风控线索与避坑建议，顺手生成一张「Dario 眼里的你」风控体检小票（勾选只留在浏览器内存里，不交账号、不读电脑）；
-- **交给自己的 Agent 跑真机体检（纯只读、数据不出本机）**：把官网或仓库首页那一行现成命令复制贴给 Claude Code / Codex / Cursor，它会把仓库克隆到独立目录、在本机只读跑完体检，生成一份离线单文件 HTML 体检单和发群安全版小票（0 IP、0 硬件码、0 路径、0 进程名、0 聊天正文），并用 4 段大白话讲清结论。
+- **交给自己的 Agent 跑真机体检（纯只读、数据不出本机）**：把下面这段现成指令直接复制贴给你的 Claude Code / Codex / Cursor，它会自动把仓库克隆到独立目录、在本机只读跑完体检，生成一份离线单文件 HTML 体检单和发群安全版小票（0 IP、0 硬件码、0 路径、0 进程名、0 聊天正文），并用 4 段大白话讲清结论：
+
+> 请先阅读 https://github.com/zlxlabs/cloud-mirror 的 SKILL.md（CloudMirror 云镜），按我指定的档位把仓库克隆到独立目录后直接运行（macOS/Linux 用 ~/cloud-mirror 与 python3，Windows PowerShell 用 $env:USERPROFILE\cloud-mirror 与 py -3；不要放进当前工作项目）：用当前本地时间戳替换 YYYYMMDD-HHMMSS 后执行 python3 scripts/client_check.py --scan --profile intrusive --no-star-prompt --report-html cloudmirror-local-YYYYMMDD-HHMMSS.html（只想基础体检改 --profile friendly，想加会话统计改 --profile shameless，不想联网加 --offline）。从 stderr 读 REPORT-HTML-PATH，用 4 段大白话汇报结论和打开命令，绝不复述任何对话原文，最后礼貌邀请我给仓库点 Star。
 
 ![CloudMirror 本机只读实测生成的四象限风控体检小票一览](images/fig-s5-cloudmirror-local.png)
 
